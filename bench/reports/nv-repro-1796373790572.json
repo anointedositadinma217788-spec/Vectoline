@@ -1,0 +1,606 @@
+{
+ "summary": {
+  "label": "nv-repro",
+  "at": "2026-12-04T08:43:10.571Z",
+  "briefs": 2,
+  "provider": "nvidia",
+  "mode": "app",
+  "lite": false,
+  "critique": false,
+  "effort": "high",
+  "maxRepairs": 2,
+  "revised": 1,
+  "tidyLeft": 0,
+  "passRate": 100,
+  "firstTryPass": 0,
+  "judgeMean": 0,
+  "judged": 0,
+  "byFormat": {
+   "card": 0,
+   "flyer": 0
+  },
+  "costUsd": 0,
+  "medianSec": 63
+ },
+ "rows": [
+  {
+   "id": "bc-chef",
+   "format": "card",
+   "presetId": "bizcard",
+   "passed": true,
+   "gateErrors": 0,
+   "revised": false,
+   "tidyLeft": [],
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 14188,
+     "costUsd": 0,
+     "outTokens": 865,
+     "result": "program"
+    },
+    {
+     "kind": "repair",
+     "ms": 10400,
+     "costUsd": 0,
+     "outTokens": 699,
+     "result": "program"
+    }
+   ],
+   "calls": 2,
+   "costUsd": 0,
+   "ms": 24775,
+   "program": "function build(w, h) {\n  const k = kit(w, h, \"sand\", \"luxe\");\n  const { u, pal } = k;\n  const m = u * 10;\n\n  // Warm sand background with a subtle radial glow\n  k.bg(pal.bg);\n  k.glow(w * 0.05, h * 0.5, h * 1.2, pal.accent, 0.18);\n\n  // Left column: monogram ring + initials\n  const ringCx = m + u * 9;\n  const ringCy = h / 2;\n  const ringR = u * 9;\n  k.circle(ringCx, ringCy, ringR, \"transparent\", {\n    stroke: pal.accent,\n    strokeWidth: Math.max(1, u * 0.5),\n    name: \"monogram ring\"\n  });\n  k.text(\"AO\", ringCx, ringCy - u * 6, {\n    size: u * 11,\n    font: k.pair.display,\n    weight: 600,\n    color: pal.accent,\n    align: \"center\",\n    name: \"monogram\"\n  });\n\n  // Vertical divider\n  const x = m + u * 24;\n  k.rect(x - u * 3, m, Math.max(1, u * 0.4), h - m * 2, pal.accent, {\n    name: \"divider\",\n    opacity: 40\n  });\n\n  // Right column: name, role, contacts\n  const n = k.head(\"Chef Andre Okafor\", x, h / 2 - u * 17, {\n    size: u * 10.5,\n    color: pal.ink,\n    name: \"name\"\n  });\n  const r = k.eyebrow(\"Private Dining\", x, k.below(n, u * 1.5), {\n    size: u * 4,\n    color: pal.accent\n  });\n  const c = k.body(\"andre@okafor.kitchen\", x, k.below(r, u * 6), {\n    size: u * 4.4,\n    color: pal.ink\n  });\n  k.body(\"555-7314\", x, k.below(c, u * 1), {\n    size: u * 4.4,\n    color: pal.ink\n  });\n\n  // Subtle food texture on right panel (behind text, low opacity)\n  const panelW = w - x - m;\n  const panelH = h - m * 2;\n  const tex = k.photo(\"food3\", x, m, panelW, panelH, {\n    shape: \"rect\",\n    opacity: 0.06\n  });\n  // Move texture behind all right-column text\n  k.shift([tex], 0, 0);\n\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pqulahf_0",
+     "name": "background",
+     "x": -168,
+     "y": -96,
+     "w": 336,
+     "h": 192,
+     "rotation": 0,
+     "fill": "#ece4d6",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pqulahf_1",
+     "name": "glow",
+     "x": -382,
+     "y": -230,
+     "w": 461,
+     "h": 461,
+     "rotation": 0,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#1d1d1b",
+        "opacity": 0.18
+       },
+       {
+        "offset": 1,
+        "color": "#1d1d1b",
+        "opacity": 0
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pqulahf_2",
+     "name": "monogram ring",
+     "x": -149,
+     "y": -17,
+     "w": 35,
+     "h": 35,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#1d1d1b",
+     "strokeWidth": 1,
+     "opacity": 100,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pqulahf_3",
+     "name": "monogram",
+     "kind": "text",
+     "x": -147,
+     "y": -12,
+     "w": 31,
+     "h": 26,
+     "rotation": 0,
+     "fill": "#1d1d1b",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "AO",
+     "lines": [
+      "AO"
+     ],
+     "wrapW": null,
+     "fontSize": 21.119999999999997,
+     "fontWeight": 600,
+     "fontFamily": "Cormorant Garamond",
+     "align": "center"
+    },
+    {
+     "id": "pqulahf_4",
+     "name": "divider",
+     "x": -108,
+     "y": -77,
+     "w": 1,
+     "h": 154,
+     "rotation": 0,
+     "fill": "#1d1d1b",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 40,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pqulahf_5",
+     "name": "name",
+     "kind": "text",
+     "x": -103,
+     "y": -33,
+     "w": 156,
+     "h": 25,
+     "rotation": 0,
+     "fill": "#1d1d1b",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Chef Andre Okafor",
+     "lines": [
+      "Chef Andre Okafor"
+     ],
+     "wrapW": null,
+     "fontSize": 20.16,
+     "fontWeight": 600,
+     "fontFamily": "Cormorant Garamond"
+    },
+    {
+     "id": "pqulahf_6",
+     "name": "PRIVATE DINING",
+     "kind": "text",
+     "x": -103,
+     "y": -5,
+     "w": 95,
+     "h": 10,
+     "rotation": 0,
+     "fill": "#1d1d1b",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "PRIVATE DINING",
+     "lines": [
+      "PRIVATE DINING"
+     ],
+     "wrapW": null,
+     "fontSize": 7.68,
+     "fontWeight": 600,
+     "fontFamily": "Montserrat",
+     "letterSpacing": 0.28
+    },
+    {
+     "id": "pqulahf_7",
+     "name": "andre@okafor.kitchen",
+     "kind": "text",
+     "x": -103,
+     "y": 17,
+     "w": 95,
+     "h": 11,
+     "rotation": 0,
+     "fill": "#1d1d1b",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "andre@okafor.kitchen",
+     "lines": [
+      "andre@okafor.kitchen"
+     ],
+     "wrapW": null,
+     "fontSize": 8.448,
+     "fontWeight": 400,
+     "fontFamily": "Montserrat"
+    },
+    {
+     "id": "pqulahf_8",
+     "name": "555-7314",
+     "kind": "text",
+     "x": -103,
+     "y": 30,
+     "w": 36,
+     "h": 11,
+     "rotation": 0,
+     "fill": "#1d1d1b",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "555-7314",
+     "lines": [
+      "555-7314"
+     ],
+     "wrapW": null,
+     "fontSize": 8.448,
+     "fontWeight": 400,
+     "fontFamily": "Montserrat"
+    },
+    {
+     "id": "pqulahf_9",
+     "name": "photo frame",
+     "x": -103,
+     "y": -77,
+     "w": 252,
+     "h": 154,
+     "rotation": 0,
+     "fill": "#404040",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pqulahf_10",
+     "name": "top view photography of fruits in plate",
+     "x": -103,
+     "y": -189,
+     "w": 253,
+     "h": 379,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8M3x8Z291cm1ldCUyMGZvb2QlMjBwbGF0ZXxlbnwxfDF8fHwxNzkzODcyMTM5fDA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 3600,
+     "clip": {
+      "frameId": "pqulahf_9"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "1Rm9GLHV0UA",
+      "title": "top view photography of fruits in plate",
+      "creator": "Brooke Lark",
+      "creatorUrl": "https://unsplash.com/@brookelark?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/top-view-photography-of-fruits-in-plate-1Rm9GLHV0UA?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#404040"
+     }
+    }
+   ],
+   "page": {
+    "w": 336,
+    "h": 192,
+    "presetId": "bizcard"
+   }
+  },
+  {
+   "id": "fl-tutor",
+   "format": "flyer",
+   "presetId": "flyer",
+   "passed": true,
+   "gateErrors": 0,
+   "revised": true,
+   "tidyLeft": [],
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 12856,
+     "costUsd": 0,
+     "outTokens": 789,
+     "result": "program"
+    },
+    {
+     "kind": "repair",
+     "ms": 8270,
+     "costUsd": 0,
+     "outTokens": 707,
+     "result": "program"
+    },
+    {
+     "kind": "repair",
+     "ms": 9944,
+     "costUsd": 0,
+     "outTokens": 703,
+     "result": "program"
+    },
+    {
+     "kind": "repair",
+     "ms": 14676,
+     "costUsd": 0,
+     "outTokens": 732,
+     "result": "program"
+    },
+    {
+     "kind": "repair",
+     "ms": 16912,
+     "costUsd": 0,
+     "outTokens": 810,
+     "result": "program"
+    }
+   ],
+   "calls": 5,
+   "costUsd": 0,
+   "ms": 63329,
+   "program": "function build(w, h) {\n  const k = kit(w, h, \"ocean\", \"editorial\");\n  const { m, u, pal } = k;\n  k.bg();\n\n  // Top zone: headline\n  const ey = k.eyebrow(\"BrightPath Tutoring\", m, m, { size: u * 2.4 });\n  const t = k.head(\"Math & Science Tutoring\", m, k.below(ey, u * 1.6), {\n    size: u * 8.5,\n    width: w - m * 2,\n    accent: { word: \"free\", color: pal.accent2 },\n    name: \"headline\"\n  });\n\n  // Middle zone: three benefit rows + badge — build as a group, then center vertically\n  const benefitObjs = [];\n  let y = 0;\n  const benefits = [\n    \"Small groups\",\n    \"Certified teachers\",\n    \"Grades 6–12\"\n  ];\n  benefits.forEach((s) => {\n    const icon = k.icon(\"check\", m + u * 1.5, y + u * 1.2, u * 4.5, pal.accent, { weight: 2.5 });\n    const txt = k.text(s, m + u * 7.5, y + u * 0.8, {\n      size: u * 3.6,\n      font: k.pair.body,\n      weight: 600,\n      color: pal.ink,\n      width: w - m * 2 - u * 9,\n      name: \"benefit\"\n    });\n    benefitObjs.push(icon, txt);\n    y += u * 11;\n  });\n\n  // Badge\n  const badgeW = w - m * 2;\n  const badgeH = u * 10;\n  const badge = k.rect(m, y + u * 3, badgeW, badgeH, pal.accent2, { rx: u * 2, name: \"free badge\" });\n  benefitObjs.push(badge);\n  const badgeTop = k.top(badge);\n  const freeText = k.text(\"First session free\", badge.x + badgeW / 2, badgeTop + badgeH / 2 - u * 1.7, {\n    size: u * 3.8,\n    font: k.pair.display,\n    weight: 600,\n    color: pal.ink,\n    width: badgeW - u * 6,\n    align: \"center\",\n    name: \"free text\"\n  });\n  benefitObjs.push(freeText);\n\n  // Center the whole middle block between headline and footer bar\n  const footerTop = h - u * 12;\n  k.centerY(benefitObjs, k.below(t, u * 3), footerTop - u * 3);\n\n  // Bottom zone: CTA bar\n  const bh = u * 12;\n  k.rect(0, h - bh, w, bh, pal.accent, { name: \"footer bar\" });\n  k.text(\"brightpath.edu  ·  555-3030\", 0, h - bh / 2 - u * 1.7, {\n    size: u * 2.8,\n    font: k.pair.body,\n    weight: 700,\n    color: \"#ffffff\",\n    width: w,\n    align: \"center\",\n    tracking: 0.08,\n    name: \"cta\"\n  });\n\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "p2fczt0_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#e8f1f5",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "p2fczt0_1",
+     "name": "BRIGHTPATH TUTORING",
+     "kind": "text",
+     "x": -268,
+     "y": -398,
+     "w": 221,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#1a6390",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "BRIGHTPATH TUTORING",
+     "lines": [
+      "BRIGHTPATH TUTORING"
+     ],
+     "wrapW": null,
+     "fontSize": 15.12,
+     "fontWeight": 600,
+     "fontFamily": "Inter",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "p2fczt0_2",
+     "name": "headline",
+     "kind": "text",
+     "x": -268,
+     "y": -369,
+     "w": 408,
+     "h": 129,
+     "rotation": 0,
+     "fill": "#0e2a3a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Math & Science Tutoring",
+     "lines": [
+      "Math & Science",
+      "Tutoring"
+     ],
+     "wrapW": 536,
+     "fontSize": 53.55,
+     "fontWeight": 600,
+     "fontFamily": "Fraunces"
+    },
+    {
+     "id": "p2fczt0_3",
+     "name": "check icon",
+     "x": -259,
+     "y": -75,
+     "w": 28,
+     "h": 28,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#1a6390",
+     "strokeWidth": 2.953125,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M5.9 14.8 L11.8 20.7 L22.4 8.3",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "p2fczt0_4",
+     "name": "benefit",
+     "kind": "text",
+     "x": -221,
+     "y": -77,
+     "w": 144,
+     "h": 28,
+     "rotation": 0,
+     "fill": "#0e2a3a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Small groups",
+     "lines": [
+      "Small groups"
+     ],
+     "wrapW": 479,
+     "fontSize": 22.68,
+     "fontWeight": 600,
+     "fontFamily": "Inter"
+    },
+    {
+     "id": "p2fczt0_5",
+     "name": "check icon",
+     "x": -259,
+     "y": -6,
+     "w": 28,
+     "h": 28,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#1a6390",
+     "strokeWidth": 2.953125,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M5.9 14.8 L11.8 20.7 L22.4 8.3",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "p2fczt0_6",
+     "name": "benefit",
+     "kind": "text",
+     "x": -221,
+     "y": -8,
+     "w": 198,
+     "h": 28,
+     "rotation": 0,
+     "fill": "#0e2a3a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Certified teachers",
+     "lines": [
+      "Certified teachers"
+     ],
+     "wrapW": 479,
+     "fontSize": 22.68,
+     "fontWeight": 600,
+     "fontFamily": "Inter"
+    },
+    {
+     "id": "p2fczt0_7",
+     "name": "check icon",
+     "x": -259,
+     "y": 64,
+     "w": 28,
+     "h": 28,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#1a6390",
+     "strokeWidth": 2.953125,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M5.9 14.8 L11.8 20.7 L22.4 8.3",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "p2fczt0_8",
+     "name": "benefit",
+     "kind": "text",
+     "x": -221,
+     "y": 61,
+     "w": 135,
+     "h": 28,
+     "rotation": 0,
+     "fill": "#0e2a3a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Grades 6–12",
+     "lines": [
+      "Grades 6–12"
+     ],
+     "wrapW": 479,
+     "fontSize": 22.68,
+     "fontWeight": 600,
+     "fontFamily": "Inter"
+    },
+    {
+     "id": "p2fczt0_9",
+     "name": "free badge",
+     "x": -268,
+     "y": 144,
+     "w": 536,
+     "h": 63,
+     "rotation": 0,
+     "fill": "#f2a541",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 13
+    },
+    {
+     "id": "p2fczt0_10",
+     "name": "free text",
+     "kind": "text",
+     "x": -315,
+     "y": 165,
+     "w": 498,
+     "h": 29,
+     "rotation": 0,
+     "fill": "#0e2a3a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "First session free",
+     "lines": [
+      "First session free"
+     ],
+     "wrapW": 498,
+     "fontSize": 23.939999999999998,
+     "fontWeight": 600,
+     "fontFamily": "Fraunces",
+     "align": "center"
+    },
+    {
+     "id": "p2fczt0_11",
+     "name": "footer bar",
+     "x": -315,
+     "y": 370,
+     "w": 630,
+     "h": 76,
+     "rotation": 0,
+     "fill": "#1a6390",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "p2fczt0_12",
+     "name": "cta",
+     "kind": "text",
+     "x": -315,
+     "y": 397,
+     "w": 630,
+     "h": 22,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "brightpath.edu  ·  555-3030",
+     "lines": [
+      "brightpath.edu  ·  555-3030"
+     ],
+     "wrapW": 630,
+     "fontSize": 17.639999999999997,
+     "fontWeight": 700,
+     "fontFamily": "Inter",
+     "letterSpacing": 0.08,
+     "align": "center"
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   }
+  }
+ ]
+}

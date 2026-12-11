@@ -1,0 +1,1062 @@
+{
+ "summary": {
+  "label": "openai-smoke",
+  "at": "2026-11-05T13:19:52.623Z",
+  "briefs": 3,
+  "provider": "openai",
+  "mode": "adapt",
+  "lite": false,
+  "critique": false,
+  "effort": "high",
+  "maxRepairs": 3,
+  "passRate": 100,
+  "firstTryPass": 2,
+  "judgeMean": 60,
+  "judged": 3,
+  "byFormat": {
+   "flyer": 30,
+   "poster": 80,
+   "social": 70
+  },
+  "costUsd": 0.02,
+  "medianSec": 6
+ },
+ "rows": [
+  {
+   "id": "fl-yoga",
+   "format": "flyer",
+   "presetId": "flyer",
+   "anchor": "nic-week",
+   "inspiration": [
+    "evt-zen",
+    "web-pulse"
+   ],
+   "passed": true,
+   "gateErrors": 0,
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 8208,
+     "costUsd": 0.004808,
+     "outTokens": 794,
+     "result": "4 gate issue(s)"
+    },
+    {
+     "kind": "repair",
+     "ms": 5665,
+     "costUsd": 0.005092,
+     "outTokens": 670,
+     "result": "pass"
+    }
+   ],
+   "calls": 2,
+   "costUsd": 0.0099,
+   "ms": 15116,
+   "program": "/** move a built object so its bottom edge sits at page-space y */\nfunction setBottom(k, o, y) {\n  o.y = Math.round(y - o.h - k.h / 2);\n  return o;\n}\n/** measure a text block without adding it to the page */\nconst measure = (k, s, o) => kit(k.w, k.h, k.pal, k.pair).text(s, 0, 0, o);\n/* Still Water Yoga flyer — outdoor photo header, calm table rows */\nfunction build(w, h) {\n  const k = kit(w, h, \"olive\", \"modern\");\n  const { m, u, pal: p } = k;\n  k.bg();\n  const ph = h * 0.33;\n  k.photo(\"yoga3\", 0, 0, w, ph, { name: \"outdoor yoga\", focusY: 0.55 });\n  k.scrim(0, 0, w, ph, \"#1d2410\", \"bottom\", 0.88);\n  const hd = k.head(\"Still Water Yoga\", m, 0, { size: u * 8.4, color: \"#ffffff\", width: w - m * 2, name: \"headline\" });\n  setBottom(k, hd, ph - u * 4);\n  const ey = k.eyebrow(\"Free First Class\", m, 0, { size: u * 2.4, color: \"#f0d9a8\" });\n  setBottom(k, ey, k.top(hd) - u * 0.8);\n  const top = ph + u * 4, rh = u * 9.6, end = h - m - u * 9;\n  const step = Math.min(rh + u * 1.2, (end - top) / 4);\n  const rows = [\n    [\"Classes\", \"Vinyasa, Yin, Prenatal\"],\n    [\"Schedule\", \"Mon–Sat 7am & 6pm\"],\n    [\"Location\", \"42 Elm Street\"],\n    [\"Website\", \"stillwater.yoga\"],\n  ];\n  rows.forEach(([d, c], i) => {\n    const y = top + step * i;\n    k.rect(m, y, w - m * 2, rh, i % 2 ? \"transparent\" : p.surface, { name: `row ${d}`, rx: u * 2 });\n    const detail = k.head(c, m + u * 14, y + rh / 2, { size: u * 4.4, name: c, align: \"left\" });\n    // place label below detail with spacing\n    const labelY = k.below(detail, u * 1.6);\n    k.eyebrow(d.toUpperCase(), m + u * 3, labelY, { size: u * 2.4, weight: 700, color: p.accent, upper: true, tracking: 0.14 });\n  });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pb_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#f3efe2",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_1",
+     "name": "outdoor yoga frame",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 294,
+     "rotation": 0,
+     "fill": "#0c260c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_2",
+     "name": "outdoor yoga",
+     "x": -315,
+     "y": -760,
+     "w": 631,
+     "h": 841,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1758797315487-b3b225dff7d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8M3x8eW9nYSUyMG91dGRvb3J8ZW58MXwxfHx8MTc5Mzg3MjE0Mnww&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 3197,
+     "clip": {
+      "frameId": "pb_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "dQm-kS_l1dg",
+      "title": "Women practicing yoga outdoors on a grassy lawn",
+      "creator": "Abhayaranya Yoga Ashram",
+      "creatorUrl": "https://unsplash.com/@abhayaranyayogaashram?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/women-practicing-yoga-outdoors-on-a-grassy-lawn-dQm-kS_l1dg?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#0c260c"
+     }
+    },
+    {
+     "id": "pb_3",
+     "name": "scrim",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 294,
+     "rotation": 0,
+     "fill": {
+      "angle": 180,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#1d2410",
+        "opacity": 0
+       },
+       {
+        "offset": 0.55,
+        "color": "#1d2410",
+        "opacity": 0.528
+       },
+       {
+        "offset": 1,
+        "color": "#1d2410",
+        "opacity": 0.88
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_4",
+     "name": "headline",
+     "kind": "text",
+     "x": -268,
+     "y": -241,
+     "w": 275,
+     "h": 64,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Still Water Yoga",
+     "lines": [
+      "Still Water Yoga"
+     ],
+     "wrapW": 536,
+     "fontSize": 52.92,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_5",
+     "name": "FREE FIRST CLASS",
+     "kind": "text",
+     "x": -268,
+     "y": -265,
+     "w": 164,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#f0d9a8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "FREE FIRST CLASS",
+     "lines": [
+      "FREE FIRST CLASS"
+     ],
+     "wrapW": null,
+     "fontSize": 15.12,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_6",
+     "name": "row Classes",
+     "x": -268,
+     "y": -126,
+     "w": 536,
+     "h": 60,
+     "rotation": 0,
+     "fill": "#fffdf6",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 13
+    },
+    {
+     "id": "pb_7",
+     "name": "Vinyasa, Yin, Prenatal",
+     "kind": "text",
+     "x": -180,
+     "y": -96,
+     "w": 206,
+     "h": 34,
+     "rotation": 0,
+     "fill": "#2f3320",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Vinyasa, Yin, Prenatal",
+     "lines": [
+      "Vinyasa, Yin, Prenatal"
+     ],
+     "wrapW": null,
+     "fontSize": 27.720000000000002,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_8",
+     "name": "CLASSES",
+     "kind": "text",
+     "x": -249,
+     "y": -52,
+     "w": 81,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#5d6b2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "CLASSES",
+     "lines": [
+      "CLASSES"
+     ],
+     "wrapW": null,
+     "fontSize": 15.12,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_9",
+     "name": "row Schedule",
+     "x": -268,
+     "y": -58,
+     "w": 536,
+     "h": 60,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 13
+    },
+    {
+     "id": "pb_10",
+     "name": "Mon–Sat 7am & 6pm",
+     "kind": "text",
+     "x": -180,
+     "y": -28,
+     "w": 200,
+     "h": 34,
+     "rotation": 0,
+     "fill": "#2f3320",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Mon–Sat 7am & 6pm",
+     "lines": [
+      "Mon–Sat 7am & 6pm"
+     ],
+     "wrapW": null,
+     "fontSize": 27.720000000000002,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_11",
+     "name": "SCHEDULE",
+     "kind": "text",
+     "x": -249,
+     "y": 16,
+     "w": 95,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#5d6b2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "SCHEDULE",
+     "lines": [
+      "SCHEDULE"
+     ],
+     "wrapW": null,
+     "fontSize": 15.12,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_12",
+     "name": "row Location",
+     "x": -268,
+     "y": 10,
+     "w": 536,
+     "h": 60,
+     "rotation": 0,
+     "fill": "#fffdf6",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 13
+    },
+    {
+     "id": "pb_13",
+     "name": "42 Elm Street",
+     "kind": "text",
+     "x": -180,
+     "y": 40,
+     "w": 124,
+     "h": 34,
+     "rotation": 0,
+     "fill": "#2f3320",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "42 Elm Street",
+     "lines": [
+      "42 Elm Street"
+     ],
+     "wrapW": null,
+     "fontSize": 27.720000000000002,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_14",
+     "name": "LOCATION",
+     "kind": "text",
+     "x": -249,
+     "y": 84,
+     "w": 90,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#5d6b2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "LOCATION",
+     "lines": [
+      "LOCATION"
+     ],
+     "wrapW": null,
+     "fontSize": 15.12,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_15",
+     "name": "row Website",
+     "x": -268,
+     "y": 78,
+     "w": 536,
+     "h": 60,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 13
+    },
+    {
+     "id": "pb_16",
+     "name": "stillwater.yoga",
+     "kind": "text",
+     "x": -180,
+     "y": 108,
+     "w": 135,
+     "h": 34,
+     "rotation": 0,
+     "fill": "#2f3320",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "stillwater.yoga",
+     "lines": [
+      "stillwater.yoga"
+     ],
+     "wrapW": null,
+     "fontSize": 27.720000000000002,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_17",
+     "name": "WEBSITE",
+     "kind": "text",
+     "x": -249,
+     "y": 152,
+     "w": 79,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#5d6b2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "WEBSITE",
+     "lines": [
+      "WEBSITE"
+     ],
+     "wrapW": null,
+     "fontSize": 15.12,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   },
+   "judge": {
+    "hierarchy": 4,
+    "layout": 3,
+    "typography": 4,
+    "color": 6,
+    "briefFit": 7,
+    "polish": 3,
+    "overall": 3,
+    "critique": "The layout is fundamentally broken; the labels are disconnected from their data, and the white boxes create awkward, unaligned negative space that lacks any professional grid structure.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 30
+   }
+  },
+  {
+   "id": "po-jazz",
+   "format": "poster",
+   "presetId": "poster",
+   "anchor": "ent-blue",
+   "inspiration": [
+    "evt-date",
+    "prt-gig"
+   ],
+   "passed": true,
+   "gateErrors": 0,
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 5473,
+     "costUsd": 0.0042363999999999995,
+     "outTokens": 544,
+     "result": "pass"
+    }
+   ],
+   "calls": 1,
+   "costUsd": 0.0042,
+   "ms": 5579,
+   "program": "const P = (id, bg, surface, ink, muted, accent, accent2, onAccent, dark = false) => ({ id, bg, surface, ink, muted, accent, accent2, onAccent, dark });\n/* Jazz night poster — Blue Note style: toned club photo, gold rule, serif title */\nfunction build(w, h) {\n  const k = kit(w, h, P(\"bluehour\", \"#0f1e3a\", \"#17294d\", \"#f3ead8\", \"#aebad0\", \"#e0a948\", \"#3f6ad8\", \"#0f1e3a\", true), \"classic\");\n  const { m, u, pal } = k;\n  k.bg();\n  const ph = h * 0.56;\n  k.photo(\"restaurant2\", 0, 0, w, ph, { name: \"club room\" });\n  k.rect(0, 0, w, ph, linear(180, [\"#0f1e3a\", 0, 0.35], [\"#0f1e3a\", 1, 0.7]), { name: \"blue tone\" });\n  k.rect(0, ph, w, u * 1.4, pal.accent, { name: \"gold rule\" });\n  k.rect(0, ph + u * 1.4, w * 0.38, u * 1.4, pal.ink, { name: \"cream rule\" });\n  k.badge(w - m - u * 10, ph + u * 0.7, u * 10, \"LIVE\", { size: u * 4.4, bg: pal.accent, color: pal.onAccent, shadow: softShadow(k, 1) });\n  const e = k.eyebrow(\"Marcus Lane Quartet\", m, ph + u * 8, { size: u * 2.4, color: pal.accent });\n  const t = k.head(\"Blue Hour\", m, k.below(e, u * 0.8), { size: u * 16, color: pal.ink, name: \"title\" });\n  k.body(\"Friday Oct 10, 9pm · The Velvet Room · $15 entry\", m, k.below(t, u * 0.6), { size: u * 2.4, color: pal.muted });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pb_0",
+     "name": "background",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 2245,
+     "rotation": 0,
+     "fill": "#0f1e3a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_1",
+     "name": "club room frame",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 1257,
+     "rotation": 0,
+     "fill": "#262626",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_2",
+     "name": "club room",
+     "x": -942,
+     "y": -1122,
+     "w": 1887,
+     "h": 1258,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8Mnx8cmVzdGF1cmFudCUyMGludGVyaW9yJTIwd2FybXxlbnwxfDB8fHwxNzkzODcyMTQ3fDA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 1600,
+     "clip": {
+      "frameId": "pb_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "poI7DelFiVA",
+      "title": "photo of pub set in room during daytime",
+      "creator": "Jason Leung",
+      "creatorUrl": "https://unsplash.com/@ninjason?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/photo-of-pub-set-in-room-during-daytime-poI7DelFiVA?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#262626"
+     }
+    },
+    {
+     "id": "pb_3",
+     "name": "blue tone",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 1257,
+     "rotation": 0,
+     "fill": {
+      "angle": 180,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#0f1e3a",
+        "opacity": 0.35
+       },
+       {
+        "offset": 1,
+        "color": "#0f1e3a",
+        "opacity": 0.7
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_4",
+     "name": "gold rule",
+     "x": -793,
+     "y": 135,
+     "w": 1587,
+     "h": 22,
+     "rotation": 0,
+     "fill": "#e0a948",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_5",
+     "name": "cream rule",
+     "x": -793,
+     "y": 157,
+     "w": 603,
+     "h": 22,
+     "rotation": 0,
+     "fill": "#f3ead8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_7",
+     "name": "badge",
+     "x": 357,
+     "y": -13,
+     "w": 317,
+     "h": 317,
+     "rotation": 0,
+     "fill": "#e0a948",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 19,
+      "blur": 32,
+      "opacity": 0.18
+     },
+     "groupId": "pb_6",
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_9",
+     "name": "LIVE",
+     "kind": "text",
+     "x": 389,
+     "y": 104,
+     "w": 254,
+     "h": 84,
+     "rotation": 0,
+     "fill": "#0f1e3a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "LIVE",
+     "lines": [
+      "LIVE"
+     ],
+     "wrapW": 254,
+     "fontSize": 69.828,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display",
+     "groupId": "pb_6",
+     "align": "center"
+    },
+    {
+     "id": "pb_10",
+     "name": "MARCUS LANE QUARTET",
+     "kind": "text",
+     "x": -674,
+     "y": 262,
+     "w": 543,
+     "h": 46,
+     "rotation": 0,
+     "fill": "#e0a948",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "MARCUS LANE QUARTET",
+     "lines": [
+      "MARCUS LANE QUARTET"
+     ],
+     "wrapW": null,
+     "fontSize": 38.087999999999994,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_11",
+     "name": "title",
+     "kind": "text",
+     "x": -674,
+     "y": 321,
+     "w": 1123,
+     "h": 305,
+     "rotation": 0,
+     "fill": "#f3ead8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Blue Hour",
+     "lines": [
+      "Blue Hour"
+     ],
+     "wrapW": null,
+     "fontSize": 253.92,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display"
+    },
+    {
+     "id": "pb_12",
+     "name": "Friday Oct 10, 9pm · The",
+     "kind": "text",
+     "x": -674,
+     "y": 636,
+     "w": 841,
+     "h": 46,
+     "rotation": 0,
+     "fill": "#aebad0",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Friday Oct 10, 9pm · The Velvet Room · $15 entry",
+     "lines": [
+      "Friday Oct 10, 9pm · The Velvet Room · $15 entry"
+     ],
+     "wrapW": null,
+     "fontSize": 38.087999999999994,
+     "fontWeight": 400,
+     "fontFamily": "DM Sans"
+    }
+   ],
+   "page": {
+    "w": 1587,
+    "h": 2245,
+    "presetId": "poster"
+   },
+   "judge": {
+    "hierarchy": 7,
+    "layout": 8,
+    "typography": 8,
+    "color": 8,
+    "briefFit": 9,
+    "polish": 8,
+    "overall": 8,
+    "critique": "The design is clean and professional. The biggest issue is the 'LIVE' circle; its placement feels slightly disconnected from the grid, and the drop shadow is a bit dated/heavy for the aesthetic.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 80
+   }
+  },
+  {
+   "id": "so-coffee",
+   "format": "social",
+   "presetId": "sq",
+   "anchor": "nic-chalk",
+   "inspiration": [
+    "prt-punch",
+    "soc-vote"
+   ],
+   "passed": true,
+   "gateErrors": 0,
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 6125,
+     "costUsd": 0.0046543999999999995,
+     "outTokens": 729,
+     "result": "pass"
+    }
+   ],
+   "calls": 1,
+   "costUsd": 0.0047,
+   "ms": 6338,
+   "program": "/** hairline that scales with the page */\nconst hair = (k, f = 1) => Math.max(1, k.u * 0.18 * f);\n/* Daybreak Coffee — new oat-milk honey latte, circle photo, script + serif title */\nfunction build(w, h) {\n  const k = kit(w, h, \"espresso\", \"classic\");\n  const { m, u, pal: p } = k;\n  k.bg(linear(160, \"#30221a\", \"#1d140f\"));\n  const r = w * 0.29;\n  k.circle(w * 0.84, h * 0.2, r + u * 2.2, \"transparent\", { name: \"ring\", stroke: p.accent, strokeWidth: hair(k, 1.4), opacity: 55 });\n  k.photo(\"coffee1\", w * 0.84 - r, h * 0.2 - r, r * 2, r * 2, { shape: \"circle\", name: \"oat-milk honey latte\" });\n  k.eyebrow(\"Daybreak Coffee\", m, m, { size: u * 2.3 });\n  const s = k.text(\"Your new\", m, h * 0.17, { size: u * 10, font: \"Caveat\", weight: 700, color: p.accent, name: \"script\" });\n  const t = k.head(\"morning ritual\", m, k.below(s, -u * 2.5), { size: u * 12, color: p.ink, name: \"title\" });\n  k.body(\"Introducing our oat-milk honey latte, crafted to brighten your day.\", m, k.below(t, u * 0.5), { size: u * 3, color: p.muted, width: k.cw * 0.9 });\n  k.hr(m, h * 0.5, w - m * 2, p.accent, hair(k), { opacity: 45 });\n  const items = [\n    [\"Oat-milk honey latte\", \"smooth, sweet, and creamy\", \"4.50\"],\n  ];\n  let y = h * 0.5 + u * 3.4;\n  items.forEach(([name, desc, price], i) => {\n    const n = k.head(name, m, y, { size: u * 4, name: `item ${i + 1}` });\n    k.head(price, w - m, y, { size: u * 4, color: p.accent, align: \"right\", name: `price ${i + 1}` });\n    const d = k.body(desc, m, k.below(n, u * 0.2), { size: u * 2.5, color: p.muted });\n    y = k.below(d, u * 2.4);\n  });\n  k.body(\"Open daily 7 – 4  ·  12 Fern Street  ·  @daybreakcoffee\", 0, h - m - u * 1.4, { size: u * 2.4, width: w, align: \"center\", color: p.ink, weight: 600 });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pb_0",
+     "name": "background",
+     "x": -540,
+     "y": -540,
+     "w": 1080,
+     "h": 1080,
+     "rotation": 0,
+     "fill": {
+      "angle": 160,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#30221a"
+       },
+       {
+        "offset": 1,
+        "color": "#1d140f"
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_1",
+     "name": "ring",
+     "x": 30,
+     "y": -661,
+     "w": 674,
+     "h": 674,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#d9a066",
+     "strokeWidth": 2.7215999999999996,
+     "opacity": 55,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_2",
+     "name": "oat-milk honey latte frame",
+     "x": 54,
+     "y": -637,
+     "w": 626,
+     "h": 626,
+     "rotation": 0,
+     "fill": "#260c0c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_3",
+     "name": "oat-milk honey latte",
+     "x": 54,
+     "y": -793,
+     "w": 627,
+     "h": 940,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8MXx8Y29mZmVlJTIwc2hvcCUyMGxhdHRlfGVufDF8MXx8fDE3OTM4NzIxMzN8MA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 3600,
+     "clip": {
+      "frameId": "pb_2"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "jn-HaGWe4yw",
+      "title": "selective focus photography of latte in teacup",
+      "creator": "Jeremy Yap",
+      "creatorUrl": "https://unsplash.com/@jeremyyappy?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/selective-focus-photography-of-latte-in-teacup-jn-HaGWe4yw?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#260c0c"
+     }
+    },
+    {
+     "id": "pb_4",
+     "name": "DAYBREAK COFFEE",
+     "kind": "text",
+     "x": -459,
+     "y": -459,
+     "w": 274,
+     "h": 30,
+     "rotation": 0,
+     "fill": "#d9a066",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "DAYBREAK COFFEE",
+     "lines": [
+      "DAYBREAK COFFEE"
+     ],
+     "wrapW": null,
+     "fontSize": 24.84,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_5",
+     "name": "script",
+     "kind": "text",
+     "x": -459,
+     "y": -356,
+     "w": 333,
+     "h": 130,
+     "rotation": 0,
+     "fill": "#d9a066",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Your new",
+     "lines": [
+      "Your new"
+     ],
+     "wrapW": null,
+     "fontSize": 108,
+     "fontWeight": 700,
+     "fontFamily": "Caveat"
+    },
+    {
+     "id": "pb_6",
+     "name": "title",
+     "kind": "text",
+     "x": -459,
+     "y": -253,
+     "w": 842,
+     "h": 156,
+     "rotation": 0,
+     "fill": "#f6eadb",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "morning ritual",
+     "lines": [
+      "morning ritual"
+     ],
+     "wrapW": null,
+     "fontSize": 129.60000000000002,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display"
+    },
+    {
+     "id": "pb_7",
+     "name": "Introducing our oat-milk",
+     "kind": "text",
+     "x": -459,
+     "y": -92,
+     "w": 708,
+     "h": 78,
+     "rotation": 0,
+     "fill": "#c2ab95",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Introducing our oat-milk honey latte, crafted to brighten your day.",
+     "lines": [
+      "Introducing our oat-milk honey latte, crafted to",
+      "brighten your day."
+     ],
+     "wrapW": 826,
+     "fontSize": 32.400000000000006,
+     "fontWeight": 400,
+     "fontFamily": "DM Sans"
+    },
+    {
+     "id": "pb_8",
+     "name": "rule",
+     "x": -459,
+     "y": 0,
+     "w": 918,
+     "h": 2,
+     "rotation": 0,
+     "fill": "#d9a066",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 45,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_9",
+     "name": "item 1",
+     "kind": "text",
+     "x": -459,
+     "y": 37,
+     "w": 394,
+     "h": 52,
+     "rotation": 0,
+     "fill": "#f6eadb",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Oat-milk honey latte",
+     "lines": [
+      "Oat-milk honey latte"
+     ],
+     "wrapW": null,
+     "fontSize": 43.2,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display"
+    },
+    {
+     "id": "pb_10",
+     "name": "price 1",
+     "kind": "text",
+     "x": 378,
+     "y": 37,
+     "w": 81,
+     "h": 52,
+     "rotation": 0,
+     "fill": "#d9a066",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "4.50",
+     "lines": [
+      "4.50"
+     ],
+     "wrapW": null,
+     "fontSize": 43.2,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display",
+     "align": "right"
+    },
+    {
+     "id": "pb_11",
+     "name": "smooth, sweet, and cream",
+     "kind": "text",
+     "x": -459,
+     "y": 91,
+     "w": 343,
+     "h": 33,
+     "rotation": 0,
+     "fill": "#c2ab95",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "smooth, sweet, and creamy",
+     "lines": [
+      "smooth, sweet, and creamy"
+     ],
+     "wrapW": null,
+     "fontSize": 27,
+     "fontWeight": 400,
+     "fontFamily": "DM Sans"
+    },
+    {
+     "id": "pb_12",
+     "name": "Open daily 7 – 4  ·  12 ",
+     "kind": "text",
+     "x": -540,
+     "y": 444,
+     "w": 1080,
+     "h": 32,
+     "rotation": 0,
+     "fill": "#f6eadb",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Open daily 7 – 4  ·  12 Fern Street  ·  @daybreakcoffee",
+     "lines": [
+      "Open daily 7 – 4  ·  12 Fern Street  ·  @daybreakcoffee"
+     ],
+     "wrapW": 1080,
+     "fontSize": 25.92,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans",
+     "align": "center"
+    }
+   ],
+   "page": {
+    "w": 1080,
+    "h": 1080,
+    "presetId": "sq"
+   },
+   "judge": {
+    "hierarchy": 7,
+    "layout": 7,
+    "typography": 6,
+    "color": 8,
+    "briefFit": 8,
+    "polish": 7,
+    "overall": 7,
+    "critique": "The text 'morning ritual' is partially obscured by the coffee cup image, creating a legibility issue. The layout is otherwise clean and professional.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 70
+   }
+  }
+ ]
+}

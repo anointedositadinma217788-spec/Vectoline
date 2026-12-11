@@ -1,0 +1,43 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.env
+server/*.log
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# bench artifacts
+bench/.data
+bench/.chrome-profile
+bench/renders
+bench/server.log
+bench/*.log
+
+# local-only (never published)
+.env.*
+!.env.example
+.claude/
+.tmp-*
+bench/tmp
+server/.data
+*.pem
+*.key

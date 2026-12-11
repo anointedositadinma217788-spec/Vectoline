@@ -1,0 +1,165 @@
+/* phone.css — the phone shell (<html data-vp="phone">, ui/phone/PhoneBar.tsx)
+   and the shared bottom sheet (ui/Sheet.tsx). Imported from App.tsx before
+   skin.css; every rule here is scoped by :root[data-vp] / .vl-sheet so the
+   desktop and tablet layouts never see it. */
+
+/* ---- grid: top bar, canvas, bottom stack ---- */
+:root[data-vp="phone"] .vl-shell {
+  grid-template-rows: calc(48px + env(safe-area-inset-top)) 1fr auto;
+  grid-template-columns: 1fr;
+  grid-template-areas: "top" "canvas" "bottom";
+}
+:root[data-vp="phone"] .vl-top { height: auto; gap: 4px; padding: env(safe-area-inset-top) 8px 0; min-width: 0; }
+/* never overflow:hidden here: it clipped the File menu (invisible menu + an invisible scrim eating taps).
+   The name chip shrinks instead, so the bar can never get wider than the screen. */
+:root[data-vp="phone"] .vl-top > * { flex-shrink: 0; }
+:root[data-vp="phone"] .vl-top > .vl-project { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-vp="phone"] .vl-top .vl-project { font-size: 11px; max-width: 34vw; }
+:root[data-vp="phone"] .vl-top .vl-icon-btn { width: 40px; height: 40px; }
+:root[data-vp="phone"] .vl-top .vl-export-btn { padding: 8px 10px; margin-left: 0; }
+/* the File menu: a full-width panel under the bar that can use the whole screen height */
+:root[data-vp="phone"] .vl-top .vl-menu {
+  position: fixed; top: calc(52px + env(safe-area-inset-top)); left: 8px; right: 8px; min-width: 0; max-width: none;
+  max-height: calc(100dvh - 68px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+:root[data-vp="phone"] .vl-top .vl-menu-item { min-height: 48px; font-size: 15px; }
+:root[data-vp="phone"] .vl-canvas { grid-area: canvas; }
+
+.vl-phone-bottom {
+  grid-area: bottom;
+  display: flex; flex-direction: column;
+  background: var(--panel); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+  min-width: 0;
+}
+
+/* ---- tool strip (toggled by the Tools nav item) ---- */
+.vl-phone-tools {
+  display: flex; gap: 2px; padding: 6px 8px; overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid var(--line); scroll-snap-type: x proximity;
+}
+.vl-phone-tools::-webkit-scrollbar { display: none; }
+.vl-phone-tool {
+  flex: none; scroll-snap-align: start; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-width: 60px; height: 56px; padding: 4px 6px; border: none; border-radius: 10px;
+  background: transparent; color: var(--dim); font: 500 10.5px var(--ui); letter-spacing: 0; cursor: pointer;
+}
+.vl-phone-tool.active { color: var(--ink); background: color-mix(in srgb, var(--cyan) 15%, transparent); }
+.vl-phone-tool:active { background: var(--hover); }
+
+/* ---- contextual row: touch actions + the tool's options, one scroller ---- */
+.vl-phone-ctx {
+  display: flex; align-items: center; gap: 4px; min-height: 48px; padding: 2px 28px 2px 8px; /* the fade never hides the last control */
+  overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line);
+  /* fade cue: there is more to the right */
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+.vl-phone-ctx::-webkit-scrollbar { display: none; }
+.vl-phone-acts { display: flex; gap: 2px; flex: none; padding-right: 6px; border-right: 1px solid var(--line); margin-right: 4px; }
+.vl-phone-acts .vl-touch-act { min-width: 52px; min-height: 44px; }
+:root[data-vp="phone"] .vl-phone-ctx .vl-opts {
+  display: flex; flex: none; height: auto; min-height: 44px; padding: 0; gap: 6px;
+  background: transparent; border: none; overflow: visible; grid-area: auto;
+}
+:root[data-vp="phone"] .vl-phone-ctx .vl-opts .vl-act { min-height: 40px; padding: 6px 10px; font-size: 12px; }
+:root[data-vp="phone"] .vl-phone-ctx .vl-opts .vl-opt input { height: 40px; width: 72px; }
+:root[data-vp="phone"] .vl-phone-ctx .vl-opts-hint { max-width: 60vw; white-space: normal; line-height: 1.2; font-size: 11px; }
+
+/* ---- bottom nav ---- */
+.vl-phone-nav {
+  display: grid; grid-template-columns: repeat(5, 1fr); height: 56px;
+}
+.vl-phone-nav button {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border: none; background: transparent; color: var(--dim); font: 500 10.5px var(--ui); letter-spacing: 0; cursor: pointer;
+  touch-action: manipulation;
+}
+.vl-phone-nav button.active { color: var(--cyan); }
+.vl-phone-nav button:active { background: var(--hover); }
+
+/* ---- status toast (the status bar is not rendered on phones) ---- */
+.vl-phone-toast {
+  position: fixed; left: 12px; right: 12px; bottom: calc(132px + env(safe-area-inset-bottom)); z-index: 160;
+  padding: 10px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-md);
+  color: var(--ink); font: 500 13px var(--ui); text-align: center; pointer-events: none;
+}
+
+/* ---- the More sheet ---- */
+.vl-phone-more { display: flex; flex-direction: column; padding: 4px 8px 8px; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.vl-phone-more button {
+  display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 12px; border: none; border-radius: 12px;
+  background: transparent; color: var(--ink); font: 500 15px var(--ui); letter-spacing: 0; text-align: left; cursor: pointer;
+}
+.vl-phone-more button:active { background: var(--hover); }
+.vl-phone-more button svg { color: var(--dim); }
+
+/* ---- bottom sheet (ui/Sheet.tsx) ---- */
+.vl-sheet-scrim { position: fixed; inset: 0; z-index: 149; background: rgba(8, 10, 14, 0.45); }
+.vl-sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+  display: flex; flex-direction: column; overflow: hidden;
+  height: min(46dvh, 520px);
+  background: var(--panel); border: 1px solid var(--line); border-bottom: none; border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.35); color: var(--ink); font-family: var(--ui);
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: vl-sheet-up 200ms var(--ease);
+  transition: height 180ms var(--ease);
+}
+.vl-sheet.full { height: 90dvh; }
+@keyframes vl-sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .vl-sheet { animation: none; transition: none; } }
+.vl-sheet-grip { display: grid; place-items: center; height: 22px; flex: none; touch-action: none; cursor: grab; }
+.vl-sheet-grip i { width: 40px; height: 4px; border-radius: 2px; background: var(--line); }
+.vl-sheet-head {
+  display: flex; align-items: center; justify-content: space-between; flex: none;
+  padding: 0 6px 6px 16px; font-size: 15px; font-weight: 700;
+}
+.vl-sheet-close {
+  display: grid; place-items: center; width: 44px; height: 44px; border: none; border-radius: 50%;
+  background: transparent; color: var(--dim); cursor: pointer;
+}
+.vl-sheet-close:active { background: var(--hover); color: var(--ink); }
+.vl-sheet-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+
+/* the dock inside a sheet: no resizer, no width, full height */
+.vl-sheet .vl-dock { border: none; height: 100%; min-height: 0; width: 100%; }
+.vl-sheet .vl-dock-resizer, .vl-sheet .vl-dock-toggle { display: none; }
+.vl-sheet .vl-tabs { padding: 0 10px 8px; }
+/* the colour bar inside a sheet: wraps instead of scrolling sideways */
+.vl-sheet .vl-colorbar {
+  flex-wrap: wrap; height: auto; overflow: visible; padding: 8px 14px 14px; gap: 12px; row-gap: 14px; border: none;
+}
+.vl-sheet .vl-colorbar .vl-cb-sep { display: none; }
+.vl-sheet .vl-colorbar .vl-cb-pick { margin-left: 0; }
+.vl-sheet .vl-colorbar .vl-swatches { flex-wrap: wrap; }
+.vl-sheet .vl-colorbar .vl-opacity input[type="range"] { width: 180px; }
+.vl-sheet-body > .vl-colorbar { overflow-y: auto; }
+/* font picker as a sheet reuses the same shell */
+.vl-sheet .vl-fp-search input { font-size: 16px; }
+.vl-sheet .vl-fp-row { height: 48px; }
+
+/* ---- coarse pointers everywhere: bigger swatches ---- */
+:root[data-coarse] .vl-swatch { width: 32px; height: 32px; }
+
+/* ---- audit fixes (2026-10-22) ---- */
+/* overlays above the sheets (150): the File menu, Export dialog (both live in the top bar),
+   confirm dialogs and the context menu */
+:root[data-vp="phone"] .vl-top { z-index: 151; }
+:root[data-vp="phone"] .vl-export-scrim { z-index: 152; }
+:root[data-vp="phone"] .vl-confirm { z-index: 153; }
+:root[data-vp="phone"] .vl-ctx { z-index: 155; }
+/* non-modal sheets end above the bottom bar (nav + actions stay reachable); full height
+   never covers the top bar */
+:root[data-vp="phone"] .vl-sheet:not(.modal) { bottom: var(--phone-bar-h, 0px); padding-bottom: 0; }
+:root[data-vp="phone"] .vl-sheet:not(.modal).half { height: min(46dvh, 520px, calc(100dvh - var(--phone-bar-h, 0px) - 56px - env(safe-area-inset-top))); }
+:root[data-vp="phone"] .vl-sheet:not(.modal).full { height: calc(100dvh - var(--phone-bar-h, 0px) - 56px - env(safe-area-inset-top)); }
+.vl-sheet.modal.full { height: calc(100dvh - 56px - env(safe-area-inset-top)); }
+/* colour sheet: swatches wrap inside the sheet */
+.vl-sheet .vl-colorbar { white-space: normal; }
+.vl-sheet .vl-colorbar > .vl-swatches { flex: 1 1 100%; min-width: 0; }
+/* Jimoo model picker on phones: fixed just above the sheet's footer */
+:root[data-vp="phone"] .jm-model-menu {
+  position: fixed; left: 12px; right: 12px; top: auto; width: auto;
+  bottom: calc(var(--phone-bar-h, 0px) + 64px); z-index: 170;
+}

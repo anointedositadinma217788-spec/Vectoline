@@ -1,0 +1,646 @@
+{
+  "summary": {
+    "label": "edits-after",
+    "edits": 36,
+    "live": 34,
+    "changedPct": 100,
+    "editsWithDropsPct": 5.9,
+    "fullMissPct": 0,
+    "brokenAfterPct": 0,
+    "meanCritic": 97
+  },
+  "rows": [
+    {
+      "brief": "fl-clean",
+      "edit": "make the headline red",
+      "retried": false,
+      "ops": 3,
+      "opNames": [
+        "transform",
+        "transform",
+        "move"
+      ],
+      "applied": 3,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 98,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Adjusted the off-page ellipses and centered the call-to-action text inside its button for a clean layout."
+    },
+    {
+      "brief": "fl-clean",
+      "edit": "change the button text to 'Book now'",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 22,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 100,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Updated the call-to-action button text to 'Book now'."
+    },
+    {
+      "brief": "fl-clean",
+      "edit": "use a darker color palette",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 22,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 100,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Updated to a darker color palette (midnight-gold) as requested."
+    },
+    {
+      "brief": "fl-clean",
+      "edit": "align the list with the headline",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 22,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 100,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Updated to a darker color palette (midnight-gold) and adjusted alignment for the list."
+    },
+    {
+      "brief": "fl-clean",
+      "edit": "make the button bigger",
+      "retried": false,
+      "ops": 3,
+      "opNames": [
+        "transform",
+        "move",
+        "move"
+      ],
+      "applied": 3,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 100,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Made the CTA button bigger and centered the button text properly."
+    },
+    {
+      "brief": "fl-clean",
+      "edit": "delete the badge",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 18,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 100,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Removed the badge as requested."
+    },
+    {
+      "brief": "fl-clean",
+      "edit": "add a tagline under the headline: 'Since 2020'",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 18,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 99,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Added the tagline 'Since 2020' under the headline and resolved layout adjustments."
+    },
+    {
+      "brief": "fl-clean",
+      "edit": "make the first word of the headline blue",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "style"
+      ],
+      "applied": 1,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 99,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Made the first word of the headline blue."
+    },
+    {
+      "brief": "fl-clean",
+      "edit": "try a different layout",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 18,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Switched to a split layout for a fresh look."
+    },
+    {
+      "brief": "fl-plumb",
+      "edit": "make the headline red",
+      "retried": false,
+      "ops": 4,
+      "opNames": [
+        "transform",
+        "transform",
+        "transform",
+        "move"
+      ],
+      "applied": 4,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 94,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I have adjusted the decorative shapes to fit within the page boundaries and centered the phone number within its call-to-action button for a clean, balanced lay"
+    },
+    {
+      "brief": "fl-plumb",
+      "edit": "change the button text to 'Book now'",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 9,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I have updated the call-to-action button text to 'Book now'."
+    },
+    {
+      "brief": "fl-plumb",
+      "edit": "use a darker color palette",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 9,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I have updated the design to use a darker, high-contrast midnight-gold color palette."
+    },
+    {
+      "brief": "fl-plumb",
+      "edit": "align the list with the headline",
+      "retried": false,
+      "ops": 4,
+      "opNames": [
+        "compose",
+        "transform",
+        "transform",
+        "transform"
+      ],
+      "applied": 11,
+      "changed": true,
+      "dropped": [
+        "transform: no matching objects — nothing reshaped"
+      ],
+      "broken": 0,
+      "critic": 94,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I have updated the design with a darker midnight-gold palette and aligned the call to action and elements with the layout blueprint."
+    },
+    {
+      "brief": "fl-plumb",
+      "edit": "make the button bigger",
+      "retried": false,
+      "ops": 2,
+      "opNames": [
+        "transform",
+        "transform"
+      ],
+      "applied": 2,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 92,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I have increased the size of the book button to make it more prominent."
+    },
+    {
+      "brief": "fl-plumb",
+      "edit": "delete the badge",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "delete"
+      ],
+      "applied": 1,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I have removed the badge from the design."
+    },
+    {
+      "brief": "fl-plumb",
+      "edit": "add a tagline under the headline: 'Since 2020'",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 10,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I have added the tagline 'Since 2020' under the headline."
+    },
+    {
+      "brief": "fl-plumb",
+      "edit": "make the first word of the headline blue",
+      "retried": false,
+      "ops": 0,
+      "opNames": [],
+      "applied": 0,
+      "changed": false,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": true,
+      "errorKind": "bad_json",
+      "reply": "I see 10 objects (1 selected). Try: “dusk palette”, “add a hero rect”, or “tidy alignment”."
+    },
+    {
+      "brief": "fl-plumb",
+      "edit": "try a different layout",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 10,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 99,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I've updated the layout to a bold poster style, giving the design a fresh, high-impact feel while keeping all your details intact."
+    },
+    {
+      "brief": "fl-tutor",
+      "edit": "make the headline red",
+      "retried": false,
+      "ops": 0,
+      "opNames": [],
+      "applied": 0,
+      "changed": false,
+      "dropped": [],
+      "broken": 0,
+      "critic": 99,
+      "fallback": true,
+      "errorKind": "bad_json",
+      "reply": "I see 10 objects (1 selected). Try: “dusk palette”, “add a hero rect”, or “tidy alignment”."
+    },
+    {
+      "brief": "fl-tutor",
+      "edit": "change the button text to 'Book now'",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 10,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 99,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I've updated the button text to 'Book now' as requested."
+    },
+    {
+      "brief": "fl-tutor",
+      "edit": "use a darker color palette",
+      "retried": false,
+      "ops": 5,
+      "opNames": [
+        "compose",
+        "transform",
+        "transform",
+        "transform",
+        "transform"
+      ],
+      "applied": 14,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I've updated the color palette to midnight-gold for a darker, more premium look, and fixed the ellipse sizing and button overlap issues."
+    },
+    {
+      "brief": "fl-tutor",
+      "edit": "align the list with the headline",
+      "retried": true,
+      "ops": 1,
+      "opNames": [
+        "align"
+      ],
+      "applied": 1,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I've aligned the contact and CTA elements with the main headline structure."
+    },
+    {
+      "brief": "fl-tutor",
+      "edit": "make the button bigger",
+      "retried": false,
+      "ops": 2,
+      "opNames": [
+        "transform",
+        "transform"
+      ],
+      "applied": 1,
+      "changed": true,
+      "dropped": [
+        "transform: no matching objects — nothing reshaped"
+      ],
+      "broken": 0,
+      "critic": 96,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I've increased the size of the CTA button to give it more visual prominence on the flyer."
+    },
+    {
+      "brief": "fl-tutor",
+      "edit": "delete the badge",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 10,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 99,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I've removed the badge from the design as requested."
+    },
+    {
+      "brief": "fl-tutor",
+      "edit": "add a tagline under the headline: 'Since 2020'",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 11,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 99,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I've added the tagline 'Since 2020' under the headline as requested."
+    },
+    {
+      "brief": "fl-tutor",
+      "edit": "make the first word of the headline blue",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "style"
+      ],
+      "applied": 1,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 99,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I've styled the first word of the headline in blue."
+    },
+    {
+      "brief": "fl-tutor",
+      "edit": "try a different layout",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 9,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "I've updated the layout to a bold style to give the tutoring flyer a fresh, impactful look."
+    },
+    {
+      "brief": "fl-sale",
+      "edit": "make the headline red",
+      "retried": false,
+      "ops": 3,
+      "opNames": [
+        "style",
+        "transform",
+        "transform"
+      ],
+      "applied": 3,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 87,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Made the headline red for Urban Thread."
+    },
+    {
+      "brief": "fl-sale",
+      "edit": "change the button text to 'Book now'",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 13,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Updated the button text to 'Book now'."
+    },
+    {
+      "brief": "fl-sale",
+      "edit": "use a darker color palette",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 13,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Switched to a darker, more dramatic palette to match the bold urban aesthetic while keeping all layouts and text aligned."
+    },
+    {
+      "brief": "fl-sale",
+      "edit": "align the list with the headline",
+      "retried": false,
+      "ops": 2,
+      "opNames": [
+        "transform",
+        "transform"
+      ],
+      "applied": 2,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 98,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Aligned the list and elements with the headline for a cleaner, cohesive urban layout."
+    },
+    {
+      "brief": "fl-sale",
+      "edit": "make the button bigger",
+      "retried": false,
+      "ops": 2,
+      "opNames": [
+        "transform",
+        "move"
+      ],
+      "applied": 2,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Made the CTA button larger and better proportioned for easy interaction."
+    },
+    {
+      "brief": "fl-sale",
+      "edit": "delete the badge",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 9,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Deleted the badge as requested, updating the layout to keep the remaining design clean and balanced."
+    },
+    {
+      "brief": "fl-sale",
+      "edit": "add a tagline under the headline: 'Since 2020'",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 9,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Added the tagline 'Since 2020' under the headline, maintaining the clean editorial hierarchy."
+    },
+    {
+      "brief": "fl-sale",
+      "edit": "make the first word of the headline blue",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "style"
+      ],
+      "applied": 1,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 92,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Made the first word of the headline blue."
+    },
+    {
+      "brief": "fl-sale",
+      "edit": "try a different layout",
+      "retried": false,
+      "ops": 1,
+      "opNames": [
+        "compose"
+      ],
+      "applied": 10,
+      "changed": true,
+      "dropped": [],
+      "broken": 0,
+      "critic": 97,
+      "fallback": false,
+      "errorKind": null,
+      "reply": "Changed the layout to split format."
+    }
+  ]
+}

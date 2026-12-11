@@ -1,0 +1,41 @@
+{
+ "summary": {
+  "label": "groq-smoke",
+  "at": "2026-11-05T13:17:56.037Z",
+  "briefs": 3,
+  "provider": "groq",
+  "mode": "adapt",
+  "lite": false,
+  "critique": false,
+  "effort": "high",
+  "maxRepairs": 3,
+  "passRate": 0,
+  "firstTryPass": 0,
+  "judgeMean": 0,
+  "judged": 0,
+  "byFormat": {
+   "flyer": 0,
+   "poster": 0,
+   "social": 0
+  },
+  "costUsd": 0,
+  "medianSec": 0
+ },
+ "rows": [
+  {
+   "id": "fl-yoga",
+   "format": "flyer",
+   "error": "groq 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m34q1zcwe5psbda1frmw76vr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9249, please reduce your message siz"
+  },
+  {
+   "id": "po-jazz",
+   "format": "poster",
+   "error": "groq 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m34q1zcwe5psbda1frmw76vr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8820, please reduce your message siz"
+  },
+  {
+   "id": "so-coffee",
+   "format": "social",
+   "error": "groq 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m34q1zcwe5psbda1frmw76vr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9082, please reduce your message siz"
+  }
+ ]
+}

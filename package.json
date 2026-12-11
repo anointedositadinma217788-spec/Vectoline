@@ -1,0 +1,59 @@
+{
+  "name": "gimoo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:all": "npm run server & vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "server": "node server/index.js",
+    "test": "node --test server/*.test.js server/design/*.test.js",
+    "bench": "node --import ./bench/loader.mjs bench/run.ts",
+    "bench:judge": "node --import ./bench/loader.mjs bench/judge.ts",
+    "bench:offline": "node --import ./bench/loader.mjs bench/offline.ts",
+    "build:corpus": "node scripts/build-template-corpus.mjs",
+    "check:ai": "node --import ./bench/loader.mjs bench/check-scene.ts && node --import ./bench/loader.mjs bench/check-compose.ts && node --import ./bench/loader.mjs bench/check-variants.ts && node --import ./bench/loader.mjs bench/check-refs.ts && node --import ./bench/loader.mjs bench/check-clipboard.ts && node --import ./bench/loader.mjs bench/check-clip.ts && node --import ./bench/loader.mjs bench/check-vision.ts && node --import ./bench/loader.mjs bench/check-engine.ts && node --import ./bench/loader.mjs bench/check-repeat.ts && node --import ./bench/loader.mjs bench/check-textpath.ts && node --import ./bench/loader.mjs bench/check-outline.ts && node --import ./bench/loader.mjs bench/check-persist.ts && node --import ./bench/loader.mjs bench/check-storage.ts && node --import ./bench/loader.mjs bench/check-ai-edits.ts && node --import ./bench/loader.mjs bench/check-editor.ts && node --import ./bench/loader.mjs bench/check-mobile.ts && node --import ./bench/loader.mjs bench/check-backup.ts && node --import ./bench/loader.mjs bench/check-colors.ts && node --import ./bench/loader.mjs bench/check-rulers.ts && node --import ./bench/loader.mjs bench/check-feel.ts && node --import ./bench/loader.mjs bench/check-page-style.ts && node --import ./bench/loader.mjs bench/check-text-align.ts && node --import ./bench/loader.mjs bench/check-template-kit.ts && node --import ./bench/loader.mjs bench/check-templates.ts && node --import ./bench/loader.mjs bench/check-gate.ts && node --import ./bench/loader.mjs bench/check-program.ts && node --import ./bench/loader.mjs bench/check-studio.ts && node --import ./bench/loader.mjs bench/check-imageedit.ts && node --import ./bench/loader.mjs bench/check-focus.ts && node --import ./bench/loader.mjs bench/check-cursors.ts && node --import ./bench/loader.mjs bench/check-ui-contract.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.135.0",
+    "@fontsource/bebas-neue": "^5.3.0",
+    "@fontsource/bricolage-grotesque": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/lobster": "^5.3.0",
+    "@fontsource/merriweather": "^5.3.0",
+    "@fontsource/oswald": "^5.3.0",
+    "@fontsource/playfair-display": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "@huggingface/transformers": "4.3.1",
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "framer-motion": "^13.5.1",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.46.0",
+    "opentype.js": "^1.3.4",
+    "polygon-clipping": "^0.15.7",
+    "quickjs-emscripten-core": "0.32.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "svg2pdf.js": "^2.8.1",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/opentype.js": "^1.3.10",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "oxlint": "^1.81.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0"
+  }
+}

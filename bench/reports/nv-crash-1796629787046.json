@@ -1,0 +1,255 @@
+{
+ "summary": {
+  "label": "nv-crash",
+  "at": "2026-12-07T07:49:47.045Z",
+  "briefs": 1,
+  "provider": "nvidia",
+  "mode": "app",
+  "lite": false,
+  "critique": false,
+  "effort": "high",
+  "maxRepairs": 2,
+  "revised": 0,
+  "tidyLeft": 0,
+  "passRate": 0,
+  "firstTryPass": 0,
+  "judgeMean": 0,
+  "judged": 0,
+  "byFormat": {
+   "social": 0
+  },
+  "costUsd": 0,
+  "medianSec": 66
+ },
+ "rows": [
+  {
+   "id": "so-fbcover",
+   "format": "social",
+   "presetId": "fbcover",
+   "passed": false,
+   "gateErrors": 1,
+   "revised": false,
+   "tidyLeft": [],
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 21511,
+     "costUsd": 0,
+     "outTokens": 782,
+     "result": "program"
+    },
+    {
+     "kind": "repair",
+     "ms": 14238,
+     "costUsd": 0,
+     "outTokens": 795,
+     "result": "program"
+    },
+    {
+     "kind": "repair",
+     "ms": 13194,
+     "costUsd": 0,
+     "outTokens": 777,
+     "result": "program"
+    },
+    {
+     "kind": "repair",
+     "ms": 16746,
+     "costUsd": 0,
+     "outTokens": 846,
+     "result": "program"
+    }
+   ],
+   "calls": 4,
+   "costUsd": 0,
+   "ms": 66249,
+   "program": "function build(w, h) {\n  const k = kit(w, h, \"teal\", \"impact\");\n  const { u, pal: p, m, cw, w: pw, h: ph } = k;\n\n  // Full-bleed gradient background (dark teal to surface)\n  k.bg(linear(135, [p.bg, 0], [p.surface, 0.4], [p.accent2, 1]));\n\n  // Top zone: brand + subtle globe icon (both white)\n  const topY = m;\n  const brand = k.eyebrow(\"Coastal Kayak Tours\", m, topY, {\n    size: u * 3.2,\n    color: \"#ffffff\",\n    tracking: 0.12,\n    upper: true,\n  });\n  k.icon(\"globe\", pw - m - u * 5, topY + u * 0.5, u * 5, \"#ffffff\", { opacity: 0.7 });\n\n  // Middle zone: giant headline centred (white, accent on \"hidden\")\n  const headline = k.head(\"Paddle the hidden coast\", m, 0, {\n    size: u * 14,\n    width: cw,\n    align: \"center\",\n    color: \"#ffffff\",\n    accent: { word: \"hidden\", color: p.accent },\n    name: \"headline\",\n  });\n  k.centerY([headline], ph * 0.15, ph * 0.75);\n\n  // Bottom zone: wave band in warm accent (sand)\n  const waveH = ph * 0.35;\n  const waveY = ph - waveH;\n  k.wave(waveY, u * 6, p.accent, { waves: 3, up: true });\n\n  // Schedule text on wave (explicit dark teal for contrast on warm sand)\n  const schedule = k.body(\"Tours daily from April\", 0, 0, {\n    size: u * 3.6,\n    width: pw,\n    align: \"center\",\n    color: \"#0f2e2f\",\n    weight: 500,\n  });\n  k.centerY([schedule], waveY + u * 4, ph - m - u * 18);\n\n  // CTA pill: explicit dark teal bg, white text\n  const cta = k.pill(\"Book now\", pw / 2, 0, {\n    size: u * 3.8,\n    anchor: \"center\",\n    bg: \"#0f2e2f\",\n    color: \"#ffffff\",\n    padX: u * 6,\n    padY: u * 1.8,\n    rx: u * 4,\n    minW: cw * 0.5,\n  });\n  k.pinBottom([cta.box, cta.label], ph - m);\n\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "plx6m6j_0",
+     "name": "background",
+     "x": -425,
+     "y": -157,
+     "w": 851,
+     "h": 315,
+     "rotation": 0,
+     "fill": {
+      "angle": 135,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#0f2e2f"
+       },
+       {
+        "offset": 0.4,
+        "color": "#173f40"
+       },
+       {
+        "offset": 1,
+        "color": "#67c5b3"
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "plx6m6j_1",
+     "name": "COASTAL KAYAK TOURS",
+     "kind": "text",
+     "x": -401,
+     "y": -133,
+     "w": 143,
+     "h": 13,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "COASTAL KAYAK TOURS",
+     "lines": [
+      "COASTAL KAYAK TOURS"
+     ],
+     "wrapW": null,
+     "fontSize": 10.08,
+     "fontWeight": 600,
+     "fontFamily": "Work Sans",
+     "letterSpacing": 0.12
+    },
+    {
+     "id": "plx6m6j_2",
+     "name": "globe icon",
+     "x": 386,
+     "y": -132,
+     "w": 16,
+     "h": 16,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#ffffff",
+     "strokeWidth": 1.3125,
+     "opacity": 0.7,
+     "kind": "path",
+     "d": "M7.9 2 C11.2 2 13.8 4.6 13.8 7.9 C13.8 11.2 11.2 13.8 7.9 13.8 C4.6 13.8 2 11.2 2 7.9 C2 4.6 4.6 2 7.9 2 Z M2 7.9 L13.8 7.9 M7.9 2 C6.2 3.9 5.6 5.9 5.6 7.9 C5.6 9.8 6.2 11.8 7.9 13.8 C9.5 11.8 10.2 9.8 10.2 7.9 C10.2 5.9 9.5 3.9 7.9 2 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "plx6m6j_3",
+     "name": "headline",
+     "kind": "text",
+     "x": -401,
+     "y": -42,
+     "w": 803,
+     "h": 53,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Paddle the hidden coast",
+     "lines": [
+      "Paddle the hidden coast"
+     ],
+     "wrapW": 803,
+     "fontSize": 44.1,
+     "fontWeight": 400,
+     "fontFamily": "Anton",
+     "spans": [
+      {
+       "start": 11,
+       "end": 17,
+       "fill": "#f2b880"
+      }
+     ],
+     "align": "center"
+    },
+    {
+     "id": "plx6m6j_4",
+     "name": "wave",
+     "x": -425,
+     "y": -157,
+     "w": 851,
+     "h": 224,
+     "rotation": 0,
+     "fill": "#f2b880",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M0 0 L851 0 L851 204.8 C780.1 223.7 780.1 223.7 709.2 204.8 C638.3 185.9 638.3 185.9 567.3 204.8 C496.4 223.7 496.4 223.7 425.5 204.8 C354.6 185.9 354.6 185.9 283.7 204.8 C212.8 223.7 212.8 223.7 141.8 204.8 C70.9 185.9 70.9 185.9 0 204.8 Z"
+    },
+    {
+     "id": "plx6m6j_5",
+     "name": "Tours daily from April",
+     "kind": "text",
+     "x": -425,
+     "y": 61,
+     "w": 851,
+     "h": 14,
+     "rotation": 0,
+     "fill": "#0f2e2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Tours daily from April",
+     "lines": [
+      "Tours daily from April"
+     ],
+     "wrapW": 851,
+     "fontSize": 11.34,
+     "fontWeight": 500,
+     "fontFamily": "Work Sans",
+     "align": "center"
+    },
+    {
+     "id": "plx6m6j_8",
+     "name": "Book now button",
+     "x": -201,
+     "y": 108,
+     "w": 402,
+     "h": 26,
+     "rotation": 0,
+     "fill": "#0f2e2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "plx6m6j_6",
+     "kind": "rect",
+     "rx": 13
+    },
+    {
+     "id": "plx6m6j_9",
+     "name": "Book now",
+     "kind": "text",
+     "x": -201,
+     "y": 113,
+     "w": 402,
+     "h": 15,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Book now",
+     "lines": [
+      "Book now"
+     ],
+     "wrapW": 402,
+     "fontSize": 11.969999999999999,
+     "fontWeight": 600,
+     "fontFamily": "Work Sans",
+     "groupId": "plx6m6j_6",
+     "align": "center"
+    }
+   ],
+   "page": {
+    "w": 851,
+    "h": 315,
+    "presetId": "fbcover"
+   }
+  }
+ ]
+}

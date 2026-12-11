@@ -1,0 +1,41 @@
+{
+ "summary": {
+  "label": "gemini-smoke",
+  "at": "2026-11-05T13:18:30.942Z",
+  "briefs": 3,
+  "provider": "gemini",
+  "mode": "adapt",
+  "lite": false,
+  "critique": false,
+  "effort": "high",
+  "maxRepairs": 3,
+  "passRate": 0,
+  "firstTryPass": 0,
+  "judgeMean": 0,
+  "judged": 0,
+  "byFormat": {
+   "flyer": 0,
+   "poster": 0,
+   "social": 0
+  },
+  "costUsd": 0,
+  "medianSec": 0
+ },
+ "rows": [
+  {
+   "id": "fl-yoga",
+   "format": "flyer",
+   "error": "gemini 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+   "id": "po-jazz",
+   "format": "poster",
+   "error": "gemini 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+   "id": "so-coffee",
+   "format": "social",
+   "error": "gemini 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  }
+ ]
+}

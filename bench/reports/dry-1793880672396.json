@@ -1,0 +1,1851 @@
+{
+ "summary": {
+  "label": "dry",
+  "at": "2026-11-05T12:11:12.395Z",
+  "briefs": 5,
+  "critique": false,
+  "effort": "high",
+  "maxRepairs": 2,
+  "passRate": 80,
+  "firstTryPass": 4,
+  "judgeMean": 0,
+  "judged": 0,
+  "byFormat": {
+   "poster": 0,
+   "social": 0,
+   "card": 0,
+   "flyer": 0,
+   "logo": 0
+  },
+  "costUsd": 0,
+  "medianSec": 0
+ },
+ "rows": [
+  {
+   "id": "po-jazz",
+   "format": "poster",
+   "presetId": "poster",
+   "anchor": "ent-blue",
+   "inspiration": [
+    "evt-date",
+    "prt-gig"
+   ],
+   "passed": true,
+   "gateErrors": 0,
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 1,
+     "costUsd": 0,
+     "outTokens": 0,
+     "result": "pass"
+    }
+   ],
+   "calls": 1,
+   "costUsd": 0,
+   "ms": 400,
+   "program": "const P = (id, bg, surface, ink, muted, accent, accent2, onAccent, dark = false) => ({ id, bg, surface, ink, muted, accent, accent2, onAccent, dark });\n/* Jazz LP — Blue Note style: toned club photo, gold rule, serif title */\nfunction build(w, h) {\n  const k = kit(w, h, P(\"bluehour\", \"#0f1e3a\", \"#17294d\", \"#f3ead8\", \"#aebad0\", \"#e0a948\", \"#3f6ad8\", \"#0f1e3a\", true), \"classic\");\n  const { m, u, pal } = k;\n  k.bg();\n  const ph = h * 0.56;\n  k.photo(\"restaurant2\", 0, 0, w, ph, { name: \"club room\" });\n  k.rect(0, 0, w, ph, linear(180, [\"#0f1e3a\", 0, 0.35], [\"#0f1e3a\", 1, 0.7]), { name: \"blue tone\" });\n  k.rect(0, ph, w, u * 1.4, pal.accent, { name: \"gold rule\" });\n  k.rect(0, ph + u * 1.4, w * 0.38, u * 1.4, pal.ink, { name: \"cream rule\" });\n  k.badge(w - m - u * 10, ph + u * 0.7, u * 10, \"LIVE\", { size: u * 4.4, bg: pal.accent, color: pal.onAccent, shadow: softShadow(k, 1) });\n  const e = k.eyebrow(\"Blue Hour Quartet\", m, ph + u * 8, { size: u * 2.4, color: pal.accent });\n  const t = k.head(\"Last Set\", m, k.below(e, u * 0.8), { size: u * 16, color: pal.ink, name: \"title\" });\n  k.body(\"Recorded live at The Lantern  ·  8 tracks\", m, k.below(t, u * 0.6), { size: u * 2.4, color: pal.muted });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pb_0",
+     "name": "background",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 2245,
+     "rotation": 0,
+     "fill": "#0f1e3a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_1",
+     "name": "club room frame",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 1257,
+     "rotation": 0,
+     "fill": "#262626",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_2",
+     "name": "club room",
+     "x": -942,
+     "y": -1122,
+     "w": 1887,
+     "h": 1258,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8Mnx8cmVzdGF1cmFudCUyMGludGVyaW9yJTIwd2FybXxlbnwxfDB8fHwxNzkzODcyMTQ3fDA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 1600,
+     "clip": {
+      "frameId": "pb_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "poI7DelFiVA",
+      "title": "photo of pub set in room during daytime",
+      "creator": "Jason Leung",
+      "creatorUrl": "https://unsplash.com/@ninjason?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/photo-of-pub-set-in-room-during-daytime-poI7DelFiVA?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#262626"
+     }
+    },
+    {
+     "id": "pb_3",
+     "name": "blue tone",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 1257,
+     "rotation": 0,
+     "fill": {
+      "angle": 180,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#0f1e3a",
+        "opacity": 0.35
+       },
+       {
+        "offset": 1,
+        "color": "#0f1e3a",
+        "opacity": 0.7
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_4",
+     "name": "gold rule",
+     "x": -793,
+     "y": 135,
+     "w": 1587,
+     "h": 22,
+     "rotation": 0,
+     "fill": "#e0a948",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_5",
+     "name": "cream rule",
+     "x": -793,
+     "y": 157,
+     "w": 603,
+     "h": 22,
+     "rotation": 0,
+     "fill": "#f3ead8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_7",
+     "name": "badge",
+     "x": 357,
+     "y": -13,
+     "w": 317,
+     "h": 317,
+     "rotation": 0,
+     "fill": "#e0a948",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 19,
+      "blur": 32,
+      "opacity": 0.18
+     },
+     "groupId": "pb_6",
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_9",
+     "name": "LIVE",
+     "kind": "text",
+     "x": 389,
+     "y": 104,
+     "w": 254,
+     "h": 84,
+     "rotation": 0,
+     "fill": "#0f1e3a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "LIVE",
+     "lines": [
+      "LIVE"
+     ],
+     "wrapW": 254,
+     "fontSize": 69.828,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display",
+     "groupId": "pb_6",
+     "align": "center"
+    },
+    {
+     "id": "pb_10",
+     "name": "BLUE HOUR QUARTET",
+     "kind": "text",
+     "x": -674,
+     "y": 262,
+     "w": 473,
+     "h": 46,
+     "rotation": 0,
+     "fill": "#e0a948",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "BLUE HOUR QUARTET",
+     "lines": [
+      "BLUE HOUR QUARTET"
+     ],
+     "wrapW": null,
+     "fontSize": 38.087999999999994,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_11",
+     "name": "title",
+     "kind": "text",
+     "x": -674,
+     "y": 321,
+     "w": 880,
+     "h": 305,
+     "rotation": 0,
+     "fill": "#f3ead8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Last Set",
+     "lines": [
+      "Last Set"
+     ],
+     "wrapW": null,
+     "fontSize": 253.92,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display"
+    },
+    {
+     "id": "pb_12",
+     "name": "Recorded live at The Lan",
+     "kind": "text",
+     "x": -674,
+     "y": 636,
+     "w": 694,
+     "h": 46,
+     "rotation": 0,
+     "fill": "#aebad0",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Recorded live at The Lantern  ·  8 tracks",
+     "lines": [
+      "Recorded live at The Lantern  ·  8 tracks"
+     ],
+     "wrapW": null,
+     "fontSize": 38.087999999999994,
+     "fontWeight": 400,
+     "fontFamily": "DM Sans"
+    }
+   ],
+   "page": {
+    "w": 1587,
+    "h": 2245,
+    "presetId": "poster"
+   }
+  },
+  {
+   "id": "so-hiring",
+   "format": "social",
+   "presetId": "sq",
+   "anchor": "biz-hire",
+   "inspiration": [
+    "evt-jobs",
+    "prt-star"
+   ],
+   "passed": false,
+   "gateErrors": 2,
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 0,
+     "costUsd": 0,
+     "outTokens": 0,
+     "result": "2 gate issue(s)"
+    },
+    {
+     "kind": "repair",
+     "ms": 0,
+     "costUsd": 0,
+     "outTokens": 0,
+     "result": "2 gate issue(s)"
+    },
+    {
+     "kind": "repair",
+     "ms": 0,
+     "costUsd": 0,
+     "outTokens": 0,
+     "result": "2 gate issue(s)"
+    }
+   ],
+   "calls": 3,
+   "costUsd": 0,
+   "ms": 520,
+   "program": "/* Hiring post — rounded office photo, heavy role title, chips, CTA bar */\nfunction build(w, h) {\n  const k = kit(w, h, \"sunset\", \"heavy\");\n  const { u, m, cw, pal } = k;\n  const red = \"#c8381c\";\n  k.bg(\"#fff4e8\");\n  k.circle(w - m * 0.6, m * 1.6, u * 18, pal.accent2, { name: \"sun\", opacity: 90 });\n  const ph = k.photo(\"office4\", m, m, cw, h * 0.4, { shape: \"round\", rx: u * 3, name: \"team photo\", shadow: softShadow(k, 1) });\n  k.pill(\"WE'RE HIRING\", m + u * 3, m + u * 3, { size: u * 2.4, bg: red, color: \"#ffffff\", shadow: softShadow(k, 0.6) });\n  const ey = k.eyebrow(\"Design team  ·  Northbeam\", m, k.below(ph, u * 5), { size: u * 2.2, color: red });\n  const t = k.head(\"Senior Product Designer\", m, k.below(ey, u * 1.5), { size: u * 7.6, width: cw, color: pal.ink, name: \"role\" });\n  let x = m;\n  const cy = k.below(t, u * 3.5);\n  for (const c of [\"Remote · EU / US\", \"$140–170k\", \"Full-time\"]) {\n    const p = k.pill(c, x, cy, { size: u * 2.3, bg: \"#ffffff\", color: pal.ink, stroke: \"#e6d6c4\", strokeWidth: Math.max(1, u * 0.2) });\n    x += p.w + u * 1.5;\n  }\n  k.body(\"Shape calm, useful software for 40,000 independent shops. You'll own checkout end to end with a small, kind team.\", m, cy + u * 9, { size: u * 2.4, width: cw * 0.9, color: pal.muted });\n  const bh = u * 9.5, by = h - m - bh;\n  k.rect(m, by, cw, bh, linear(90, pal.ink, \"#3a2b52\"), { rx: u * 2, name: \"cta bar\" });\n  k.text(\"Apply by November 30\", m + u * 4, by + bh / 2 - u * 1.45, { size: u * 2.4, font: k.pair.body, weight: 700, color: \"#ffffff\" });\n  k.text(\"northbeam.co/jobs  →\", w - m - u * 4, by + bh / 2 - u * 1.45, { size: u * 2.4, font: k.pair.body, weight: 700, color: pal.accent2, align: \"right\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pb_0",
+     "name": "background",
+     "x": -540,
+     "y": -540,
+     "w": 1080,
+     "h": 1080,
+     "rotation": 0,
+     "fill": "#fff4e8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_1",
+     "name": "sun",
+     "x": 297,
+     "y": -605,
+     "w": 389,
+     "h": 389,
+     "rotation": 0,
+     "fill": "#ffb627",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 90,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_2",
+     "name": "team photo frame",
+     "x": -459,
+     "y": -459,
+     "w": 918,
+     "h": 432,
+     "rotation": 0,
+     "fill": "#262626",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 13,
+      "blur": 32,
+      "opacity": 0.18
+     },
+     "kind": "rect",
+     "rx": 32
+    },
+    {
+     "id": "pb_3",
+     "name": "team photo",
+     "x": -459,
+     "y": -543,
+     "w": 919,
+     "h": 602,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1603201667230-bd139210db18?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8NHx8dGVhbSUyMG1lZXRpbmclMjBvZmZpY2V8ZW58MXwwfHx8MTc5Mzg3MjE0M3ww&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 1569,
+     "clip": {
+      "frameId": "pb_2"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "UpsEF48wAgk",
+      "title": "Four people collaborating around a laptop on a table in a modern office",
+      "creator": "Cherrydeck",
+      "creatorUrl": "https://unsplash.com/@cherrydeck?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/people-collaborating-in-modern-office-workspace-UpsEF48wAgk?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#262626"
+     }
+    },
+    {
+     "id": "pb_6",
+     "name": "WE'RE HIRING button",
+     "x": -427,
+     "y": -427,
+     "w": 243,
+     "h": 64,
+     "rotation": 0,
+     "fill": "#c8381c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 8,
+      "blur": 19,
+      "opacity": 0.108
+     },
+     "groupId": "pb_4",
+     "kind": "rect",
+     "rx": 32
+    },
+    {
+     "id": "pb_7",
+     "name": "WE'RE HIRING",
+     "kind": "text",
+     "x": -427,
+     "y": -411,
+     "w": 243,
+     "h": 32,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "WE'RE HIRING",
+     "lines": [
+      "WE'RE HIRING"
+     ],
+     "wrapW": 243,
+     "fontSize": 25.92,
+     "fontWeight": 700,
+     "fontFamily": "Archivo",
+     "groupId": "pb_4",
+     "align": "center"
+    },
+    {
+     "id": "pb_8",
+     "name": "DESIGN TEAM  ·  NORTHBEA",
+     "kind": "text",
+     "x": -459,
+     "y": 27,
+     "w": 433,
+     "h": 29,
+     "rotation": 0,
+     "fill": "#c8381c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "DESIGN TEAM  ·  NORTHBEAM",
+     "lines": [
+      "DESIGN TEAM  ·  NORTHBEAM"
+     ],
+     "wrapW": null,
+     "fontSize": 23.760000000000005,
+     "fontWeight": 700,
+     "fontFamily": "Archivo",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_9",
+     "name": "role",
+     "kind": "text",
+     "x": -459,
+     "y": 72,
+     "w": 668,
+     "h": 197,
+     "rotation": 0,
+     "fill": "#241a33",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Senior Product Designer",
+     "lines": [
+      "Senior Product",
+      "Designer"
+     ],
+     "wrapW": 918,
+     "fontSize": 82.08,
+     "fontWeight": 400,
+     "fontFamily": "Archivo Black"
+    },
+    {
+     "id": "pb_12",
+     "name": "Remote · EU / US button",
+     "x": -459,
+     "y": 307,
+     "w": 254,
+     "h": 61,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "#e6d6c4",
+     "strokeWidth": 2.16,
+     "opacity": 100,
+     "groupId": "pb_10",
+     "kind": "rect",
+     "rx": 30
+    },
+    {
+     "id": "pb_13",
+     "name": "Remote · EU / US",
+     "kind": "text",
+     "x": -459,
+     "y": 322,
+     "w": 254,
+     "h": 30,
+     "rotation": 0,
+     "fill": "#241a33",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Remote · EU / US",
+     "lines": [
+      "Remote · EU / US"
+     ],
+     "wrapW": 254,
+     "fontSize": 24.84,
+     "fontWeight": 700,
+     "fontFamily": "Archivo",
+     "groupId": "pb_10",
+     "align": "center"
+    },
+    {
+     "id": "pb_16",
+     "name": "$140–170k button",
+     "x": -189,
+     "y": 307,
+     "w": 187,
+     "h": 61,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "#e6d6c4",
+     "strokeWidth": 2.16,
+     "opacity": 100,
+     "groupId": "pb_14",
+     "kind": "rect",
+     "rx": 30
+    },
+    {
+     "id": "pb_17",
+     "name": "$140–170k",
+     "kind": "text",
+     "x": -189,
+     "y": 322,
+     "w": 187,
+     "h": 30,
+     "rotation": 0,
+     "fill": "#241a33",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "$140–170k",
+     "lines": [
+      "$140–170k"
+     ],
+     "wrapW": 187,
+     "fontSize": 24.84,
+     "fontWeight": 700,
+     "fontFamily": "Archivo",
+     "groupId": "pb_14",
+     "align": "center"
+    },
+    {
+     "id": "pb_20",
+     "name": "Full-time button",
+     "x": 14,
+     "y": 307,
+     "w": 159,
+     "h": 61,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "#e6d6c4",
+     "strokeWidth": 2.16,
+     "opacity": 100,
+     "groupId": "pb_18",
+     "kind": "rect",
+     "rx": 30
+    },
+    {
+     "id": "pb_21",
+     "name": "Full-time",
+     "kind": "text",
+     "x": 14,
+     "y": 322,
+     "w": 159,
+     "h": 30,
+     "rotation": 0,
+     "fill": "#241a33",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Full-time",
+     "lines": [
+      "Full-time"
+     ],
+     "wrapW": 159,
+     "fontSize": 24.84,
+     "fontWeight": 700,
+     "fontFamily": "Archivo",
+     "groupId": "pb_18",
+     "align": "center"
+    },
+    {
+     "id": "pb_22",
+     "name": "Shape calm, useful softw",
+     "kind": "text",
+     "x": -459,
+     "y": 404,
+     "w": 795,
+     "h": 63,
+     "rotation": 0,
+     "fill": "#665a77",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Shape calm, useful software for 40,000 independent shops. You'll own checkout end to end with a small, kind team.",
+     "lines": [
+      "Shape calm, useful software for 40,000 independent shops. You'll own",
+      "checkout end to end with a small, kind team."
+     ],
+     "wrapW": 826,
+     "fontSize": 25.92,
+     "fontWeight": 400,
+     "fontFamily": "Archivo"
+    },
+    {
+     "id": "pb_23",
+     "name": "cta bar",
+     "x": -459,
+     "y": 356,
+     "w": 918,
+     "h": 103,
+     "rotation": 0,
+     "fill": {
+      "angle": 90,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#241a33"
+       },
+       {
+        "offset": 1,
+        "color": "#3a2b52"
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 22
+    },
+    {
+     "id": "pb_24",
+     "name": "Apply by November 30",
+     "kind": "text",
+     "x": -416,
+     "y": 392,
+     "w": 276,
+     "h": 32,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Apply by November 30",
+     "lines": [
+      "Apply by November 30"
+     ],
+     "wrapW": null,
+     "fontSize": 25.92,
+     "fontWeight": 700,
+     "fontFamily": "Archivo"
+    },
+    {
+     "id": "pb_25",
+     "name": "northbeam.co/jobs  →",
+     "kind": "text",
+     "x": 154,
+     "y": 392,
+     "w": 262,
+     "h": 32,
+     "rotation": 0,
+     "fill": "#ffb627",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "northbeam.co/jobs  →",
+     "lines": [
+      "northbeam.co/jobs  →"
+     ],
+     "wrapW": null,
+     "fontSize": 25.92,
+     "fontWeight": 700,
+     "fontFamily": "Archivo",
+     "align": "right"
+    }
+   ],
+   "page": {
+    "w": 1080,
+    "h": 1080,
+    "presetId": "sq"
+   }
+  },
+  {
+   "id": "bc-law",
+   "format": "card",
+   "presetId": "bizcard",
+   "anchor": "biz-cardmin",
+   "inspiration": [
+    "nic-counsel",
+    "web-faces"
+   ],
+   "passed": true,
+   "gateErrors": 0,
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 0,
+     "costUsd": 0,
+     "outTokens": 0,
+     "result": "pass"
+    }
+   ],
+   "calls": 1,
+   "costUsd": 0,
+   "ms": 23,
+   "program": "/** move one object so its bottom edge sits at page-y `y` */\nfunction pinBottom(k, o, y) {\n  o.y += Math.round(y - k.below(o));\n  return o;\n}\n/* Minimal card — warm white, serif name, dark monogram panel */\nfunction build(w, h) {\n  const k = kit(w, h, \"mono\", \"classic\");\n  const { u } = k;\n  const m = u * 9;\n  k.bg(\"#fbfaf7\");\n  const pw = w * 0.34, px = w - pw, pcx = px + pw / 2;\n  k.rect(px, 0, pw, h, linear(160, \"#2b3840\", \"#11181d\"), { name: \"brand panel\" });\n  k.circle(w, 0, pw * 0.75, \"#ffffff\", { name: \"panel arc\", opacity: 6 });\n  const mono = k.text(\"JB\", pcx, h / 2 - u * 12, { size: u * 13, font: k.pair.display, color: \"#f4efe6\", align: \"center\", name: \"monogram\" });\n  k.hr(pcx - u * 4, k.below(mono, u * 1.5), u * 8, \"#c9a96e\", Math.max(1, u * 0.45));\n  k.text(\"BECK STUDIO\", pcx, k.below(mono, u * 4.5), { size: u * 3.8, font: k.pair.body, weight: 600, color: \"#cdbf9f\", align: \"center\", tracking: 0.18, name: \"studio\" });\n  const n = k.head(\"Jonas Beck\", m, m - u * 1, { size: u * 9, color: \"#151515\", name: \"name\" });\n  k.eyebrow(\"Architect\", m, k.below(n, u * 1), { size: u * 3.8, color: \"#8a5a2b\", name: \"role\" });\n  const c = k.body(\"jonas@beck.studio\\n+41 79 555 01 20\\nSeefeldstrasse 12, Zürich\", m, 0, { size: u * 4, color: \"#4b4b4b\", name: \"contact\" });\n  pinBottom(k, c, h - m);\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pb_0",
+     "name": "background",
+     "x": -168,
+     "y": -96,
+     "w": 336,
+     "h": 192,
+     "rotation": 0,
+     "fill": "#fbfaf7",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_1",
+     "name": "brand panel",
+     "x": 54,
+     "y": -96,
+     "w": 114,
+     "h": 192,
+     "rotation": 0,
+     "fill": {
+      "angle": 160,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#2b3840"
+       },
+       {
+        "offset": 1,
+        "color": "#11181d"
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_2",
+     "name": "panel arc",
+     "x": 82,
+     "y": -182,
+     "w": 171,
+     "h": 171,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 6,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_3",
+     "name": "monogram",
+     "kind": "text",
+     "x": 98,
+     "y": -23,
+     "w": 26,
+     "h": 30,
+     "rotation": 0,
+     "fill": "#f4efe6",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "JB",
+     "lines": [
+      "JB"
+     ],
+     "wrapW": null,
+     "fontSize": 24.96,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display",
+     "align": "center"
+    },
+    {
+     "id": "pb_4",
+     "name": "rule",
+     "x": 103,
+     "y": 10,
+     "w": 15,
+     "h": 1,
+     "rotation": 0,
+     "fill": "#c9a96e",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_5",
+     "name": "studio",
+     "kind": "text",
+     "x": 81,
+     "y": 16,
+     "w": 60,
+     "h": 9,
+     "rotation": 0,
+     "fill": "#cdbf9f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "BECK STUDIO",
+     "lines": [
+      "BECK STUDIO"
+     ],
+     "wrapW": null,
+     "fontSize": 7.295999999999999,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans",
+     "letterSpacing": 0.18,
+     "align": "center"
+    },
+    {
+     "id": "pb_6",
+     "name": "name",
+     "kind": "text",
+     "x": -151,
+     "y": -81,
+     "w": 85,
+     "h": 21,
+     "rotation": 0,
+     "fill": "#151515",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Jonas Beck",
+     "lines": [
+      "Jonas Beck"
+     ],
+     "wrapW": null,
+     "fontSize": 17.28,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display"
+    },
+    {
+     "id": "pb_7",
+     "name": "role",
+     "kind": "text",
+     "x": -151,
+     "y": -58,
+     "w": 49,
+     "h": 9,
+     "rotation": 0,
+     "fill": "#8a5a2b",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "ARCHITECT",
+     "lines": [
+      "ARCHITECT"
+     ],
+     "wrapW": null,
+     "fontSize": 7.295999999999999,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_8",
+     "name": "contact",
+     "kind": "text",
+     "x": -151,
+     "y": 51,
+     "w": 87,
+     "h": 28,
+     "rotation": 0,
+     "fill": "#4b4b4b",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "jonas@beck.studio\n+41 79 555 01 20\nSeefeldstrasse 12, Zürich",
+     "lines": [
+      "jonas@beck.studio",
+      "+41 79 555 01 20",
+      "Seefeldstrasse 12, Zürich"
+     ],
+     "wrapW": null,
+     "fontSize": 7.68,
+     "fontWeight": 400,
+     "fontFamily": "DM Sans"
+    }
+   ],
+   "page": {
+    "w": 336,
+    "h": 192,
+    "presetId": "bizcard"
+   }
+  },
+  {
+   "id": "fl-yoga",
+   "format": "flyer",
+   "presetId": "flyer",
+   "anchor": "nic-week",
+   "inspiration": [
+    "evt-zen",
+    "web-pulse"
+   ],
+   "passed": true,
+   "gateErrors": 0,
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 0,
+     "costUsd": 0,
+     "outTokens": 0,
+     "result": "pass"
+    }
+   ],
+   "calls": 1,
+   "costUsd": 0,
+   "ms": 601,
+   "program": "/** move a built object so its bottom edge sits at page-space y */\nfunction setBottom(k, o, y) {\n  o.y = Math.round(y - o.h - k.h / 2);\n  return o;\n}\n/** measure a text block without adding it to the page */\nconst measure = (k, s, o) => kit(k.w, k.h, k.pal, k.pair).text(s, 0, 0, o);\n/* Yoga class schedule — outdoor photo header, calm table rows */\nfunction build(w, h) {\n  const k = kit(w, h, \"olive\", \"modern\");\n  const { m, u, pal: p } = k;\n  k.bg();\n  const ph = h * 0.33;\n  k.photo(\"yoga3\", 0, 0, w, ph, { name: \"outdoor yoga\", focusY: 0.55 });\n  k.scrim(0, 0, w, ph, \"#1d2410\", \"bottom\", 0.88);\n  const hd = k.head(\"This week on the mat\", m, 0, { size: u * 8.4, color: \"#ffffff\", width: w - m * 2, name: \"headline\" });\n  setBottom(k, hd, ph - u * 4);\n  const ey = k.eyebrow(\"Prana Yoga Studio\", m, 0, { size: u * 2.4, color: \"#f0d9a8\" });\n  setBottom(k, ey, k.top(hd) - u * 0.8);\n  const rows = [\n    [\"MON\", \"Sunrise Vinyasa\", \"7:00 AM  ·  Maya\"],\n    [\"TUE\", \"Slow Flow\", \"6:30 PM  ·  Theo\"],\n    [\"WED\", \"Yin & Breath\", \"7:30 PM  ·  Ana\"],\n    [\"THU\", \"Power Hour\", \"6:00 AM  ·  Maya\"],\n    [\"FRI\", \"Candlelight Flow\", \"8:00 PM  ·  Ana\"],\n    [\"SAT\", \"Community Class\", \"10:00 AM  ·  All\"],\n  ];\n  const top = ph + u * 4, rh = u * 9.6, end = h - m - u * 9;\n  const step = Math.min(rh + u * 1.2, (end - top) / rows.length);\n  rows.forEach(([d, c, t], i) => {\n    const y = top + step * i;\n    k.rect(m, y, w - m * 2, rh, i % 2 ? \"transparent\" : p.surface, { name: `row ${d}`, rx: u * 2 });\n    const dl = measure(k, d, { size: u * 2.4, font: k.pair.body, weight: 700, color: p.accent, upper: true, tracking: 0.14 });\n    k.eyebrow(d, m + u * 3, y + (rh - dl.h) / 2, { size: u * 2.4 });\n    const cn = measure(k, c, { size: u * 4.4, font: k.pair.display, color: p.ink });\n    k.head(c, m + u * 14, y + (rh - cn.h) / 2, { size: u * 4.4, name: c });\n    const tl = measure(k, t, { size: u * 2.6, font: k.pair.body, color: p.muted });\n    k.body(t, w - m - u * 3, y + (rh - tl.h) / 2, { size: u * 2.6, align: \"right\" });\n  });\n  const pl = k.pill(\"Book in the Prana app\", m, h - m - u * 6.4, { size: u * 2.8, bg: p.accent, color: p.onAccent });\n  k.body(\"pranayoga.studio\", w - m, k.top(pl.box) + u * 1.6, { size: u * 2.8, color: p.ink, weight: 600, align: \"right\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pb_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#f3efe2",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_1",
+     "name": "outdoor yoga frame",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 294,
+     "rotation": 0,
+     "fill": "#0c260c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_2",
+     "name": "outdoor yoga",
+     "x": -315,
+     "y": -760,
+     "w": 631,
+     "h": 841,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1758797315487-b3b225dff7d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8M3x8eW9nYSUyMG91dGRvb3J8ZW58MXwxfHx8MTc5Mzg3MjE0Mnww&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 3197,
+     "clip": {
+      "frameId": "pb_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "dQm-kS_l1dg",
+      "title": "Women practicing yoga outdoors on a grassy lawn",
+      "creator": "Abhayaranya Yoga Ashram",
+      "creatorUrl": "https://unsplash.com/@abhayaranyayogaashram?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/women-practicing-yoga-outdoors-on-a-grassy-lawn-dQm-kS_l1dg?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#0c260c"
+     }
+    },
+    {
+     "id": "pb_3",
+     "name": "scrim",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 294,
+     "rotation": 0,
+     "fill": {
+      "angle": 180,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#1d2410",
+        "opacity": 0
+       },
+       {
+        "offset": 0.55,
+        "color": "#1d2410",
+        "opacity": 0.528
+       },
+       {
+        "offset": 1,
+        "color": "#1d2410",
+        "opacity": 0.88
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_4",
+     "name": "headline",
+     "kind": "text",
+     "x": -268,
+     "y": -241,
+     "w": 382,
+     "h": 64,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "This week on the mat",
+     "lines": [
+      "This week on the mat"
+     ],
+     "wrapW": 536,
+     "fontSize": 52.92,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_5",
+     "name": "PRANA YOGA STUDIO",
+     "kind": "text",
+     "x": -268,
+     "y": -265,
+     "w": 188,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#f0d9a8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "PRANA YOGA STUDIO",
+     "lines": [
+      "PRANA YOGA STUDIO"
+     ],
+     "wrapW": null,
+     "fontSize": 15.12,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_6",
+     "name": "row MON",
+     "x": -268,
+     "y": -126,
+     "w": 536,
+     "h": 60,
+     "rotation": 0,
+     "fill": "#fffdf6",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 13
+    },
+    {
+     "id": "pb_8",
+     "name": "MON",
+     "kind": "text",
+     "x": -249,
+     "y": -106,
+     "w": 40,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#5d6b2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "MON",
+     "lines": [
+      "MON"
+     ],
+     "wrapW": null,
+     "fontSize": 15.12,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_10",
+     "name": "Sunrise Vinyasa",
+     "kind": "text",
+     "x": -180,
+     "y": -113,
+     "w": 148,
+     "h": 34,
+     "rotation": 0,
+     "fill": "#2f3320",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Sunrise Vinyasa",
+     "lines": [
+      "Sunrise Vinyasa"
+     ],
+     "wrapW": null,
+     "fontSize": 27.720000000000002,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_12",
+     "name": "7:00 AM  ·  Maya",
+     "kind": "text",
+     "x": 131,
+     "y": -106,
+     "w": 118,
+     "h": 20,
+     "rotation": 0,
+     "fill": "#666950",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "7:00 AM  ·  Maya",
+     "lines": [
+      "7:00 AM  ·  Maya"
+     ],
+     "wrapW": null,
+     "fontSize": 16.38,
+     "fontWeight": 400,
+     "fontFamily": "Manrope",
+     "align": "right"
+    },
+    {
+     "id": "pb_13",
+     "name": "row TUE",
+     "x": -268,
+     "y": -58,
+     "w": 536,
+     "h": 60,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 13
+    },
+    {
+     "id": "pb_15",
+     "name": "TUE",
+     "kind": "text",
+     "x": -249,
+     "y": -37,
+     "w": 34,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#5d6b2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "TUE",
+     "lines": [
+      "TUE"
+     ],
+     "wrapW": null,
+     "fontSize": 15.12,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_17",
+     "name": "Slow Flow",
+     "kind": "text",
+     "x": -180,
+     "y": -45,
+     "w": 95,
+     "h": 34,
+     "rotation": 0,
+     "fill": "#2f3320",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Slow Flow",
+     "lines": [
+      "Slow Flow"
+     ],
+     "wrapW": null,
+     "fontSize": 27.720000000000002,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_19",
+     "name": "6:30 PM  ·  Theo",
+     "kind": "text",
+     "x": 132,
+     "y": -38,
+     "w": 117,
+     "h": 20,
+     "rotation": 0,
+     "fill": "#666950",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "6:30 PM  ·  Theo",
+     "lines": [
+      "6:30 PM  ·  Theo"
+     ],
+     "wrapW": null,
+     "fontSize": 16.38,
+     "fontWeight": 400,
+     "fontFamily": "Manrope",
+     "align": "right"
+    },
+    {
+     "id": "pb_20",
+     "name": "row WED",
+     "x": -268,
+     "y": 10,
+     "w": 536,
+     "h": 60,
+     "rotation": 0,
+     "fill": "#fffdf6",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 13
+    },
+    {
+     "id": "pb_22",
+     "name": "WED",
+     "kind": "text",
+     "x": -249,
+     "y": 31,
+     "w": 39,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#5d6b2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "WED",
+     "lines": [
+      "WED"
+     ],
+     "wrapW": null,
+     "fontSize": 15.12,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_24",
+     "name": "Yin & Breath",
+     "kind": "text",
+     "x": -180,
+     "y": 23,
+     "w": 121,
+     "h": 34,
+     "rotation": 0,
+     "fill": "#2f3320",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Yin & Breath",
+     "lines": [
+      "Yin & Breath"
+     ],
+     "wrapW": null,
+     "fontSize": 27.720000000000002,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_26",
+     "name": "7:30 PM  ·  Ana",
+     "kind": "text",
+     "x": 143,
+     "y": 30,
+     "w": 106,
+     "h": 20,
+     "rotation": 0,
+     "fill": "#666950",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "7:30 PM  ·  Ana",
+     "lines": [
+      "7:30 PM  ·  Ana"
+     ],
+     "wrapW": null,
+     "fontSize": 16.38,
+     "fontWeight": 400,
+     "fontFamily": "Manrope",
+     "align": "right"
+    },
+    {
+     "id": "pb_27",
+     "name": "row THU",
+     "x": -268,
+     "y": 78,
+     "w": 536,
+     "h": 60,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 13
+    },
+    {
+     "id": "pb_29",
+     "name": "THU",
+     "kind": "text",
+     "x": -249,
+     "y": 99,
+     "w": 36,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#5d6b2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "THU",
+     "lines": [
+      "THU"
+     ],
+     "wrapW": null,
+     "fontSize": 15.12,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_31",
+     "name": "Power Hour",
+     "kind": "text",
+     "x": -180,
+     "y": 91,
+     "w": 111,
+     "h": 34,
+     "rotation": 0,
+     "fill": "#2f3320",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Power Hour",
+     "lines": [
+      "Power Hour"
+     ],
+     "wrapW": null,
+     "fontSize": 27.720000000000002,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_33",
+     "name": "6:00 AM  ·  Maya",
+     "kind": "text",
+     "x": 129,
+     "y": 98,
+     "w": 120,
+     "h": 20,
+     "rotation": 0,
+     "fill": "#666950",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "6:00 AM  ·  Maya",
+     "lines": [
+      "6:00 AM  ·  Maya"
+     ],
+     "wrapW": null,
+     "fontSize": 16.38,
+     "fontWeight": 400,
+     "fontFamily": "Manrope",
+     "align": "right"
+    },
+    {
+     "id": "pb_34",
+     "name": "row FRI",
+     "x": -268,
+     "y": 146,
+     "w": 536,
+     "h": 60,
+     "rotation": 0,
+     "fill": "#fffdf6",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 13
+    },
+    {
+     "id": "pb_36",
+     "name": "FRI",
+     "kind": "text",
+     "x": -249,
+     "y": 167,
+     "w": 27,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#5d6b2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "FRI",
+     "lines": [
+      "FRI"
+     ],
+     "wrapW": null,
+     "fontSize": 15.12,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_38",
+     "name": "Candlelight Flow",
+     "kind": "text",
+     "x": -180,
+     "y": 159,
+     "w": 160,
+     "h": 34,
+     "rotation": 0,
+     "fill": "#2f3320",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Candlelight Flow",
+     "lines": [
+      "Candlelight Flow"
+     ],
+     "wrapW": null,
+     "fontSize": 27.720000000000002,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_40",
+     "name": "8:00 PM  ·  Ana",
+     "kind": "text",
+     "x": 141,
+     "y": 166,
+     "w": 108,
+     "h": 20,
+     "rotation": 0,
+     "fill": "#666950",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "8:00 PM  ·  Ana",
+     "lines": [
+      "8:00 PM  ·  Ana"
+     ],
+     "wrapW": null,
+     "fontSize": 16.38,
+     "fontWeight": 400,
+     "fontFamily": "Manrope",
+     "align": "right"
+    },
+    {
+     "id": "pb_41",
+     "name": "row SAT",
+     "x": -268,
+     "y": 214,
+     "w": 536,
+     "h": 60,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 13
+    },
+    {
+     "id": "pb_43",
+     "name": "SAT",
+     "kind": "text",
+     "x": -249,
+     "y": 235,
+     "w": 33,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#5d6b2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "SAT",
+     "lines": [
+      "SAT"
+     ],
+     "wrapW": null,
+     "fontSize": 15.12,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_45",
+     "name": "Community Class",
+     "kind": "text",
+     "x": -180,
+     "y": 227,
+     "w": 166,
+     "h": 34,
+     "rotation": 0,
+     "fill": "#2f3320",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Community Class",
+     "lines": [
+      "Community Class"
+     ],
+     "wrapW": null,
+     "fontSize": 27.720000000000002,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_47",
+     "name": "10:00 AM  ·  All",
+     "kind": "text",
+     "x": 145,
+     "y": 234,
+     "w": 104,
+     "h": 20,
+     "rotation": 0,
+     "fill": "#666950",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "10:00 AM  ·  All",
+     "lines": [
+      "10:00 AM  ·  All"
+     ],
+     "wrapW": null,
+     "fontSize": 16.38,
+     "fontWeight": 400,
+     "fontFamily": "Manrope",
+     "align": "right"
+    },
+    {
+     "id": "pb_50",
+     "name": "Book in the Prana app button",
+     "x": -268,
+     "y": 358,
+     "w": 223,
+     "h": 44,
+     "rotation": 0,
+     "fill": "#5d6b2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pb_48",
+     "kind": "rect",
+     "rx": 22
+    },
+    {
+     "id": "pb_51",
+     "name": "Book in the Prana app",
+     "kind": "text",
+     "x": -268,
+     "y": 369,
+     "w": 223,
+     "h": 22,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Book in the Prana app",
+     "lines": [
+      "Book in the Prana app"
+     ],
+     "wrapW": 223,
+     "fontSize": 17.639999999999997,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "groupId": "pb_48",
+     "align": "center"
+    },
+    {
+     "id": "pb_52",
+     "name": "pranayoga.studio",
+     "kind": "text",
+     "x": 120,
+     "y": 368,
+     "w": 148,
+     "h": 22,
+     "rotation": 0,
+     "fill": "#2f3320",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "pranayoga.studio",
+     "lines": [
+      "pranayoga.studio"
+     ],
+     "wrapW": null,
+     "fontSize": 17.639999999999997,
+     "fontWeight": 600,
+     "fontFamily": "Manrope",
+     "align": "right"
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   }
+  },
+  {
+   "id": "lo-fern",
+   "format": "logo",
+   "presetId": "logo",
+   "anchor": "logo",
+   "inspiration": [
+    "prt-mark",
+    "per-mono"
+   ],
+   "passed": true,
+   "gateErrors": 0,
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 0,
+     "costUsd": 0,
+     "outTokens": 0,
+     "result": "pass"
+    }
+   ],
+   "calls": 1,
+   "costUsd": 0,
+   "ms": 209,
+   "program": "/* Logo master — mark built from simple geometry + tracked wordmark */\nfunction build(w, h) {\n  const k = kit(w, h, \"mono\", \"tech\");\n  const { u, pal } = k;\n  k.bg(\"#fafaf8\");\n  const cx = w / 2, cy = h * 0.42, r = u * 17;\n  k.glow(cx, cy, r * 2.2, \"#7c5cff\", 0.18);\n  k.circle(cx, cy, r, linear(135, \"#7c5cff\", \"#00c2ff\"), { name: \"mark\", shadow: softShadow(k, 1.4, \"#3b2bb3\") });\n  k.circle(cx + r * 0.32, cy - r * 0.32, r * 0.42, \"#ffffff\", { name: \"mark cut\", opacity: 92 });\n  k.text(\"VECTOLINE\", 0, cy + r + u * 9, { size: u * 7.5, font: k.pair.display, weight: 700, color: pal.ink, width: w, align: \"center\", tracking: 0.12, name: \"wordmark\" });\n  k.text(\"DESIGN STUDIO\", 0, cy + r + u * 19, { size: u * 2.4, font: k.pair.body, weight: 600, color: pal.muted, width: w, align: \"center\", tracking: 0.5, name: \"tagline\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pb_0",
+     "name": "background",
+     "x": -600,
+     "y": -600,
+     "w": 1200,
+     "h": 1200,
+     "rotation": 0,
+     "fill": "#fafaf8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_1",
+     "name": "glow",
+     "x": -449,
+     "y": -545,
+     "w": 898,
+     "h": 898,
+     "rotation": 0,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#7c5cff",
+        "opacity": 0.18
+       },
+       {
+        "offset": 1,
+        "color": "#7c5cff",
+        "opacity": 0
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_2",
+     "name": "mark",
+     "x": -204,
+     "y": -300,
+     "w": 408,
+     "h": 408,
+     "rotation": 0,
+     "fill": {
+      "angle": 135,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#7c5cff"
+       },
+       {
+        "offset": 1,
+        "color": "#00c2ff"
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "shadow": {
+      "color": "#3b2bb3",
+      "dx": 0,
+      "dy": 20,
+      "blur": 32,
+      "opacity": 0.252
+     },
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_3",
+     "name": "mark cut",
+     "x": -20,
+     "y": -247,
+     "w": 171,
+     "h": 171,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 92,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_4",
+     "name": "wordmark",
+     "kind": "text",
+     "x": -600,
+     "y": 216,
+     "w": 1200,
+     "h": 108,
+     "rotation": 0,
+     "fill": "#111111",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "VECTOLINE",
+     "lines": [
+      "VECTOLINE"
+     ],
+     "wrapW": 1200,
+     "fontSize": 90,
+     "fontWeight": 700,
+     "fontFamily": "Unbounded",
+     "letterSpacing": 0.12,
+     "align": "center"
+    },
+    {
+     "id": "pb_5",
+     "name": "tagline",
+     "kind": "text",
+     "x": -600,
+     "y": 336,
+     "w": 1200,
+     "h": 35,
+     "rotation": 0,
+     "fill": "#5f5f5f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "DESIGN STUDIO",
+     "lines": [
+      "DESIGN STUDIO"
+     ],
+     "wrapW": 1200,
+     "fontSize": 28.799999999999997,
+     "fontWeight": 600,
+     "fontFamily": "Sora",
+     "letterSpacing": 0.5,
+     "align": "center"
+    }
+   ],
+   "page": {
+    "w": 1200,
+    "h": 1200,
+    "presetId": "logo"
+   }
+  }
+ ]
+}

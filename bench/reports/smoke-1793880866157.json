@@ -1,0 +1,1727 @@
+{
+ "summary": {
+  "label": "smoke",
+  "at": "2026-11-05T12:14:26.152Z",
+  "briefs": 3,
+  "critique": true,
+  "effort": "high",
+  "maxRepairs": 2,
+  "passRate": 100,
+  "firstTryPass": 3,
+  "judgeMean": 80,
+  "judged": 3,
+  "byFormat": {
+   "poster": 80,
+   "social": 80,
+   "flyer": 80
+  },
+  "costUsd": 0.74,
+  "medianSec": 79
+ },
+ "rows": [
+  {
+   "id": "po-jazz",
+   "format": "poster",
+   "presetId": "poster",
+   "anchor": "ent-blue",
+   "inspiration": [
+    "evt-date",
+    "prt-gig"
+   ],
+   "passed": true,
+   "gateErrors": 0,
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 30584,
+     "costUsd": 0.131074,
+     "outTokens": 3052,
+     "result": "pass"
+    },
+    {
+     "kind": "critique",
+     "ms": 19460,
+     "costUsd": 0.0778388,
+     "outTokens": 2153,
+     "result": "revised (pass)"
+    }
+   ],
+   "calls": 2,
+   "costUsd": 0.2089,
+   "ms": 52710,
+   "program": "const P = (id, bg, surface, ink, muted, accent, accent2, onAccent, dark = false) => ({ id, bg, surface, ink, muted, accent, accent2, onAccent, dark });\n\nfunction build(w, h) {\n  const k = kit(w, h, P(\"bluehour\", \"#0d1a33\", \"#162a4f\", \"#f3ead8\", \"#a9b6cf\", \"#e0a948\", \"#3f6ad8\", \"#0d1a33\", true), \"classic\");\n  const { m, u, pal } = k;\n  k.bg();\n\n  // Photo: club stage, toned blue, melting into the page\n  const ph = h * 0.54;\n  k.photo(\"concert2\", 0, 0, w, ph, { focusY: 0.45, name: \"jazz stage\" });\n  k.rect(0, 0, w, ph, linear(180, [\"#1d3f8a\", 0, 0.4], [\"#0d1a33\", 1, 0.6]), { name: \"blue tone\" });\n  k.glow(w * 0.72, ph * 0.3, w * 0.45, pal.accent2, 0.4, { name: \"blue light\" });\n  k.scrim(0, 0, w, u * 16, pal.bg, \"top\", 0.9, { name: \"top scrim\" });\n  k.scrim(0, ph * 0.4, w, ph * 0.5, pal.bg, \"bottom\", 1, { name: \"bottom scrim\" });\n  k.rect(0, ph * 0.9 - 2, w, ph * 0.1 + u * 2, pal.bg, { name: \"seam cover\" });\n\n  // Top bar\n  k.eyebrow(\"The Velvet Room presents\", m, m, { size: u * 2.3, color: pal.ink });\n  k.badge(w - m - u * 9, m + u * 9, u * 9, \"LIVE\\nJAZZ\", { size: u * 2.8, bg: pal.accent, color: pal.onAccent, shadow: softShadow(k, 1) });\n\n  // Main block\n  const cw = w - m * 2;\n  const ey = k.eyebrow(\"An evening of live jazz\", m, ph - u * 6, { size: u * 2.6, color: pal.accent });\n  const t = k.fit(\"Blue Hour\", m - u * 0.4, k.below(ey, u * 1.2), u * 26, { size: u * 22, min: u * 14, width: cw + u * 0.4, font: k.pair.display, weight: 400, color: pal.ink, accent: { word: \"Hour\", color: pal.accent }, name: \"title\" });\n  const sub = k.body(\"with the Marcus Lane Quartet\", m, k.below(t, u * 1.5), { size: u * 4.2, color: pal.ink, weight: 500, width: cw });\n\n  const ry = k.below(sub, u * 6);\n  const rule = k.hr(m, ry, cw, pal.accent, Math.max(1, u * 0.3), { name: \"gold rule\" });\n  const block = [ey, t, sub, rule];\n  const cols = [[\"Date\", \"Fri Oct 10\"], [\"Showtime\", \"9 PM\"], [\"Entry\", \"$15\"]];\n  cols.forEach(([l, v], i) => {\n    const x = m + (cw / 3) * i;\n    const lb = k.eyebrow(l, x, ry + u * 3.5, { size: u * 2, color: pal.muted });\n    const val = k.head(v, x, k.below(lb, u * 1.2), { size: u * 5.4, color: pal.ink });\n    block.push(lb, val);\n  });\n\n  // Footer\n  const fy = h - m - u * 3.4;\n  const fr = k.hr(m, fy - u * 4, cw, pal.ink, Math.max(1, u * 0.15), { opacity: 25 });\n  k.icon(\"pin\", m, fy - u * 0.2, u * 3.6, pal.accent);\n  k.text(\"The Velvet Room\", m + u * 5, fy, { size: u * 3, font: k.pair.body, weight: 700, color: pal.ink, name: \"venue\" });\n  k.text(\"Friday night · one show only\", w - m, fy + u * 0.3, { size: u * 2.4, font: k.pair.body, color: pal.muted, align: \"right\", name: \"tagline\" });\n\n  // Centre main block between the photo fade and the footer\n  k.centerY(block, ph - u * 8, k.top(fr) - u * 5);\n\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pb_0",
+     "name": "background",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 2245,
+     "rotation": 0,
+     "fill": "#0d1a33",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_1",
+     "name": "jazz stage frame",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 1212,
+     "rotation": 0,
+     "fill": "#260c0c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_2",
+     "name": "jazz stage",
+     "x": -793,
+     "y": -1586,
+     "w": 1588,
+     "h": 2379,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1565035010268-a3816f98589a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8Mnx8Y29uY2VydCUyMGNyb3dkJTIwbGlnaHRzfGVufDF8MXx8fDE3OTM4NzIxMzh8MA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 3596,
+     "clip": {
+      "frameId": "pb_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "So6YckShOVA",
+      "title": "people watching band on the stage",
+      "creator": "Tijs van Leur",
+      "creatorUrl": "https://unsplash.com/@tijsvl?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/people-watching-band-on-the-stage-So6YckShOVA?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#260c0c"
+     }
+    },
+    {
+     "id": "pb_3",
+     "name": "blue tone",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 1212,
+     "rotation": 0,
+     "fill": {
+      "angle": 180,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#1d3f8a",
+        "opacity": 0.4
+       },
+       {
+        "offset": 1,
+        "color": "#0d1a33",
+        "opacity": 0.6
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_4",
+     "name": "blue light",
+     "x": -365,
+     "y": -1473,
+     "w": 1428,
+     "h": 1428,
+     "rotation": 0,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#3f6ad8",
+        "opacity": 0.4
+       },
+       {
+        "offset": 1,
+        "color": "#3f6ad8",
+        "opacity": 0
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_5",
+     "name": "top scrim",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 254,
+     "rotation": 0,
+     "fill": {
+      "angle": 0,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#0d1a33",
+        "opacity": 0
+       },
+       {
+        "offset": 0.55,
+        "color": "#0d1a33",
+        "opacity": 0.54
+       },
+       {
+        "offset": 1,
+        "color": "#0d1a33",
+        "opacity": 0.9
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_6",
+     "name": "bottom scrim",
+     "x": -793,
+     "y": -638,
+     "w": 1587,
+     "h": 606,
+     "rotation": 0,
+     "fill": {
+      "angle": 180,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#0d1a33",
+        "opacity": 0
+       },
+       {
+        "offset": 0.55,
+        "color": "#0d1a33",
+        "opacity": 0.6
+       },
+       {
+        "offset": 1,
+        "color": "#0d1a33",
+        "opacity": 1
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_7",
+     "name": "seam cover",
+     "x": -793,
+     "y": -33,
+     "w": 1587,
+     "h": 153,
+     "rotation": 0,
+     "fill": "#0d1a33",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_8",
+     "name": "THE VELVET ROOM PRESENTS",
+     "kind": "text",
+     "x": -674,
+     "y": -1003,
+     "w": 632,
+     "h": 44,
+     "rotation": 0,
+     "fill": "#f3ead8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "THE VELVET ROOM PRESENTS",
+     "lines": [
+      "THE VELVET ROOM PRESENTS"
+     ],
+     "wrapW": null,
+     "fontSize": 36.501,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_10",
+     "name": "badge",
+     "x": 389,
+     "y": -1003,
+     "w": 286,
+     "h": 286,
+     "rotation": 0,
+     "fill": "#e0a948",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 19,
+      "blur": 32,
+      "opacity": 0.18
+     },
+     "groupId": "pb_9",
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_12",
+     "name": "LIVE\nJAZZ",
+     "kind": "text",
+     "x": 417,
+     "y": -914,
+     "w": 229,
+     "h": 107,
+     "rotation": 0,
+     "fill": "#0d1a33",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "LIVE\nJAZZ",
+     "lines": [
+      "LIVE",
+      "JAZZ"
+     ],
+     "wrapW": 229,
+     "fontSize": 44.43599999999999,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display",
+     "groupId": "pb_9",
+     "align": "center"
+    },
+    {
+     "id": "pb_13",
+     "name": "AN EVENING OF LIVE JAZZ",
+     "kind": "text",
+     "x": -674,
+     "y": -31,
+     "w": 641,
+     "h": 50,
+     "rotation": 0,
+     "fill": "#e0a948",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "AN EVENING OF LIVE JAZZ",
+     "lines": [
+      "AN EVENING OF LIVE JAZZ"
+     ],
+     "wrapW": null,
+     "fontSize": 41.262,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_14",
+     "name": "title",
+     "kind": "text",
+     "x": -681,
+     "y": 38,
+     "w": 1278,
+     "h": 347,
+     "rotation": 0,
+     "fill": "#f3ead8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Blue Hour",
+     "lines": [
+      "Blue Hour"
+     ],
+     "wrapW": 1355,
+     "fontSize": 289,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display",
+     "spans": [
+      {
+       "start": 5,
+       "end": 9,
+       "fill": "#e0a948"
+      }
+     ]
+    },
+    {
+     "id": "pb_15",
+     "name": "with the Marcus Lane Qua",
+     "kind": "text",
+     "x": -674,
+     "y": 409,
+     "w": 934,
+     "h": 80,
+     "rotation": 0,
+     "fill": "#f3ead8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "with the Marcus Lane Quartet",
+     "lines": [
+      "with the Marcus Lane Quartet"
+     ],
+     "wrapW": 1349,
+     "fontSize": 66.654,
+     "fontWeight": 500,
+     "fontFamily": "DM Sans"
+    },
+    {
+     "id": "pb_16",
+     "name": "gold rule",
+     "x": -674,
+     "y": 584,
+     "w": 1349,
+     "h": 5,
+     "rotation": 0,
+     "fill": "#e0a948",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_17",
+     "name": "DATE",
+     "kind": "text",
+     "x": -674,
+     "y": 640,
+     "w": 91,
+     "h": 39,
+     "rotation": 0,
+     "fill": "#a9b6cf",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "DATE",
+     "lines": [
+      "DATE"
+     ],
+     "wrapW": null,
+     "fontSize": 31.74,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_18",
+     "name": "Fri Oct 10",
+     "kind": "text",
+     "x": -674,
+     "y": 698,
+     "w": 349,
+     "h": 103,
+     "rotation": 0,
+     "fill": "#f3ead8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Fri Oct 10",
+     "lines": [
+      "Fri Oct 10"
+     ],
+     "wrapW": null,
+     "fontSize": 85.69800000000001,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display"
+    },
+    {
+     "id": "pb_19",
+     "name": "SHOWTIME",
+     "kind": "text",
+     "x": -225,
+     "y": 640,
+     "w": 202,
+     "h": 39,
+     "rotation": 0,
+     "fill": "#a9b6cf",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "SHOWTIME",
+     "lines": [
+      "SHOWTIME"
+     ],
+     "wrapW": null,
+     "fontSize": 31.74,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_20",
+     "name": "9 PM",
+     "kind": "text",
+     "x": -225,
+     "y": 698,
+     "w": 181,
+     "h": 103,
+     "rotation": 0,
+     "fill": "#f3ead8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "9 PM",
+     "lines": [
+      "9 PM"
+     ],
+     "wrapW": null,
+     "fontSize": 85.69800000000001,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display"
+    },
+    {
+     "id": "pb_21",
+     "name": "ENTRY",
+     "kind": "text",
+     "x": 225,
+     "y": 640,
+     "w": 117,
+     "h": 39,
+     "rotation": 0,
+     "fill": "#a9b6cf",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "ENTRY",
+     "lines": [
+      "ENTRY"
+     ],
+     "wrapW": null,
+     "fontSize": 31.74,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_22",
+     "name": "$15",
+     "kind": "text",
+     "x": 225,
+     "y": 698,
+     "w": 122,
+     "h": 103,
+     "rotation": 0,
+     "fill": "#f3ead8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "$15",
+     "lines": [
+      "$15"
+     ],
+     "wrapW": null,
+     "fontSize": 85.69800000000001,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display"
+    },
+    {
+     "id": "pb_23",
+     "name": "rule",
+     "x": -674,
+     "y": 886,
+     "w": 1349,
+     "h": 2,
+     "rotation": 0,
+     "fill": "#f3ead8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 25,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_24",
+     "name": "pin icon",
+     "x": -674,
+     "y": 946,
+     "w": 57,
+     "h": 57,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#e0a948",
+     "strokeWidth": 4.761,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M28.6 50 C28.6 50 11.9 34.5 11.9 22.6 C11.9 13.3 19.3 6 28.6 6 C37.8 6 45.2 13.3 45.2 22.6 C45.2 34.5 28.6 50 28.6 50 Z M28.6 16.7 C31.9 16.7 34.5 19.3 34.5 22.6 C34.5 25.9 31.9 28.6 28.6 28.6 C25.2 28.6 22.6 25.9 22.6 22.6 C22.6 19.3 25.2 16.7 28.6 16.7 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pb_25",
+     "name": "venue",
+     "kind": "text",
+     "x": -595,
+     "y": 950,
+     "w": 388,
+     "h": 58,
+     "rotation": 0,
+     "fill": "#f3ead8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "The Velvet Room",
+     "lines": [
+      "The Velvet Room"
+     ],
+     "wrapW": null,
+     "fontSize": 47.61,
+     "fontWeight": 700,
+     "fontFamily": "DM Sans"
+    },
+    {
+     "id": "pb_26",
+     "name": "tagline",
+     "kind": "text",
+     "x": 186,
+     "y": 954,
+     "w": 489,
+     "h": 46,
+     "rotation": 0,
+     "fill": "#a9b6cf",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Friday night · one show only",
+     "lines": [
+      "Friday night · one show only"
+     ],
+     "wrapW": null,
+     "fontSize": 38.087999999999994,
+     "fontWeight": 400,
+     "fontFamily": "DM Sans",
+     "align": "right"
+    }
+   ],
+   "page": {
+    "w": 1587,
+    "h": 2245,
+    "presetId": "poster"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 8,
+    "typography": 8,
+    "color": 9,
+    "briefFit": 9,
+    "polish": 8,
+    "overall": 8,
+    "critique": "Strong, professional layout. The biggest issue is the stock photo choice; the 'rock concert' silhouette feels disconnected from the sophisticated 'Blue Hour' jazz theme.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 80
+   }
+  },
+  {
+   "id": "so-coffee",
+   "format": "social",
+   "presetId": "sq",
+   "anchor": "nic-chalk",
+   "inspiration": [
+    "prt-punch",
+    "soc-vote"
+   ],
+   "passed": true,
+   "gateErrors": 0,
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 63087,
+     "costUsd": 0.184682,
+     "outTokens": 5840,
+     "result": "pass"
+    },
+    {
+     "kind": "critique",
+     "ms": 13896,
+     "costUsd": 0.0739028,
+     "outTokens": 1592,
+     "result": "revised (pass)"
+    }
+   ],
+   "calls": 2,
+   "costUsd": 0.2586,
+   "ms": 79021,
+   "program": "/** one-off honey/oat palette */\nconst HONEY = { id: \"honey\", bg: \"#f6ecdc\", surface: \"#fffaf1\", ink: \"#3a2516\", muted: \"#6f5844\", accent: \"#a8650f\", accent2: \"#f2c36b\", onAccent: \"#ffffff\", dark: false };\n\nfunction build(w, h) {\n  const k = kit(w, h, HONEY, \"editorial\");\n  const { m, u, pal: p } = k;\n  k.bg(linear(165, \"#f8efe0\", \"#ecdac0\"));\n\n  // Hero: latte in a circle, bleeding off the right edge\n  const r = w * 0.36, cx = w * 0.86, cy = h * 0.5;\n  k.glow(cx - r * 0.25, cy, r * 1.35, p.accent2, 0.5, { name: \"honey glow\" });\n  k.circle(cx, cy, r + u * 2.4, \"transparent\", { name: \"ring\", stroke: p.accent, strokeWidth: Math.max(1, u * 0.25), opacity: 60 });\n  k.photo(\"coffee3\", cx - r, cy - r, r * 2, r * 2, { shape: \"circle\", name: \"latte\", shadow: softShadow(k, 1.2, \"#5a3a1a\") });\n  k.sticker(w * 0.6, h * 0.22, u * 7.5, \"NEW\", { size: u * 3.2, bg: p.accent, color: p.onAccent, tilt: -12, font: k.pair.body, weight: 800, name: \"new sticker\" });\n\n  // Brand mark + eyebrow\n  k.circle(m + u * 1.2, m + u * 1.45, u * 1.2, p.accent, { name: \"sun mark\" });\n  const ey = k.eyebrow(\"Daybreak Coffee\", m + u * 3.4, m, { size: u * 2.4, color: p.ink, tracking: 0.22 });\n\n  // Footer detail line, anchored to the bottom margin\n  const foot = k.body(\"Oat milk  ·  Wildflower honey\", m, 0, { size: u * 2.2, color: p.muted, weight: 600, name: \"footer\" });\n  k.pinBottom([foot], h - m);\n\n  // Text column\n  const colW = w * 0.5 - m - u * 4;\n  const s = k.text(\"Your new morning ritual\", m, 0, { size: u * 7, font: \"Caveat\", weight: 700, color: p.accent, width: colW, name: \"tagline\" });\n  const t = k.fit(\"Oat-milk honey latte\", m, k.below(s, u * 1), u * 36, { size: u * 10, min: u * 7, font: k.pair.display, weight: 600, color: p.ink, width: colW, name: \"headline\" });\n  const rule = k.hr(m, k.below(t, u * 3), u * 8, p.accent, u * 0.5, { name: \"honey rule\" });\n  const b = k.body(\"Double espresso, velvety oat milk and a drizzle of golden wildflower honey.\", m, k.below(rule, u * 3), { size: u * 2.8, color: p.muted, width: colW, name: \"description\" });\n  const c = k.pill(\"Now pouring\", m, k.below(b, u * 4), { size: u * 2.6, bg: p.ink, color: \"#fff8ec\", padX: u * 3.2, padY: u * 1.6, rx: u * 4, weight: 700, name: \"cta\" });\n\n  k.centerY([s, t, rule, b, c.box, c.label], k.below(ey, u * 5), k.top(foot) - u * 5);\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pb_0",
+     "name": "background",
+     "x": -540,
+     "y": -540,
+     "w": 1080,
+     "h": 1080,
+     "rotation": 0,
+     "fill": {
+      "angle": 165,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#f8efe0"
+       },
+       {
+        "offset": 1,
+        "color": "#ecdac0"
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_1",
+     "name": "honey glow",
+     "x": -233,
+     "y": -525,
+     "w": 1050,
+     "h": 1050,
+     "rotation": 0,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#f2c36b",
+        "opacity": 0.5
+       },
+       {
+        "offset": 1,
+        "color": "#f2c36b",
+        "opacity": 0
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_2",
+     "name": "ring",
+     "x": -26,
+     "y": -415,
+     "w": 829,
+     "h": 829,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#a8650f",
+     "strokeWidth": 2.7,
+     "opacity": 60,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_3",
+     "name": "latte frame",
+     "x": 0,
+     "y": -389,
+     "w": 778,
+     "h": 778,
+     "rotation": 0,
+     "fill": "#262626",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "shadow": {
+      "color": "#5a3a1a",
+      "dx": 0,
+      "dy": 16,
+      "blur": 32,
+      "opacity": 0.216
+     },
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_4",
+     "name": "latte",
+     "x": 0,
+     "y": -583,
+     "w": 779,
+     "h": 1168,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1529892485617-25f63cd7b1e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8M3x8Y29mZmVlJTIwc2hvcCUyMGxhdHRlfGVufDF8MXx8fDE3OTM4NzIxMzN8MA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 3600,
+     "clip": {
+      "frameId": "pb_3"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "ikU3J1nr52w",
+      "title": "aerial photography of cafe latte on table",
+      "creator": "Nathan Dumlao",
+      "creatorUrl": "https://unsplash.com/@nate_dumlao?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/aerial-photography-of-cafe-latte-on-table-ikU3J1nr52w?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#262626"
+     }
+    },
+    {
+     "id": "pb_6",
+     "name": "sticker",
+     "x": 27,
+     "y": -383,
+     "w": 162,
+     "h": 162,
+     "rotation": 0,
+     "fill": "#a8650f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pb_5",
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_8",
+     "name": "new sticker",
+     "kind": "text",
+     "x": 47,
+     "y": -323,
+     "w": 122,
+     "h": 42,
+     "rotation": -12,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "NEW",
+     "lines": [
+      "NEW"
+     ],
+     "wrapW": 122,
+     "fontSize": 34.56,
+     "fontWeight": 800,
+     "fontFamily": "Inter",
+     "groupId": "pb_5",
+     "align": "center"
+    },
+    {
+     "id": "pb_9",
+     "name": "sun mark",
+     "x": -459,
+     "y": -456,
+     "w": 26,
+     "h": 26,
+     "rotation": 0,
+     "fill": "#a8650f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_10",
+     "name": "DAYBREAK COFFEE",
+     "kind": "text",
+     "x": -422,
+     "y": -459,
+     "w": 331,
+     "h": 32,
+     "rotation": 0,
+     "fill": "#3a2516",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "DAYBREAK COFFEE",
+     "lines": [
+      "DAYBREAK COFFEE"
+     ],
+     "wrapW": null,
+     "fontSize": 25.92,
+     "fontWeight": 600,
+     "fontFamily": "Inter",
+     "letterSpacing": 0.22
+    },
+    {
+     "id": "pb_11",
+     "name": "footer",
+     "kind": "text",
+     "x": -459,
+     "y": 430,
+     "w": 328,
+     "h": 29,
+     "rotation": 0,
+     "fill": "#6f5844",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Oat milk  ·  Wildflower honey",
+     "lines": [
+      "Oat milk  ·  Wildflower honey"
+     ],
+     "wrapW": null,
+     "fontSize": 23.760000000000005,
+     "fontWeight": 600,
+     "fontFamily": "Inter"
+    },
+    {
+     "id": "pb_12",
+     "name": "tagline",
+     "kind": "text",
+     "x": -459,
+     "y": -409,
+     "w": 372,
+     "h": 182,
+     "rotation": 0,
+     "fill": "#a8650f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Your new morning ritual",
+     "lines": [
+      "Your new",
+      "morning ritual"
+     ],
+     "wrapW": 416,
+     "fontSize": 75.60000000000001,
+     "fontWeight": 700,
+     "fontFamily": "Caveat"
+    },
+    {
+     "id": "pb_13",
+     "name": "headline",
+     "kind": "text",
+     "x": -459,
+     "y": -216,
+     "w": 411,
+     "h": 339,
+     "rotation": 0,
+     "fill": "#3a2516",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Oat-milk honey latte",
+     "lines": [
+      "Oat-milk",
+      "honey",
+      "latte"
+     ],
+     "wrapW": 416,
+     "fontSize": 94,
+     "fontWeight": 600,
+     "fontFamily": "Fraunces"
+    },
+    {
+     "id": "pb_14",
+     "name": "honey rule",
+     "x": -459,
+     "y": 155,
+     "w": 86,
+     "h": 5,
+     "rotation": 0,
+     "fill": "#a8650f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_15",
+     "name": "description",
+     "kind": "text",
+     "x": -459,
+     "y": 192,
+     "w": 416,
+     "h": 109,
+     "rotation": 0,
+     "fill": "#6f5844",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Double espresso, velvety oat milk and a drizzle of golden wildflower honey.",
+     "lines": [
+      "Double espresso, velvety oat",
+      "milk and a drizzle of golden",
+      "wildflower honey."
+     ],
+     "wrapW": 416,
+     "fontSize": 30.24,
+     "fontWeight": 400,
+     "fontFamily": "Inter"
+    },
+    {
+     "id": "pb_18",
+     "name": "Now pouring button",
+     "x": -459,
+     "y": 344,
+     "w": 245,
+     "h": 69,
+     "rotation": 0,
+     "fill": "#3a2516",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pb_16",
+     "kind": "rect",
+     "rx": 43
+    },
+    {
+     "id": "pb_19",
+     "name": "Now pouring",
+     "kind": "text",
+     "x": -459,
+     "y": 361,
+     "w": 245,
+     "h": 34,
+     "rotation": 0,
+     "fill": "#fff8ec",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Now pouring",
+     "lines": [
+      "Now pouring"
+     ],
+     "wrapW": 245,
+     "fontSize": 28.080000000000002,
+     "fontWeight": 700,
+     "fontFamily": "Inter",
+     "groupId": "pb_16",
+     "align": "center"
+    }
+   ],
+   "page": {
+    "w": 1080,
+    "h": 1080,
+    "presetId": "sq"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 8,
+    "typography": 7,
+    "color": 9,
+    "briefFit": 9,
+    "polish": 8,
+    "overall": 8,
+    "critique": "The design is solid and professional. The biggest issue is the 'NEW' badge placement; it feels slightly disconnected from the main headline and creates a minor visual tension with the circular crop.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 80
+   }
+  },
+  {
+   "id": "fl-yoga",
+   "format": "flyer",
+   "presetId": "flyer",
+   "anchor": "nic-week",
+   "inspiration": [
+    "evt-zen",
+    "web-pulse"
+   ],
+   "passed": true,
+   "gateErrors": 0,
+   "steps": [
+    {
+     "kind": "generate",
+     "ms": 57449,
+     "costUsd": 0.184198,
+     "outTokens": 5820,
+     "result": "pass"
+    },
+    {
+     "kind": "critique",
+     "ms": 21671,
+     "costUsd": 0.0905548,
+     "outTokens": 2347,
+     "result": "revised (pass)"
+    }
+   ],
+   "calls": 2,
+   "costUsd": 0.2748,
+   "ms": 81053,
+   "program": "function build(w, h) {\n  const k = kit(w, h, \"sage\", \"modern\");\n  const { m, u, pal: p } = k;\n  k.bg();\n\n  // ---- Photo header with headline ----\n  const ph = Math.round(h * 0.5);\n  k.photo(\"yoga2\", 0, 0, w, ph, { name: \"yoga practice\", focusY: 0.4 });\n  k.scrim(0, ph * 0.2, w, ph * 0.8, \"#0f2418\", \"bottom\", 0.92);\n  const ey = k.eyebrow(\"Still Water Yoga\", m, 0, { size: u * 2.5, color: \"#e3cf9f\" });\n  const hd = k.head(\"Your first class is free\", m, k.below(ey, u * 1.4), {\n    size: u * 11.5, color: \"#ffffff\", width: w - m * 2,\n    accent: { word: \"free\", color: \"#e3cf9f\", font: \"Caveat\", weight: 700 },\n    name: \"headline\",\n  });\n  k.pinBottom([ey, hd], ph - u * 5);\n\n  // ---- Footer: CTA + URL ----\n  const pl = k.pill(\"Book your free class\", m, 0, {\n    size: u * 2.6, bg: p.accent, color: p.onAccent, padX: u * 3.2, padY: u * 1.6, weight: 700,\n  });\n  k.pinBottom([pl.box, pl.label], h - m);\n  const urlSize = u * 2.8;\n  const um = k.measure(\"stillwater.yoga\", { size: urlSize, font: k.pair.body, weight: 700, color: p.ink });\n  k.body(\"stillwater.yoga\", w - m, k.top(pl.box) + (pl.h - um.h) / 2, {\n    size: urlSize, color: p.ink, weight: 700, align: \"right\", name: \"url\",\n  });\n  const footTop = k.top(pl.box) - u * 3.5;\n  k.hr(m, footTop, k.cw, p.ink, Math.max(1, u * 0.15), { opacity: 18 });\n\n  // ---- Middle block: classes + schedule ----\n  const blk = [];\n  const sec = k.eyebrow(\"Three ways to practise\", m, ph + u * 5, { size: u * 2.2, color: p.accent });\n  blk.push(sec);\n\n  const gap = u * 2.2, cwid = (k.cw - gap * 2) / 3, pad = u * 2.6;\n  const classes = [\n    [\"spark\", \"Vinyasa\", \"Flowing, breath-led movement to build heat.\"],\n    [\"leaf\", \"Yin\", \"Slow, deep holds that release and restore.\"],\n    [\"heart\", \"Prenatal\", \"Gentle support through every trimester.\"],\n  ];\n  const cardTop = k.below(sec, u * 2);\n  const panels = [];\n  let maxH = 0;\n  classes.forEach(([ic, name, d], i) => {\n    const x = m + i * (cwid + gap);\n    const icon = k.icon(ic, x + pad, cardTop + pad, u * 3.6, p.accent);\n    const n = k.head(name, x + pad, k.below(icon, u * 1.6), { size: u * 4.6, color: p.ink, name });\n    const t = k.body(d, x + pad, k.below(n, u * 0.8), { size: u * 2.2, color: p.muted, width: cwid - pad * 2 });\n    const hgt = k.below(t) + pad - cardTop;\n    maxH = Math.max(maxH, hgt);\n    const pn = k.panel([icon, n, t], pad, p.surface, { rx: u * 2.4, name: `card ${name}` });\n    pn.x = x - k.w / 2;\n    pn.y = cardTop - k.h / 2;\n    pn.w = cwid;\n    panels.push(pn);\n    blk.push(icon, n, t, pn);\n  });\n  panels.forEach((pn) => { pn.h = maxH; });\n\n  // schedule + address row\n  const rowY = cardTop + maxH + u * 4.5;\n  const colW = k.cw / 2, r = u * 3.2;\n  const info = [\n    [\"clock\", \"When\", \"Mon–Sat · 7am & 6pm\"],\n    [\"pin\", \"Where\", \"42 Elm Street\"],\n  ];\n  info.forEach(([ic, label, val], i) => {\n    const x = m + i * colW;\n    const c = k.circle(x + r, rowY + r, r, p.accent, { name: `${label} dot` });\n    const icn = k.icon(ic, x + r - u * 1.6, rowY + r - u * 1.6, u * 3.2, \"#ffffff\");\n    const tx = x + r * 2 + u * 2;\n    const lb = k.eyebrow(label, tx, rowY + u * 0.2, { size: u * 1.9, color: p.muted });\n    const v = k.body(val, tx, k.below(lb, u * 0.6), { size: u * 3, color: p.ink, weight: 700, name: label });\n    blk.push(c, icn, lb, v);\n  });\n\n  k.centerY(blk, ph, footTop);\n\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pb_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#eef1ea",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_1",
+     "name": "yoga practice frame",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 446,
+     "rotation": 0,
+     "fill": "#0c5940",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_2",
+     "name": "yoga practice",
+     "x": -315,
+     "y": -537,
+     "w": 631,
+     "h": 789,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1562088287-bde35a1ea917?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8Mnx8eW9nYSUyMG91dGRvb3J8ZW58MXwxfHx8MTc5Mzg3MjE0Mnww&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 3000,
+     "clip": {
+      "frameId": "pb_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "wmZNEGkcsmw",
+      "title": "woman performing yoga",
+      "creator": "Erik Brolin",
+      "creatorUrl": "https://unsplash.com/@erik_brolin?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/woman-performing-yoga-wmZNEGkcsmw?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#0c5940"
+     }
+    },
+    {
+     "id": "pb_3",
+     "name": "scrim",
+     "x": -315,
+     "y": -356,
+     "w": 630,
+     "h": 357,
+     "rotation": 0,
+     "fill": {
+      "angle": 180,
+      "stops": [
+       {
+        "offset": 0,
+        "color": "#0f2418",
+        "opacity": 0
+       },
+       {
+        "offset": 0.55,
+        "color": "#0f2418",
+        "opacity": 0.552
+       },
+       {
+        "offset": 1,
+        "color": "#0f2418",
+        "opacity": 0.92
+       }
+      ]
+     },
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_4",
+     "name": "STILL WATER YOGA",
+     "kind": "text",
+     "x": -268,
+     "y": -146,
+     "w": 176,
+     "h": 19,
+     "rotation": 0,
+     "fill": "#e3cf9f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "STILL WATER YOGA",
+     "lines": [
+      "STILL WATER YOGA"
+     ],
+     "wrapW": null,
+     "fontSize": 15.75,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_5",
+     "name": "headline",
+     "kind": "text",
+     "x": -268,
+     "y": -118,
+     "w": 512,
+     "h": 87,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Your first class is free",
+     "lines": [
+      "Your first class is free"
+     ],
+     "wrapW": 536,
+     "fontSize": 72.45,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif",
+     "spans": [
+      {
+       "start": 20,
+       "end": 24,
+       "fill": "#e3cf9f",
+       "fontFamily": "Caveat",
+       "fontWeight": 700
+      }
+     ]
+    },
+    {
+     "id": "pb_8",
+     "name": "Book your free class button",
+     "x": -268,
+     "y": 359,
+     "w": 199,
+     "h": 40,
+     "rotation": 0,
+     "fill": "#3f6b4f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pb_6",
+     "kind": "rect",
+     "rx": 20
+    },
+    {
+     "id": "pb_9",
+     "name": "Book your free class",
+     "kind": "text",
+     "x": -268,
+     "y": 369,
+     "w": 199,
+     "h": 20,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Book your free class",
+     "lines": [
+      "Book your free class"
+     ],
+     "wrapW": 199,
+     "fontSize": 16.38,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "groupId": "pb_6",
+     "align": "center"
+    },
+    {
+     "id": "pb_11",
+     "name": "url",
+     "kind": "text",
+     "x": 141,
+     "y": 368,
+     "w": 127,
+     "h": 22,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "stillwater.yoga",
+     "lines": [
+      "stillwater.yoga"
+     ],
+     "wrapW": null,
+     "fontSize": 17.639999999999997,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "align": "right"
+    },
+    {
+     "id": "pb_12",
+     "name": "rule",
+     "x": -268,
+     "y": 337,
+     "w": 536,
+     "h": 1,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 18,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pb_13",
+     "name": "THREE WAYS TO PRACTISE",
+     "kind": "text",
+     "x": -268,
+     "y": 40,
+     "w": 217,
+     "h": 17,
+     "rotation": 0,
+     "fill": "#3f6b4f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "THREE WAYS TO PRACTISE",
+     "lines": [
+      "THREE WAYS TO PRACTISE"
+     ],
+     "wrapW": null,
+     "fontSize": 13.860000000000001,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_17",
+     "name": "card Vinyasa",
+     "x": -268,
+     "y": 70,
+     "w": 169.42666666666665,
+     "h": 155.77999999999997,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 15
+    },
+    {
+     "id": "pb_14",
+     "name": "spark icon",
+     "x": -252,
+     "y": 86,
+     "w": 23,
+     "h": 23,
+     "rotation": 0,
+     "fill": "#3f6b4f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M11.3 1.9 C12.1 7.6 15.1 10.6 20.8 11.3 C15.1 12.1 12.1 15.1 11.3 20.8 C10.6 15.1 7.6 12.1 1.9 11.3 C7.6 10.6 10.6 7.6 11.3 1.9 Z"
+    },
+    {
+     "id": "pb_15",
+     "name": "Vinyasa",
+     "kind": "text",
+     "x": -252,
+     "y": 119,
+     "w": 76,
+     "h": 35,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Vinyasa",
+     "lines": [
+      "Vinyasa"
+     ],
+     "wrapW": null,
+     "fontSize": 28.979999999999997,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_16",
+     "name": "Flowing, breath-led move",
+     "kind": "text",
+     "x": -252,
+     "y": 159,
+     "w": 123,
+     "h": 50,
+     "rotation": 0,
+     "fill": "#56645a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Flowing, breath-led movement to build heat.",
+     "lines": [
+      "Flowing, breath-led",
+      "movement to build",
+      "heat."
+     ],
+     "wrapW": 137,
+     "fontSize": 13.860000000000001,
+     "fontWeight": 400,
+     "fontFamily": "Manrope"
+    },
+    {
+     "id": "pb_21",
+     "name": "card Yin",
+     "x": -85,
+     "y": 70,
+     "w": 169.42666666666665,
+     "h": 155.77999999999997,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 15
+    },
+    {
+     "id": "pb_18",
+     "name": "leaf icon",
+     "x": -68,
+     "y": 86,
+     "w": 23,
+     "h": 23,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#3f6b4f",
+     "strokeWidth": 1.89,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M4.7 18 C4.7 9.5 9.5 4.7 18.9 3.8 C18.4 12.3 14.2 18 5.7 18 Z M4.7 18 L12.3 10.4",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pb_19",
+     "name": "Yin",
+     "kind": "text",
+     "x": -68,
+     "y": 119,
+     "w": 34,
+     "h": 35,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Yin",
+     "lines": [
+      "Yin"
+     ],
+     "wrapW": null,
+     "fontSize": 28.979999999999997,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_20",
+     "name": "Slow, deep holds that re",
+     "kind": "text",
+     "x": -68,
+     "y": 159,
+     "w": 136,
+     "h": 34,
+     "rotation": 0,
+     "fill": "#56645a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Slow, deep holds that release and restore.",
+     "lines": [
+      "Slow, deep holds that",
+      "release and restore."
+     ],
+     "wrapW": 137,
+     "fontSize": 13.860000000000001,
+     "fontWeight": 400,
+     "fontFamily": "Manrope"
+    },
+    {
+     "id": "pb_25",
+     "name": "card Prenatal",
+     "x": 99,
+     "y": 70,
+     "w": 169.42666666666665,
+     "h": 155.77999999999997,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 15
+    },
+    {
+     "id": "pb_22",
+     "name": "heart icon",
+     "x": 115,
+     "y": 86,
+     "w": 23,
+     "h": 23,
+     "rotation": 0,
+     "fill": "#3f6b4f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M11.3 18.9 C4.7 14.2 2.8 11.3 2.8 8 C2.8 5.2 5 3.3 7.6 3.3 C9.3 3.3 10.6 4.3 11.3 5.7 C12.1 4.3 13.4 3.3 15.1 3.3 C17.7 3.3 19.8 5.2 19.8 8 C19.8 11.3 18 14.2 11.3 18.9 Z"
+    },
+    {
+     "id": "pb_23",
+     "name": "Prenatal",
+     "kind": "text",
+     "x": 115,
+     "y": 119,
+     "w": 84,
+     "h": 35,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Prenatal",
+     "lines": [
+      "Prenatal"
+     ],
+     "wrapW": null,
+     "fontSize": 28.979999999999997,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pb_24",
+     "name": "Gentle support through e",
+     "kind": "text",
+     "x": 115,
+     "y": 159,
+     "w": 97,
+     "h": 50,
+     "rotation": 0,
+     "fill": "#56645a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Gentle support through every trimester.",
+     "lines": [
+      "Gentle support",
+      "through every",
+      "trimester."
+     ],
+     "wrapW": 137,
+     "fontSize": 13.860000000000001,
+     "fontWeight": 400,
+     "fontFamily": "Manrope"
+    },
+    {
+     "id": "pb_26",
+     "name": "When dot",
+     "x": -268,
+     "y": 254,
+     "w": 40,
+     "h": 40,
+     "rotation": 0,
+     "fill": "#3f6b4f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_27",
+     "name": "clock icon",
+     "x": -258,
+     "y": 264,
+     "w": 20,
+     "h": 20,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#ffffff",
+     "strokeWidth": 1.68,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M10.1 2.5 C14.3 2.5 17.6 5.9 17.6 10.1 C17.6 14.3 14.3 17.6 10.1 17.6 C5.9 17.6 2.5 14.3 2.5 10.1 C2.5 5.9 5.9 2.5 10.1 2.5 Z M10.1 5.9 L10.1 10.1 L13 11.8",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pb_28",
+     "name": "WHEN",
+     "kind": "text",
+     "x": -215,
+     "y": 255,
+     "w": 41,
+     "h": 15,
+     "rotation": 0,
+     "fill": "#56645a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "WHEN",
+     "lines": [
+      "WHEN"
+     ],
+     "wrapW": null,
+     "fontSize": 11.969999999999999,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_29",
+     "name": "When",
+     "kind": "text",
+     "x": -215,
+     "y": 274,
+     "w": 193,
+     "h": 23,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Mon–Sat · 7am & 6pm",
+     "lines": [
+      "Mon–Sat · 7am & 6pm"
+     ],
+     "wrapW": null,
+     "fontSize": 18.9,
+     "fontWeight": 700,
+     "fontFamily": "Manrope"
+    },
+    {
+     "id": "pb_30",
+     "name": "Where dot",
+     "x": 0,
+     "y": 254,
+     "w": 40,
+     "h": 40,
+     "rotation": 0,
+     "fill": "#3f6b4f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pb_31",
+     "name": "pin icon",
+     "x": 10,
+     "y": 264,
+     "w": 20,
+     "h": 20,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#ffffff",
+     "strokeWidth": 1.68,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M10.1 17.6 C10.1 17.6 4.2 12.2 4.2 8 C4.2 4.7 6.8 2.1 10.1 2.1 C13.4 2.1 16 4.7 16 8 C16 12.2 10.1 17.6 10.1 17.6 Z M10.1 5.9 C11.3 5.9 12.2 6.8 12.2 8 C12.2 9.2 11.3 10.1 10.1 10.1 C8.9 10.1 8 9.2 8 8 C8 6.8 8.9 5.9 10.1 5.9 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pb_32",
+     "name": "WHERE",
+     "kind": "text",
+     "x": 53,
+     "y": 255,
+     "w": 49,
+     "h": 15,
+     "rotation": 0,
+     "fill": "#56645a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "WHERE",
+     "lines": [
+      "WHERE"
+     ],
+     "wrapW": null,
+     "fontSize": 11.969999999999999,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pb_33",
+     "name": "Where",
+     "kind": "text",
+     "x": 53,
+     "y": 274,
+     "w": 123,
+     "h": 23,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "42 Elm Street",
+     "lines": [
+      "42 Elm Street"
+     ],
+     "wrapW": null,
+     "fontSize": 18.9,
+     "fontWeight": 700,
+     "fontFamily": "Manrope"
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 9,
+    "typography": 8,
+    "color": 9,
+    "briefFit": 9,
+    "polish": 9,
+    "overall": 8,
+    "critique": "Excellent, professional layout. The hierarchy is clear and the aesthetic is perfectly aligned with the brand tone. Very minor point: the 'free' text could be slightly more prominent.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 80
+   }
+  }
+ ]
+}
