@@ -1,0 +1,7172 @@
+{
+ "summary": {
+  "label": "cv2-gemini2",
+  "at": "2026-12-11T21:06:05.934Z",
+  "director": "gemini",
+  "briefs": 22,
+  "passRate": 100,
+  "judgeMean": 67.7,
+  "judged": 22,
+  "rankMean": 95.3,
+  "medianMs": 5127,
+  "p95Ms": 7895,
+  "costUsd": 0,
+  "families": {
+   "typeled": 7,
+   "overlap": 6,
+   "editorial": 4,
+   "diagonal": 3,
+   "asymmetric": 2
+  }
+ },
+ "rows": [
+  {
+   "id": "fl-plumb",
+   "format": "flyer",
+   "presetId": "flyer",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 1577,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 87.4,
+   "breakdown": {
+    "typography": 93.21728691476591,
+    "composition": 84,
+    "relevance": 84,
+    "hierarchy": 70,
+    "originality": 100,
+    "color": 100
+   },
+   "genome": {
+    "family": "typeled",
+    "variant": 0,
+    "palette": "teal",
+    "pair": "classic",
+    "style": "fresh-service",
+    "scale": 1.11,
+    "align": "left",
+    "photo": null,
+    "motif": "rule",
+    "offer": "badge",
+    "caps": false,
+    "accentWord": true,
+    "split": 0.42,
+    "seed": 50
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "flyer",
+    "message": "Communicate reliable, around-the-clock emergency plumbing services with transparent pricing.",
+    "content": {
+     "brand": "TrueFlow Plumbing",
+     "headline": "No leak too small",
+     "offer": "fixed upfront prices",
+     "details": [
+      "24/7 emergency service",
+      "licensed & insured"
+     ],
+     "contact": [
+      "(312) 555-0199"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "professional",
+      "bold"
+     ],
+     "energy": "medium",
+     "density": "balanced",
+     "dominant": "type"
+    },
+    "composition": {
+     "families": [
+      "modular",
+      "asymmetric"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "none"
+    },
+    "typography": {
+     "headline": "geometric-bold",
+     "expression": "oversized"
+    },
+    "colors": {
+     "background": "dark"
+    },
+    "imagery": {
+     "subject": "trueflow plumbing leak too small emergency"
+    },
+    "motifs": [
+     "stripes"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 67,
+    "passed": 52,
+    "rejectedWhy": {
+     "contrast": 14,
+     "flat": 1
+    },
+    "timedOut": false,
+    "ms": 897
+   },
+   "ms": 2815,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// typeled/0 · fresh-service · teal + classic · score 87.4\n// brief intent: Communicate reliable, around-the-clock emergency plumbing services with transparent pricing.\nfunction build(w, h) {\n  const k = kit(w, h, \"teal\", \"classic\");\n  const o1 = k.bg(\"#0f2e2f\");\n  const o2 = k.badge(494.8, 755.8, 88.2, \"fixed upfront prices\", { size: 28.58, bg: \"#f2b880\", color: \"#0f2e2f\", font: \"DM Serif Display\", weight: 400 });\n  const o3 = k.text(\"TrueFlow Plumbing\", 47, 47, { size: 22, font: \"DM Sans\", weight: 600, color: \"#f2b880\", width: 536, upper: true, tracking: 0.14, name: \"brand\" });\n  const o4 = k.rect(47, 92.73, 107.89, 4.5, \"#f2b880\", { name: \"accent rule\" });\n  const o5 = k.text(\"No leak too small\", 47, 115.96, { size: 122, font: \"DM Serif Display\", weight: 400, color: \"#f1ece2\", width: 501, accent: { word: \"small\", color: \"#f2b880\" }, name: \"headline\" });\n  const o6 = k.icon(\"clock\", 47, 551.79, 24.15, \"#f2b880\", { name: \"details icon\" });\n  const o7 = k.text(\"24/7 emergency service\", 83.8, 549.03, { size: 23, font: \"DM Sans\", weight: 600, color: \"#f1ece2\", width: 499.2, name: \"details 1\" });\n  const o8 = k.circle(57.35, 601.64, 4.6, \"#f2b880\", { name: \"details bullet\" });\n  const o9 = k.text(\"licensed & insured\", 83.8, 587.38, { size: 23, font: \"DM Sans\", weight: 600, color: \"#f1ece2\", width: 499.2, name: \"details 2\" });\n  const o10 = k.icon(\"phone\", 47, 636.63, 22.05, \"#f2b880\", { name: \"contact icon\" });\n  const o11 = k.text(\"(312) 555-0199\", 80.6, 634.11, { size: 21, font: \"DM Sans\", weight: 600, color: \"#a6b8b3\", width: 502.4, name: \"contact 1\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#0f2e2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "badge",
+     "x": 92,
+     "y": 222,
+     "w": 176,
+     "h": 176,
+     "rotation": 0,
+     "fill": "#f2b880",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_1",
+     "kind": "ellipse"
+    },
+    {
+     "id": "pc_4",
+     "name": "fixed upfront prices",
+     "kind": "text",
+     "x": 109,
+     "y": 259,
+     "w": 141,
+     "h": 103,
+     "rotation": 0,
+     "fill": "#0f2e2f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "fixed upfront prices",
+     "lines": [
+      "fixed",
+      "upfront",
+      "prices"
+     ],
+     "wrapW": 141,
+     "fontSize": 28.58,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display",
+     "groupId": "pc_1",
+     "align": "center"
+    },
+    {
+     "id": "pc_5",
+     "name": "brand",
+     "kind": "text",
+     "x": -268,
+     "y": -398,
+     "w": 282,
+     "h": 27,
+     "rotation": 0,
+     "fill": "#f2b880",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "TRUEFLOW PLUMBING",
+     "lines": [
+      "TRUEFLOW PLUMBING"
+     ],
+     "wrapW": 536,
+     "fontSize": 22,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pc_6",
+     "name": "accent rule",
+     "x": -268,
+     "y": -353,
+     "w": 108,
+     "h": 5,
+     "rotation": 0,
+     "fill": "#f2b880",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_7",
+     "name": "headline",
+     "kind": "text",
+     "x": -268,
+     "y": -330,
+     "w": 497,
+     "h": 293,
+     "rotation": 0,
+     "fill": "#f1ece2",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "No leak too small",
+     "lines": [
+      "No leak",
+      "too small"
+     ],
+     "wrapW": 501,
+     "fontSize": 122,
+     "fontWeight": 400,
+     "fontFamily": "DM Serif Display",
+     "spans": [
+      {
+       "start": 12,
+       "end": 17,
+       "fill": "#f2b880"
+      }
+     ]
+    },
+    {
+     "id": "pc_8",
+     "name": "details icon",
+     "x": -268,
+     "y": 106,
+     "w": 24,
+     "h": 24,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#f2b880",
+     "strokeWidth": 2.0124999999999997,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M12.1 3 C17.1 3 21.1 7 21.1 12.1 C21.1 17.1 17.1 21.1 12.1 21.1 C7 21.1 3 17.1 3 12.1 C3 7 7 3 12.1 3 Z M12.1 7 L12.1 12.1 L15.6 14.1",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_9",
+     "name": "details 1",
+     "kind": "text",
+     "x": -231,
+     "y": 104,
+     "w": 267,
+     "h": 28,
+     "rotation": 0,
+     "fill": "#f1ece2",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "24/7 emergency service",
+     "lines": [
+      "24/7 emergency service"
+     ],
+     "wrapW": 499,
+     "fontSize": 23,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans"
+    },
+    {
+     "id": "pc_10",
+     "name": "details bullet",
+     "x": -262,
+     "y": 152,
+     "w": 9,
+     "h": 9,
+     "rotation": 0,
+     "fill": "#f2b880",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pc_11",
+     "name": "details 2",
+     "kind": "text",
+     "x": -231,
+     "y": 142,
+     "w": 206,
+     "h": 28,
+     "rotation": 0,
+     "fill": "#f1ece2",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "licensed & insured",
+     "lines": [
+      "licensed & insured"
+     ],
+     "wrapW": 499,
+     "fontSize": 23,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans"
+    },
+    {
+     "id": "pc_12",
+     "name": "contact icon",
+     "x": -268,
+     "y": 191,
+     "w": 22,
+     "h": 22,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#f2b880",
+     "strokeWidth": 1.8375000000000001,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M4.6 3.2 L8.3 3.2 L9.6 7.4 L7.5 8.8 C8.5 11 10.9 13.5 13.2 14.5 L14.7 12.4 L18.8 13.8 L18.8 17.5 C18.8 18.4 18.1 18.8 17.3 18.8 C9.7 18.4 3.7 12.3 3.2 4.8 C3.2 4 3.7 3.2 4.6 3.2 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_13",
+     "name": "contact 1",
+     "kind": "text",
+     "x": -234,
+     "y": 189,
+     "w": 153,
+     "h": 26,
+     "rotation": 0,
+     "fill": "#a6b8b3",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "(312) 555-0199",
+     "lines": [
+      "(312) 555-0199"
+     ],
+     "wrapW": 502,
+     "fontSize": 21,
+     "fontWeight": 600,
+     "fontFamily": "DM Sans"
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 8,
+    "typography": 9,
+    "color": 9,
+    "briefFit": 9,
+    "polish": 9,
+    "overall": 8,
+    "critique": "Excellent, professional execution. The layout is clean and the typography is sophisticated. The only minor improvement would be to make the phone number more prominent as the primary call to action.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 80
+   }
+  },
+  {
+   "id": "fl-yoga",
+   "format": "flyer",
+   "presetId": "flyer",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 1272,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 96.2,
+   "breakdown": {
+    "typography": 100,
+    "composition": 93.33333333333334,
+    "relevance": 92.5,
+    "hierarchy": 100,
+    "originality": 90,
+    "color": 100
+   },
+   "genome": {
+    "family": "overlap",
+    "variant": 2,
+    "palette": "mint",
+    "pair": "modern",
+    "style": "quiet-luxury",
+    "scale": 0.92,
+    "align": "center",
+    "photo": "yoga1",
+    "motif": "glow",
+    "offer": "pill",
+    "caps": false,
+    "accentWord": false,
+    "split": 0.51,
+    "seed": 45
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "flyer",
+    "message": "Communicate a serene and welcoming yoga studio offering a free first class with clear schedule and location details.",
+    "content": {
+     "brand": "Still Water Yoga",
+     "headline": "free first class",
+     "items": [
+      "Vinyasa",
+      "Yin",
+      "Prenatal"
+     ],
+     "details": [
+      "Mon–Sat 7am & 6pm",
+      "42 Elm Street"
+     ],
+     "contact": [
+      "stillwater.yoga"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "calm",
+      "natural",
+      "minimal"
+     ],
+     "energy": "low",
+     "density": "airy",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "editorial",
+      "asymmetric"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "elegant-serif",
+     "expression": "standard"
+    },
+    "colors": {
+     "background": "light"
+    },
+    "imagery": {
+     "subject": "peaceful yoga studio"
+    },
+    "motifs": [
+     "rule"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 68,
+    "passed": 60,
+    "rejectedWhy": {
+     "contrast": 6,
+     "collision": 1,
+     "overflow": 2,
+     "flat": 1
+    },
+    "timedOut": false,
+    "ms": 524
+   },
+   "ms": 1812,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// overlap/2 · quiet-luxury · mint + modern · score 96.2\n// brief intent: Communicate a serene and welcoming yoga studio offering a free first class with clear schedule and location details.\nfunction build(w, h) {\n  const k = kit(w, h, \"mint\", \"modern\");\n  const o1 = k.bg();\n  const o2 = k.photo(\"yoga1\", 0, 0, 630, 535, { name: \"hero photo\" });\n  const o3 = k.rect(47, 454.81, 536, 389.19, \"#ffffff\", { rx: 8.99, shadow: { color: \"#000000\", dx: 0, dy: 9, blur: 23, opacity: 0.22 }, name: \"panel\" });\n  const o4 = k.text(\"Still Water Yoga\", 78.47, 486.28, { size: 24, font: \"Manrope\", weight: 700, color: \"#0f7f57\", width: 473.07, align: \"center\", upper: true, tracking: 0.14, name: \"brand\" });\n  const o5 = k.text(\"free first class\", 78.47, 534.01, { size: 82, font: \"Instrument Serif\", weight: 400, color: \"#12352a\", width: 473.07, align: \"center\", name: \"headline\" });\n  const o6 = k.text(\"Vinyasa  ·  Yin  ·  Prenatal\", 78.47, 684.33, { size: 25, font: \"Manrope\", weight: 400, color: \"#12352a\", width: 473.07, align: \"center\", name: \"items\" });\n  const o7 = k.text(\"Mon–Sat 7am & 6pm  ·  42 Elm Street\", 78.47, 736.8, { size: 25, font: \"Manrope\", weight: 700, color: \"#12352a\", width: 473.07, align: \"center\", name: \"details\" });\n  const o8 = k.text(\"stillwater.yoga\", 78.47, 785.53, { size: 22, font: \"Manrope\", weight: 700, color: \"#506d61\", width: 473.07, align: \"center\", name: \"contact\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#e9f8f1",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "hero photo frame",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 535,
+     "rotation": 0,
+     "fill": "#f3f3f3",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "hero photo",
+     "x": -315,
+     "y": -650,
+     "w": 631,
+     "h": 946,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1608405059861-b21a68ae76a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8MXx8eW9nYSUyMG91dGRvb3J8ZW58MXwxfHx8MTc5Mzg3MjE0Mnww&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 3600,
+     "clip": {
+      "frameId": "pc_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "GvF7RkA-E9Q",
+      "title": "group of people raising their hands",
+      "creator": "Amau Mexia",
+      "creatorUrl": "https://unsplash.com/@amavmexia?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/group-of-people-raising-their-hands-GvF7RkA-E9Q?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#f3f3f3"
+     }
+    },
+    {
+     "id": "pc_3",
+     "name": "panel",
+     "x": -268,
+     "y": 9,
+     "w": 536,
+     "h": 389,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 9,
+      "blur": 23,
+      "opacity": 0.22
+     },
+     "kind": "rect",
+     "rx": 9
+    },
+    {
+     "id": "pc_4",
+     "name": "brand",
+     "kind": "text",
+     "x": -237,
+     "y": 41,
+     "w": 473,
+     "h": 29,
+     "rotation": 0,
+     "fill": "#0f7f57",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "STILL WATER YOGA",
+     "lines": [
+      "STILL WATER YOGA"
+     ],
+     "wrapW": 473,
+     "fontSize": 24,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "letterSpacing": 0.14,
+     "align": "center"
+    },
+    {
+     "id": "pc_5",
+     "name": "headline",
+     "kind": "text",
+     "x": -237,
+     "y": 89,
+     "w": 473,
+     "h": 99,
+     "rotation": 0,
+     "fill": "#12352a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "free first class",
+     "lines": [
+      "free first class"
+     ],
+     "wrapW": 473,
+     "fontSize": 82,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif",
+     "align": "center"
+    },
+    {
+     "id": "pc_6",
+     "name": "items",
+     "kind": "text",
+     "x": -237,
+     "y": 239,
+     "w": 473,
+     "h": 30,
+     "rotation": 0,
+     "fill": "#12352a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Vinyasa  ·  Yin  ·  Prenatal",
+     "lines": [
+      "Vinyasa  ·  Yin  ·  Prenatal"
+     ],
+     "wrapW": 473,
+     "fontSize": 25,
+     "fontWeight": 400,
+     "fontFamily": "Manrope",
+     "align": "center"
+    },
+    {
+     "id": "pc_7",
+     "name": "details",
+     "kind": "text",
+     "x": -237,
+     "y": 291,
+     "w": 473,
+     "h": 30,
+     "rotation": 0,
+     "fill": "#12352a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Mon–Sat 7am & 6pm  ·  42 Elm Street",
+     "lines": [
+      "Mon–Sat 7am & 6pm  ·  42 Elm Street"
+     ],
+     "wrapW": 473,
+     "fontSize": 25,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "align": "center"
+    },
+    {
+     "id": "pc_8",
+     "name": "contact",
+     "kind": "text",
+     "x": -237,
+     "y": 340,
+     "w": 473,
+     "h": 27,
+     "rotation": 0,
+     "fill": "#506d61",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "stillwater.yoga",
+     "lines": [
+      "stillwater.yoga"
+     ],
+     "wrapW": 473,
+     "fontSize": 22,
+     "fontWeight": 700,
+     "fontFamily": "Manrope",
+     "align": "center"
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 9,
+    "typography": 8,
+    "color": 9,
+    "briefFit": 10,
+    "polish": 9,
+    "overall": 8,
+    "critique": "Excellent, clean execution. The hierarchy is clear and the information is perfectly legible. It feels professional and on-brand, though slightly safe in its layout choices.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 80
+   }
+  },
+  {
+   "id": "fl-clean",
+   "format": "flyer",
+   "presetId": "flyer",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 2746,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 94.1,
+   "breakdown": {
+    "typography": 92.49084249084248,
+    "composition": 93.33333333333334,
+    "relevance": 91.6,
+    "hierarchy": 100,
+    "originality": 90,
+    "color": 100
+   },
+   "genome": {
+    "family": "editorial",
+    "variant": 1,
+    "palette": "ocean",
+    "pair": "grotesk",
+    "style": "quiet-luxury",
+    "scale": 1.04,
+    "align": "center",
+    "photo": "interior2",
+    "motif": "wave",
+    "offer": "pill",
+    "caps": false,
+    "accentWord": false,
+    "split": 0.47,
+    "seed": 29
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "flyer",
+    "message": "Communicate pristine home cleaning with a welcoming, reliable, and professional look.",
+    "content": {
+     "brand": "Sparkle Home Cleaning",
+     "headline": "A spotless home, every time",
+     "items": [
+      "Deep clean",
+      "Move-out",
+      "Weekly"
+     ],
+     "offer": "15% off your first clean",
+     "contact": [
+      "555-0142",
+      "sparkleclean.co"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "calm",
+      "professional",
+      "friendly"
+     ],
+     "energy": "medium",
+     "density": "balanced",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "asymmetric",
+      "editorial"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "geometric-bold",
+     "expression": "standard"
+    },
+    "colors": {
+     "background": "light"
+    },
+    "imagery": {
+     "subject": "clean modern living room"
+    },
+    "motifs": [
+     "rule"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 69,
+    "passed": 44,
+    "rejectedWhy": {
+     "collision": 4,
+     "overflow": 9,
+     "contrast": 19
+    },
+    "timedOut": false,
+    "ms": 841
+   },
+   "ms": 4470,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// editorial/1 · quiet-luxury · ocean + grotesk · score 94.1\n// brief intent: Communicate pristine home cleaning with a welcoming, reliable, and professional look.\nfunction build(w, h) {\n  const k = kit(w, h, \"ocean\", \"grotesk\");\n  const o1 = k.bg();\n  const o2 = k.photo(\"interior2\", 47, 47, 536, 372, { shape: \"round\", rx: 8.99, name: \"hero photo\" });\n  const o3 = k.text(\"Sparkle Home Cleaning\", 47, 456.6, { size: 22, font: \"Inter\", weight: 600, color: \"#1a6390\", width: 536, align: \"center\", upper: true, tracking: 0.14, name: \"brand\" });\n  const o4 = k.text(\"A spotless home, every time\", 51.5, 502.33, { size: 57, font: \"Syne\", weight: 700, color: \"#0e2a3a\", width: 527, align: \"center\", name: \"headline\" });\n  const o5 = k.text(\"Deep clean  ·  Move-out  ·  Weekly\", 47, 683.05, { size: 24, font: \"Inter\", weight: 400, color: \"#0e2a3a\", width: 536, align: \"center\", name: \"items\" });\n  const o6 = k.pill(\"15% off your first clean\", 315, 738.27, { size: 25, font: \"Inter\", weight: 600, color: \"#ffffff\", bg: \"#1a6390\", anchor: \"center\" });\n  const o7 = k.text(\"555-0142  ·  sparkleclean.co\", 47, 818, { size: 21, font: \"Inter\", weight: 600, color: \"#4f6a7a\", width: 536, align: \"center\", name: \"contact\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#e8f1f5",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "hero photo frame",
+     "x": -268,
+     "y": -398,
+     "w": 536,
+     "h": 372,
+     "rotation": 0,
+     "fill": "#a68c8c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 9
+    },
+    {
+     "id": "pc_2",
+     "name": "hero photo",
+     "x": -335,
+     "y": -398,
+     "w": 671,
+     "h": 373,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1705321963943-de94bb3f0dd3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8Mnx8bW9kZXJuJTIwbGl2aW5nJTIwcm9vbSUyMGludGVyaW9yfGVufDF8MHx8fDE3OTM4NzIxMzl8MA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 1333,
+     "clip": {
+      "frameId": "pc_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "g_5UyVBIX_k",
+      "title": "a living room with a couch and a table",
+      "creator": "Pipcke",
+      "creatorUrl": "https://unsplash.com/@pipcke?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/a-living-room-with-a-couch-and-a-table-g_5UyVBIX_k?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#a68c8c"
+     }
+    },
+    {
+     "id": "pc_3",
+     "name": "brand",
+     "kind": "text",
+     "x": -268,
+     "y": 11,
+     "w": 536,
+     "h": 27,
+     "rotation": 0,
+     "fill": "#1a6390",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "SPARKLE HOME CLEANING",
+     "lines": [
+      "SPARKLE HOME CLEANING"
+     ],
+     "wrapW": 536,
+     "fontSize": 22,
+     "fontWeight": 600,
+     "fontFamily": "Inter",
+     "letterSpacing": 0.14,
+     "align": "center"
+    },
+    {
+     "id": "pc_4",
+     "name": "headline",
+     "kind": "text",
+     "x": -263,
+     "y": 57,
+     "w": 527,
+     "h": 137,
+     "rotation": 0,
+     "fill": "#0e2a3a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "A spotless home, every time",
+     "lines": [
+      "A spotless home,",
+      "every time"
+     ],
+     "wrapW": 527,
+     "fontSize": 57,
+     "fontWeight": 700,
+     "fontFamily": "Syne",
+     "align": "center"
+    },
+    {
+     "id": "pc_5",
+     "name": "items",
+     "kind": "text",
+     "x": -268,
+     "y": 238,
+     "w": 536,
+     "h": 29,
+     "rotation": 0,
+     "fill": "#0e2a3a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Deep clean  ·  Move-out  ·  Weekly",
+     "lines": [
+      "Deep clean  ·  Move-out  ·  Weekly"
+     ],
+     "wrapW": 536,
+     "fontSize": 24,
+     "fontWeight": 400,
+     "fontFamily": "Inter",
+     "align": "center"
+    },
+    {
+     "id": "pc_8",
+     "name": "15% off your first clean button",
+     "x": -168,
+     "y": 293,
+     "w": 336,
+     "h": 61,
+     "rotation": 0,
+     "fill": "#1a6390",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_6",
+     "kind": "rect",
+     "rx": 31
+    },
+    {
+     "id": "pc_9",
+     "name": "15% off your first clean",
+     "kind": "text",
+     "x": -168,
+     "y": 308,
+     "w": 336,
+     "h": 30,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "15% off your first clean",
+     "lines": [
+      "15% off your first clean"
+     ],
+     "wrapW": 336,
+     "fontSize": 25,
+     "fontWeight": 600,
+     "fontFamily": "Inter",
+     "groupId": "pc_6",
+     "align": "center"
+    },
+    {
+     "id": "pc_10",
+     "name": "contact",
+     "kind": "text",
+     "x": -268,
+     "y": 373,
+     "w": 536,
+     "h": 26,
+     "rotation": 0,
+     "fill": "#4f6a7a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "555-0142  ·  sparkleclean.co",
+     "lines": [
+      "555-0142  ·  sparkleclean.co"
+     ],
+     "wrapW": 536,
+     "fontSize": 21,
+     "fontWeight": 600,
+     "fontFamily": "Inter",
+     "align": "center"
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 9,
+    "typography": 8,
+    "color": 9,
+    "briefFit": 9,
+    "polish": 9,
+    "overall": 8,
+    "critique": "The design is clean, professional, and well-balanced. The hierarchy is clear, though the offer could be slightly more prominent to drive immediate action.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 80
+   }
+  },
+  {
+   "id": "fl-tutor",
+   "format": "flyer",
+   "presetId": "flyer",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 4989,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 95.8,
+   "breakdown": {
+    "typography": 94.66546112115732,
+    "composition": 94.9305518441321,
+    "relevance": 90.5,
+    "hierarchy": 100,
+    "originality": 100,
+    "color": 100
+   },
+   "genome": {
+    "family": "typeled",
+    "variant": 3,
+    "palette": "sky",
+    "pair": "clean",
+    "style": "fresh-service",
+    "scale": 1.08,
+    "align": "left",
+    "photo": null,
+    "motif": "wave",
+    "offer": "pill",
+    "caps": false,
+    "accentWord": true,
+    "split": 0.52,
+    "seed": 63
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "flyer",
+    "message": "Communicate expert math and science tutoring for grades 6-12 with a clear, welcoming invitation to book the first free session.",
+    "content": {
+     "brand": "BrightPath Tutoring",
+     "headline": "Math & science for grades 6–12",
+     "subhead": "First session free.",
+     "items": [
+      "Small groups",
+      "Certified teachers"
+     ],
+     "cta": "Book now",
+     "contact": [
+      "brightpath.edu",
+      "555-3030"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "professional",
+      "friendly"
+     ],
+     "energy": "medium",
+     "density": "balanced",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "asymmetric",
+      "modular"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "supporting"
+    },
+    "typography": {
+     "headline": "geometric-bold",
+     "expression": "standard"
+    },
+    "colors": {
+     "background": "light"
+    },
+    "imagery": {
+     "subject": "student studying math"
+    },
+    "motifs": [
+     "dots"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 68,
+    "passed": 42,
+    "rejectedWhy": {
+     "overflow": 4,
+     "contrast": 26
+    },
+    "timedOut": false,
+    "ms": 690
+   },
+   "ms": 5698,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// typeled/3 · fresh-service · sky + clean · score 95.8\n// brief intent: Communicate expert math and science tutoring for grades 6-12 with a clear, welcoming invitation to book the first free s\nfunction build(w, h) {\n  const k = kit(w, h, \"sky\", \"clean\");\n  const o1 = k.bg(\"#eaf4ff\");\n  const o2 = k.rect(0, 698, 630, 193, \"#10243e\", { name: \"info bar\" });\n  const o3 = k.text(\"BrightPath Tutoring\", 47, 47, { size: 22, font: \"Plus Jakarta Sans\", weight: 700, color: \"#2459c4\", width: 536, upper: true, tracking: 0.14, name: \"brand\" });\n  const o4 = k.text(\"Math & science for grades 6–12\", 47, 92.73, { size: 89, font: \"Plus Jakarta Sans\", weight: 800, color: \"#10243e\", width: 527, accent: { word: \"6–12\", color: \"#2459c4\" }, name: \"headline\" });\n  const o5 = k.text(\"First session free.\", 47, 431.71, { size: 33, font: \"Plus Jakarta Sans\", weight: 400, color: \"#10243e\", width: 536, name: \"subhead\" });\n  const o6 = k.icon(\"check\", 47, 599.18, 25.2, \"#2459c4\", { name: \"items icon\" });\n  const o7 = k.text(\"Small groups\", 85.4, 596.3, { size: 24, font: \"Plus Jakarta Sans\", weight: 400, color: \"#10243e\", width: 497.6, name: \"items 1\" });\n  const o8 = k.icon(\"check\", 47, 638.98, 25.2, \"#2459c4\", { name: \"items icon\" });\n  const o9 = k.text(\"Certified teachers\", 85.4, 636.1, { size: 24, font: \"Plus Jakarta Sans\", weight: 400, color: \"#10243e\", width: 497.6, name: \"items 2\" });\n  const o10 = k.pill(\"Book now\", 47, 731.42, { size: 21.39, font: \"Plus Jakarta Sans\", weight: 700, color: \"#10243e\", bg: \"#ffd166\" });\n  const o11 = k.icon(\"globe\", 47, 803.14, 20.51, \"#ffd166\", { name: \"contact icon\" });\n  const o12 = k.text(\"brightpath.edu\", 78.25, 800.8, { size: 19.53, font: \"Plus Jakarta Sans\", weight: 700, color: \"#eaf4ff\", width: 504.75, name: \"contact 1\" });\n  const o13 = k.icon(\"phone\", 47, 835.93, 20.51, \"#ffd166\", { name: \"contact icon\" });\n  const o14 = k.text(\"555-3030\", 78.25, 833.58, { size: 19.53, font: \"Plus Jakarta Sans\", weight: 700, color: \"#eaf4ff\", width: 504.75, name: \"contact 2\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#eaf4ff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "info bar",
+     "x": -315,
+     "y": 253,
+     "w": 630,
+     "h": 193,
+     "rotation": 0,
+     "fill": "#10243e",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "brand",
+     "kind": "text",
+     "x": -268,
+     "y": -398,
+     "w": 310,
+     "h": 27,
+     "rotation": 0,
+     "fill": "#2459c4",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "BRIGHTPATH TUTORING",
+     "lines": [
+      "BRIGHTPATH TUTORING"
+     ],
+     "wrapW": 536,
+     "fontSize": 22,
+     "fontWeight": 700,
+     "fontFamily": "Plus Jakarta Sans",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pc_3",
+     "name": "headline",
+     "kind": "text",
+     "x": -268,
+     "y": -353,
+     "w": 525,
+     "h": 321,
+     "rotation": 0,
+     "fill": "#10243e",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Math & science for grades 6–12",
+     "lines": [
+      "Math &",
+      "science for",
+      "grades 6–12"
+     ],
+     "wrapW": 527,
+     "fontSize": 89,
+     "fontWeight": 800,
+     "fontFamily": "Plus Jakarta Sans",
+     "spans": [
+      {
+       "start": 26,
+       "end": 30,
+       "fill": "#2459c4"
+      }
+     ]
+    },
+    {
+     "id": "pc_4",
+     "name": "subhead",
+     "kind": "text",
+     "x": -268,
+     "y": -14,
+     "w": 272,
+     "h": 40,
+     "rotation": 0,
+     "fill": "#10243e",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "First session free.",
+     "lines": [
+      "First session free."
+     ],
+     "wrapW": 536,
+     "fontSize": 33,
+     "fontWeight": 400,
+     "fontFamily": "Plus Jakarta Sans"
+    },
+    {
+     "id": "pc_5",
+     "name": "items icon",
+     "x": -268,
+     "y": 154,
+     "w": 25,
+     "h": 25,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#2459c4",
+     "strokeWidth": 2.1,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M5.3 13.1 L10.5 18.4 L20 7.4",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_6",
+     "name": "items 1",
+     "kind": "text",
+     "x": -230,
+     "y": 151,
+     "w": 148,
+     "h": 29,
+     "rotation": 0,
+     "fill": "#10243e",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Small groups",
+     "lines": [
+      "Small groups"
+     ],
+     "wrapW": 498,
+     "fontSize": 24,
+     "fontWeight": 400,
+     "fontFamily": "Plus Jakarta Sans"
+    },
+    {
+     "id": "pc_7",
+     "name": "items icon",
+     "x": -268,
+     "y": 193,
+     "w": 25,
+     "h": 25,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#2459c4",
+     "strokeWidth": 2.1,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M5.3 13.1 L10.5 18.4 L20 7.4",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_8",
+     "name": "items 2",
+     "kind": "text",
+     "x": -230,
+     "y": 191,
+     "w": 207,
+     "h": 29,
+     "rotation": 0,
+     "fill": "#10243e",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Certified teachers",
+     "lines": [
+      "Certified teachers"
+     ],
+     "wrapW": 498,
+     "fontSize": 24,
+     "fontWeight": 400,
+     "fontFamily": "Plus Jakarta Sans"
+    },
+    {
+     "id": "pc_11",
+     "name": "Book now button",
+     "x": -268,
+     "y": 286,
+     "w": 152,
+     "h": 53,
+     "rotation": 0,
+     "fill": "#ffd166",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_9",
+     "kind": "rect",
+     "rx": 26
+    },
+    {
+     "id": "pc_12",
+     "name": "Book now",
+     "kind": "text",
+     "x": -268,
+     "y": 299,
+     "w": 152,
+     "h": 26,
+     "rotation": 0,
+     "fill": "#10243e",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Book now",
+     "lines": [
+      "Book now"
+     ],
+     "wrapW": 152,
+     "fontSize": 21.39,
+     "fontWeight": 700,
+     "fontFamily": "Plus Jakarta Sans",
+     "groupId": "pc_9",
+     "align": "center"
+    },
+    {
+     "id": "pc_13",
+     "name": "contact icon",
+     "x": -268,
+     "y": 358,
+     "w": 21,
+     "h": 21,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#ffd166",
+     "strokeWidth": 1.7091666666666667,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M10.3 2.6 C14.5 2.6 17.9 6 17.9 10.3 C17.9 14.5 14.5 17.9 10.3 17.9 C6 17.9 2.6 14.5 2.6 10.3 C2.6 6 6 2.6 10.3 2.6 Z M2.6 10.3 L17.9 10.3 M10.3 2.6 C8.1 5.1 7.3 7.7 7.3 10.3 C7.3 12.8 8.1 15.4 10.3 17.9 C12.4 15.4 13.2 12.8 13.2 10.3 C13.2 7.7 12.4 5.1 10.3 2.6 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_14",
+     "name": "contact 1",
+     "kind": "text",
+     "x": -237,
+     "y": 355,
+     "w": 146,
+     "h": 24,
+     "rotation": 0,
+     "fill": "#eaf4ff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "brightpath.edu",
+     "lines": [
+      "brightpath.edu"
+     ],
+     "wrapW": 505,
+     "fontSize": 19.53,
+     "fontWeight": 700,
+     "fontFamily": "Plus Jakarta Sans"
+    },
+    {
+     "id": "pc_15",
+     "name": "contact icon",
+     "x": -268,
+     "y": 390,
+     "w": 21,
+     "h": 21,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#ffd166",
+     "strokeWidth": 1.7091666666666667,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M4.3 3 L7.7 3 L9 6.8 L7 8.2 C7.9 10.3 10.2 12.6 12.3 13.5 L13.7 11.5 L17.5 12.8 L17.5 16.2 C17.5 17.1 16.8 17.5 16.1 17.5 C9.1 17.1 3.4 11.5 3 4.4 C3 3.7 3.4 3 4.3 3 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_16",
+     "name": "contact 2",
+     "kind": "text",
+     "x": -237,
+     "y": 388,
+     "w": 100,
+     "h": 24,
+     "rotation": 0,
+     "fill": "#eaf4ff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "555-3030",
+     "lines": [
+      "555-3030"
+     ],
+     "wrapW": 505,
+     "fontSize": 19.53,
+     "fontWeight": 700,
+     "fontFamily": "Plus Jakarta Sans"
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 8,
+    "typography": 8,
+    "color": 8,
+    "briefFit": 9,
+    "polish": 9,
+    "overall": 8,
+    "critique": "The design is clean, professional, and highly readable. It effectively uses color and scale to guide the eye, though it is somewhat conservative in its layout approach.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 80
+   }
+  },
+  {
+   "id": "fl-pizza",
+   "format": "flyer",
+   "presetId": "flyer",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 4801,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 96.9,
+   "breakdown": {
+    "typography": 97.2630173564753,
+    "composition": 100,
+    "relevance": 95.35,
+    "hierarchy": 100,
+    "originality": 85,
+    "color": 100
+   },
+   "genome": {
+    "family": "editorial",
+    "variant": 0,
+    "palette": "cream",
+    "pair": "vintage",
+    "style": "warm-craft",
+    "scale": 0.95,
+    "align": "left",
+    "photo": "pizza1",
+    "motif": null,
+    "offer": "badge",
+    "caps": false,
+    "accentWord": false,
+    "split": 0.52,
+    "seed": 48
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "flyer",
+    "message": "Communicate the heritage and Tuesday pizza deal of Nonna's Pizzeria.",
+    "content": {
+     "brand": "Nonna's Pizzeria",
+     "headline": "Wood-fired since 1987",
+     "offer": "2 large pizzas for $25 on Tuesdays",
+     "contact": [
+      "555-7788",
+      "nonnas.pizza"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "warm",
+      "retro"
+     ],
+     "energy": "medium",
+     "density": "balanced",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "editorial",
+      "modular"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "classic-serif",
+     "expression": "standard"
+    },
+    "colors": {
+     "background": "dark"
+    },
+    "imagery": {
+     "subject": "wood fired pizza"
+    },
+    "motifs": [
+     "rule"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 69,
+    "passed": 46,
+    "rejectedWhy": {
+     "contrast": 25
+    },
+    "timedOut": false,
+    "ms": 585
+   },
+   "ms": 5404,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// editorial/0 · warm-craft · cream + vintage · score 96.9\n// brief intent: Communicate the heritage and Tuesday pizza deal of Nonna's Pizzeria.\nfunction build(w, h) {\n  const k = kit(w, h, \"cream\", \"vintage\");\n  const o1 = k.bg();\n  const o2 = k.photo(\"pizza1\", 0, 0, 630, 463, { name: \"hero photo\" });\n  const o3 = k.badge(508.92, 360.72, 74.08, \"2 large pizzas for $25 on Tuesdays\", { size: 17.5, bg: \"#e9b44c\", color: \"#2b211c\", font: \"Abril Fatface\", weight: 400 });\n  const o4 = k.text(\"Nonna's Pizzeria\", 47, 500.6, { size: 22, font: \"Lora\", weight: 600, color: \"#b8442c\", width: 536, upper: true, tracking: 0.12, name: \"brand\" });\n  const o5 = k.text(\"Wood-fired since 1987\", 47, 546.33, { size: 70, font: \"Abril Fatface\", weight: 400, color: \"#2b211c\", width: 371, name: \"headline\" });\n  const o6 = k.icon(\"phone\", 47, 785.07, 22.05, \"#b8442c\", { name: \"contact icon\" });\n  const o7 = k.text(\"555-7788\", 80.6, 782.55, { size: 21, font: \"Lora\", weight: 600, color: \"#6f6157\", width: 502.4, name: \"contact 1\" });\n  const o8 = k.icon(\"globe\", 47, 820.52, 22.05, \"#b8442c\", { name: \"contact icon\" });\n  const o9 = k.text(\"nonnas.pizza\", 80.6, 818, { size: 21, font: \"Lora\", weight: 600, color: \"#6f6157\", width: 502.4, name: \"contact 2\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#f6efe6",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "hero photo frame",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 463,
+     "rotation": 0,
+     "fill": "#260c0c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "hero photo",
+     "x": -315,
+     "y": -528,
+     "w": 631,
+     "h": 631,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1628840042765-356cda07504e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8MXx8cGl6emF8ZW58MXwyfHx8MTc5Mzg3MjE0OHww&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 2400,
+     "clip": {
+      "frameId": "pc_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "_P76trHTWDE",
+      "title": "A sliced pizza with pepperoni and ham on a dark wooden table",
+      "creator": "Fernando Andrade",
+      "creatorUrl": "https://unsplash.com/@thisisnando?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/pizza-with-pepperoni-and-ham-_P76trHTWDE?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#260c0c"
+     }
+    },
+    {
+     "id": "pc_4",
+     "name": "badge",
+     "x": 120,
+     "y": -159,
+     "w": 148,
+     "h": 148,
+     "rotation": 0,
+     "fill": "#e9b44c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_3",
+     "kind": "ellipse"
+    },
+    {
+     "id": "pc_6",
+     "name": "2 large pizzas for $25 o",
+     "kind": "text",
+     "x": 135,
+     "y": -116,
+     "w": 119,
+     "h": 63,
+     "rotation": 0,
+     "fill": "#2b211c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "2 large pizzas for $25 on Tuesdays",
+     "lines": [
+      "2 large pizzas",
+      "for $25 on",
+      "Tuesdays"
+     ],
+     "wrapW": 119,
+     "fontSize": 17.5,
+     "fontWeight": 400,
+     "fontFamily": "Abril Fatface",
+     "groupId": "pc_3",
+     "align": "center"
+    },
+    {
+     "id": "pc_7",
+     "name": "brand",
+     "kind": "text",
+     "x": -268,
+     "y": 55,
+     "w": 245,
+     "h": 27,
+     "rotation": 0,
+     "fill": "#b8442c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "NONNA'S PIZZERIA",
+     "lines": [
+      "NONNA'S PIZZERIA"
+     ],
+     "wrapW": 536,
+     "fontSize": 22,
+     "fontWeight": 600,
+     "fontFamily": "Lora",
+     "letterSpacing": 0.12
+    },
+    {
+     "id": "pc_8",
+     "name": "headline",
+     "kind": "text",
+     "x": -268,
+     "y": 101,
+     "w": 368,
+     "h": 168,
+     "rotation": 0,
+     "fill": "#2b211c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Wood-fired since 1987",
+     "lines": [
+      "Wood-fired",
+      "since 1987"
+     ],
+     "wrapW": 371,
+     "fontSize": 70,
+     "fontWeight": 400,
+     "fontFamily": "Abril Fatface"
+    },
+    {
+     "id": "pc_9",
+     "name": "contact icon",
+     "x": -268,
+     "y": 340,
+     "w": 22,
+     "h": 22,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#b8442c",
+     "strokeWidth": 1.8375000000000001,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M4.6 3.2 L8.3 3.2 L9.6 7.4 L7.5 8.8 C8.5 11 10.9 13.5 13.2 14.5 L14.7 12.4 L18.8 13.8 L18.8 17.5 C18.8 18.4 18.1 18.8 17.3 18.8 C9.7 18.4 3.7 12.3 3.2 4.8 C3.2 4 3.7 3.2 4.6 3.2 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_10",
+     "name": "contact 1",
+     "kind": "text",
+     "x": -234,
+     "y": 337,
+     "w": 87,
+     "h": 26,
+     "rotation": 0,
+     "fill": "#6f6157",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "555-7788",
+     "lines": [
+      "555-7788"
+     ],
+     "wrapW": 502,
+     "fontSize": 21,
+     "fontWeight": 600,
+     "fontFamily": "Lora"
+    },
+    {
+     "id": "pc_11",
+     "name": "contact icon",
+     "x": -268,
+     "y": 375,
+     "w": 22,
+     "h": 22,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#b8442c",
+     "strokeWidth": 1.8375000000000001,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M11 2.8 C15.6 2.8 19.3 6.4 19.3 11 C19.3 15.6 15.6 19.3 11 19.3 C6.4 19.3 2.8 15.6 2.8 11 C2.8 6.4 6.4 2.8 11 2.8 Z M2.8 11 L19.3 11 M11 2.8 C8.7 5.5 7.8 8.3 7.8 11 C7.8 13.8 8.7 16.5 11 19.3 C13.3 16.5 14.2 13.8 14.2 11 C14.2 8.3 13.3 5.5 11 2.8 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_12",
+     "name": "contact 2",
+     "kind": "text",
+     "x": -234,
+     "y": 373,
+     "w": 130,
+     "h": 26,
+     "rotation": 0,
+     "fill": "#6f6157",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "nonnas.pizza",
+     "lines": [
+      "nonnas.pizza"
+     ],
+     "wrapW": 502,
+     "fontSize": 21,
+     "fontWeight": 600,
+     "fontFamily": "Lora"
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   },
+   "judge": {
+    "hierarchy": 7,
+    "layout": 7,
+    "typography": 8,
+    "color": 8,
+    "briefFit": 6,
+    "polish": 8,
+    "overall": 7,
+    "critique": "The design is clean and professional, but the call-to-action is buried in a floating circle that competes with the main image, and the contact info is too small to be effective on a physical flyer.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 70
+   }
+  },
+  {
+   "id": "fl-sale",
+   "format": "flyer",
+   "presetId": "flyer",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 7534,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 92.9,
+   "breakdown": {
+    "typography": 90,
+    "composition": 100,
+    "relevance": 84.25,
+    "hierarchy": 100,
+    "originality": 85,
+    "color": 100
+   },
+   "genome": {
+    "family": "diagonal",
+    "variant": 0,
+    "palette": "sunset",
+    "pair": "grotesk",
+    "style": "brutalist-editorial",
+    "scale": 1.29,
+    "align": "left",
+    "photo": null,
+    "motif": null,
+    "offer": "pill",
+    "caps": true,
+    "accentWord": false,
+    "split": 0.46,
+    "seed": 29
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "flyer",
+    "message": "Communicate an urgent, high-impact summer clothing sale with clear date and location details.",
+    "content": {
+     "brand": "Urban Thread",
+     "headline": "SUMMER SALE up to 50% off",
+     "details": [
+      "June 14–16 only",
+      "220 Market St."
+     ]
+    },
+    "direction": {
+     "mood": [
+      "bold",
+      "energetic"
+     ],
+     "energy": "high",
+     "density": "balanced",
+     "dominant": "type"
+    },
+    "composition": {
+     "families": [
+      "typeled",
+      "diagonal"
+     ],
+     "asymmetry": "strong",
+     "imageRole": "none"
+    },
+    "typography": {
+     "headline": "heavy-condensed",
+     "expression": "oversized"
+    },
+    "colors": {
+     "background": "color"
+    },
+    "imagery": {
+     "subject": "sale urban thread clothing store summer"
+    },
+    "motifs": [
+     "stripes"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 67,
+    "passed": 41,
+    "rejectedWhy": {
+     "contrast": 25,
+     "flat": 1
+    },
+    "timedOut": false,
+    "ms": 606
+   },
+   "ms": 8152,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// diagonal/0 · brutalist-editorial · sunset + grotesk · score 92.9\n// brief intent: Communicate an urgent, high-impact summer clothing sale with clear date and location details.\nfunction build(w, h) {\n  const k = kit(w, h, \"sunset\", \"grotesk\");\n  const o1 = k.bg();\n  const o2 = k.rect(0, 0, 630, 478.3, \"#e5482a\", { name: \"colour block\" });\n  const o3 = k.path(0, 356.4, 630, 534.6, \"M0 0 L630 106.91999999999996 L630 534.5999999999999 L0 534.5999999999999 Z\", \"#fff4e8\", { name: \"diagonal\" });\n  const o4 = k.path(0, 348.16, 630, 123.4, \"M0 8.241415533753896 L630 115.16141553375385 L630 123.40283106750775 L0 16.482831067507792 Z\", \"#ffb627\", { name: \"diagonal edge\" });\n  const o5 = k.text(\"Urban Thread\", 47, 57.84, { size: 22, font: \"Inter\", weight: 600, color: \"#111111\", width: 536, upper: true, tracking: 0.14, name: \"brand\" });\n  const o6 = k.text(\"SUMMER SALE up to 50% off\", 47, 103.57, { size: 63, font: \"Syne\", weight: 700, color: \"#111111\", width: 427, upper: true, tracking: 0.01, name: \"headline\" });\n  const o7 = k.icon(\"calendar\", 47, 634.48, 24.15, \"#e5482a\", { name: \"details icon\" });\n  const o8 = k.text(\"June 14–16 only\", 83.8, 631.72, { size: 23, font: \"Inter\", weight: 600, color: \"#241a33\", width: 499.2, name: \"details 1\" });\n  const o9 = k.icon(\"pin\", 47, 672.83, 24.15, \"#e5482a\", { name: \"details icon\" });\n  const o10 = k.text(\"220 Market St.\", 83.8, 670.07, { size: 23, font: \"Inter\", weight: 600, color: \"#241a33\", width: 499.2, name: \"details 2\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#fff4e8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "colour block",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 478,
+     "rotation": 0,
+     "fill": "#e5482a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "diagonal",
+     "x": -315,
+     "y": -89,
+     "w": 630,
+     "h": 535,
+     "rotation": 0,
+     "fill": "#fff4e8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M0 0 L630 106.91999999999996 L630 534.5999999999999 L0 534.5999999999999 Z"
+    },
+    {
+     "id": "pc_3",
+     "name": "diagonal edge",
+     "x": -315,
+     "y": -97,
+     "w": 630,
+     "h": 123,
+     "rotation": 0,
+     "fill": "#ffb627",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M0 8.241415533753896 L630 115.16141553375385 L630 123.40283106750775 L0 16.482831067507792 Z"
+    },
+    {
+     "id": "pc_4",
+     "name": "brand",
+     "kind": "text",
+     "x": -268,
+     "y": -388,
+     "w": 208,
+     "h": 27,
+     "rotation": 0,
+     "fill": "#111111",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "URBAN THREAD",
+     "lines": [
+      "URBAN THREAD"
+     ],
+     "wrapW": 536,
+     "fontSize": 22,
+     "fontWeight": 600,
+     "fontFamily": "Inter",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pc_5",
+     "name": "headline",
+     "kind": "text",
+     "x": -268,
+     "y": -342,
+     "w": 424,
+     "h": 227,
+     "rotation": 0,
+     "fill": "#111111",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "SUMMER SALE UP TO 50% OFF",
+     "lines": [
+      "SUMMER",
+      "SALE UP TO",
+      "50% OFF"
+     ],
+     "wrapW": 427,
+     "fontSize": 63,
+     "fontWeight": 700,
+     "fontFamily": "Syne",
+     "letterSpacing": 0.01
+    },
+    {
+     "id": "pc_6",
+     "name": "details icon",
+     "x": -268,
+     "y": 189,
+     "w": 24,
+     "h": 24,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#e5482a",
+     "strokeWidth": 2.0124999999999997,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M4 5 L20.1 5 L20.1 20.1 L4 20.1 Z M4 10.1 L20.1 10.1 M8 3 L8 7 M16.1 3 L16.1 7",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_7",
+     "name": "details 1",
+     "kind": "text",
+     "x": -231,
+     "y": 186,
+     "w": 176,
+     "h": 28,
+     "rotation": 0,
+     "fill": "#241a33",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "June 14–16 only",
+     "lines": [
+      "June 14–16 only"
+     ],
+     "wrapW": 499,
+     "fontSize": 23,
+     "fontWeight": 600,
+     "fontFamily": "Inter"
+    },
+    {
+     "id": "pc_8",
+     "name": "details icon",
+     "x": -268,
+     "y": 227,
+     "w": 24,
+     "h": 24,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#e5482a",
+     "strokeWidth": 2.0124999999999997,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M12.1 21.1 C12.1 21.1 5 14.6 5 9.6 C5 5.6 8.2 2.5 12.1 2.5 C16 2.5 19.1 5.6 19.1 9.6 C19.1 14.6 12.1 21.1 12.1 21.1 Z M12.1 7 C13.5 7 14.6 8.2 14.6 9.6 C14.6 11 13.5 12.1 12.1 12.1 C10.7 12.1 9.6 11 9.6 9.6 C9.6 8.2 10.7 7 12.1 7 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_9",
+     "name": "details 2",
+     "kind": "text",
+     "x": -231,
+     "y": 225,
+     "w": 165,
+     "h": 28,
+     "rotation": 0,
+     "fill": "#241a33",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "220 Market St.",
+     "lines": [
+      "220 Market St."
+     ],
+     "wrapW": 499,
+     "fontSize": 23,
+     "fontWeight": 600,
+     "fontFamily": "Inter"
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 7,
+    "typography": 8,
+    "color": 8,
+    "briefFit": 9,
+    "polish": 8,
+    "overall": 7,
+    "critique": "The design is clean and functional, but the bottom half feels empty. The diagonal split creates a large void that lacks visual interest or supporting imagery to balance the heavy top section.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 70
+   }
+  },
+  {
+   "id": "fl-realty",
+   "format": "flyer",
+   "presetId": "flyer",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 5459,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 95.5,
+   "breakdown": {
+    "typography": 95.3473132372215,
+    "composition": 93.33333333333334,
+    "relevance": 92.5,
+    "hierarchy": 100,
+    "originality": 95,
+    "color": 100
+   },
+   "genome": {
+    "family": "overlap",
+    "variant": 3,
+    "palette": "sage",
+    "pair": "fashion",
+    "style": "quiet-luxury",
+    "scale": 0.97,
+    "align": "center",
+    "photo": "house4",
+    "motif": "glow",
+    "offer": "badge",
+    "caps": false,
+    "accentWord": true,
+    "split": 0.39,
+    "seed": 10009
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "flyer",
+    "message": "Communicate a welcoming open house for an attractive residential property with clear visit details.",
+    "content": {
+     "brand": "Dana Reyes",
+     "headline": "Open House Sunday 1–4pm",
+     "items": [
+      "3 bed",
+      "2 bath"
+     ],
+     "offer": "$489,000",
+     "contact": [
+      "555-6120",
+      "18 Willow Lane"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "elegant",
+      "calm",
+      "professional"
+     ],
+     "energy": "low",
+     "density": "airy",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "editorial",
+      "asymmetric"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "elegant-serif",
+     "expression": "standard"
+    },
+    "colors": {
+     "background": "light"
+    },
+    "imagery": {
+     "subject": "modern suburban home exterior"
+    },
+    "motifs": [
+     "rule"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "mutate:39",
+    "evaluated": 69,
+    "passed": 49,
+    "rejectedWhy": {
+     "contrast": 12,
+     "collision": 2,
+     "overflow": 12
+    },
+    "timedOut": false,
+    "ms": 808
+   },
+   "ms": 6285,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · mutate:39\n// overlap/3 · quiet-luxury · sage + fashion · score 95.5\n// brief intent: Communicate a welcoming open house for an attractive residential property with clear visit details.\nfunction build(w, h) {\n  const k = kit(w, h, \"sage\", \"fashion\");\n  const o1 = k.bg();\n  const o2 = k.photo(\"house4\", 0, 0, 630, 535, { name: \"hero photo\" });\n  const o3 = k.rect(47, 410.26, 536, 433.74, \"#ffffff\", { rx: 8.99, shadow: { color: \"#000000\", dx: 0, dy: 9, blur: 23, opacity: 0.22 }, name: \"panel\" });\n  const o4 = k.badge(507.4, 122.6, 75.6, \"$489,000\", { size: 24.49, bg: \"#c9a96e\", color: \"#1f2d24\", font: \"Bodoni Moda\", weight: 600 });\n  const o5 = k.text(\"Dana Reyes\", 78.47, 441.73, { size: 24, font: \"Raleway\", weight: 600, color: \"#3f6b4f\", width: 473.07, align: \"center\", upper: true, tracking: 0.24, name: \"brand\" });\n  const o6 = k.text(\"Open House Sunday 1–4pm\", 89.5, 489.46, { size: 64, font: \"Bodoni Moda\", weight: 600, color: \"#1f2d24\", width: 451, align: \"center\", accent: { word: \"1–4pm\", color: \"#3f6b4f\" }, name: \"headline\" });\n  const o7 = k.text(\"3 bed  ·  2 bath\", 78.47, 736.8, { size: 25, font: \"Raleway\", weight: 400, color: \"#1f2d24\", width: 473.07, align: \"center\", name: \"items\" });\n  const o8 = k.text(\"555-6120  ·  18 Willow Lane\", 78.47, 785.53, { size: 22, font: \"Raleway\", weight: 600, color: \"#56645a\", width: 473.07, align: \"center\", name: \"contact\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#eef1ea",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "hero photo frame",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 535,
+     "rotation": 0,
+     "fill": "#737373",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "hero photo",
+     "x": -344,
+     "y": -445,
+     "w": 689,
+     "h": 536,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1748063578185-3d68121b11ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8NHx8bW9kZXJuJTIwaG91c2UlMjBleHRlcmlvcnxlbnwxfDB8fHwxNzkzODcyMTUyfDA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 1867,
+     "clip": {
+      "frameId": "pc_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "4vioYQ9Nn9Y",
+      "title": "Modern house exterior glows with lights",
+      "creator": "Arthur BAUDRY",
+      "creatorUrl": "https://unsplash.com/@bipow?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/modern-house-exterior-glows-with-lights-4vioYQ9Nn9Y?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#737373"
+     }
+    },
+    {
+     "id": "pc_3",
+     "name": "panel",
+     "x": -268,
+     "y": -35,
+     "w": 536,
+     "h": 434,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 9,
+      "blur": 23,
+      "opacity": 0.22
+     },
+     "kind": "rect",
+     "rx": 9
+    },
+    {
+     "id": "pc_5",
+     "name": "badge",
+     "x": 117,
+     "y": -398,
+     "w": 151,
+     "h": 151,
+     "rotation": 0,
+     "fill": "#c9a96e",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_4",
+     "kind": "ellipse"
+    },
+    {
+     "id": "pc_7",
+     "name": "$489,000",
+     "kind": "text",
+     "x": 132,
+     "y": -338,
+     "w": 121,
+     "h": 30,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "$489,000",
+     "lines": [
+      "$489,000"
+     ],
+     "wrapW": 121,
+     "fontSize": 24.49,
+     "fontWeight": 600,
+     "fontFamily": "Bodoni Moda",
+     "groupId": "pc_4",
+     "align": "center"
+    },
+    {
+     "id": "pc_8",
+     "name": "brand",
+     "kind": "text",
+     "x": -237,
+     "y": -4,
+     "w": 473,
+     "h": 29,
+     "rotation": 0,
+     "fill": "#3f6b4f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "DANA REYES",
+     "lines": [
+      "DANA REYES"
+     ],
+     "wrapW": 473,
+     "fontSize": 24,
+     "fontWeight": 600,
+     "fontFamily": "Raleway",
+     "letterSpacing": 0.24,
+     "align": "center"
+    },
+    {
+     "id": "pc_9",
+     "name": "headline",
+     "kind": "text",
+     "x": -225,
+     "y": 44,
+     "w": 451,
+     "h": 154,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Open House Sunday 1–4pm",
+     "lines": [
+      "Open House",
+      "Sunday 1–4pm"
+     ],
+     "wrapW": 451,
+     "fontSize": 64,
+     "fontWeight": 600,
+     "fontFamily": "Bodoni Moda",
+     "spans": [
+      {
+       "start": 18,
+       "end": 23,
+       "fill": "#3f6b4f"
+      }
+     ],
+     "align": "center"
+    },
+    {
+     "id": "pc_10",
+     "name": "items",
+     "kind": "text",
+     "x": -237,
+     "y": 291,
+     "w": 473,
+     "h": 30,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "3 bed  ·  2 bath",
+     "lines": [
+      "3 bed  ·  2 bath"
+     ],
+     "wrapW": 473,
+     "fontSize": 25,
+     "fontWeight": 400,
+     "fontFamily": "Raleway",
+     "align": "center"
+    },
+    {
+     "id": "pc_11",
+     "name": "contact",
+     "kind": "text",
+     "x": -237,
+     "y": 340,
+     "w": 473,
+     "h": 27,
+     "rotation": 0,
+     "fill": "#56645a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "555-6120  ·  18 Willow Lane",
+     "lines": [
+      "555-6120  ·  18 Willow Lane"
+     ],
+     "wrapW": 473,
+     "fontSize": 22,
+     "fontWeight": 600,
+     "fontFamily": "Raleway",
+     "align": "center"
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   },
+   "judge": {
+    "hierarchy": 6,
+    "layout": 7,
+    "typography": 7,
+    "color": 8,
+    "briefFit": 5,
+    "polish": 7,
+    "overall": 6,
+    "critique": "The address is the most important piece of information for a real estate flyer, yet it is buried at the bottom in small text. The hierarchy fails to prioritize the location of the property.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 60
+   }
+  },
+  {
+   "id": "fl-gym",
+   "format": "flyer",
+   "presetId": "flyer",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 5063,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 93.2,
+   "breakdown": {
+    "typography": 90,
+    "composition": 92,
+    "relevance": 86.35,
+    "hierarchy": 100,
+    "originality": 100,
+    "color": 100
+   },
+   "genome": {
+    "family": "overlap",
+    "variant": 3,
+    "palette": "berry",
+    "pair": "impact",
+    "style": "cinematic",
+    "scale": 1.23,
+    "align": "left",
+    "photo": "fitness4",
+    "motif": "stripes",
+    "offer": "pill",
+    "caps": true,
+    "accentWord": true,
+    "split": 0.55,
+    "seed": 10008
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "flyer",
+    "message": "Communicate immediate action and strength for IronWorks Fitness with a bold, energetic gym flyer.",
+    "content": {
+     "brand": "IronWorks Fitness",
+     "headline": "Stronger starts today",
+     "offer": "No joining fee in March",
+     "details": [
+      "Open 24/7"
+     ],
+     "contact": [
+      "ironworks.fit"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "bold",
+      "energetic"
+     ],
+     "energy": "high",
+     "density": "balanced",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "diagonal",
+      "asymmetric"
+     ],
+     "asymmetry": "strong",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "heavy-condensed",
+     "expression": "oversized"
+    },
+    "colors": {
+     "background": "dark"
+    },
+    "imagery": {
+     "subject": "weightlifting gym interior"
+    },
+    "motifs": [
+     "stripes",
+     "glow"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "mutate:49",
+    "evaluated": 70,
+    "passed": 49,
+    "rejectedWhy": {
+     "contrast": 14,
+     "overflow": 10,
+     "safe-area": 2
+    },
+    "timedOut": false,
+    "ms": 478
+   },
+   "ms": 5555,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · mutate:49\n// overlap/3 · cinematic · berry + impact · score 93.2\n// brief intent: Communicate immediate action and strength for IronWorks Fitness with a bold, energetic gym flyer.\nfunction build(w, h) {\n  const k = kit(w, h, \"berry\", \"impact\");\n  const o1 = k.bg();\n  const o2 = k.photo(\"fitness4\", 0, 0, 630, 535, { name: \"hero photo\" });\n  const o3 = k.rect(47, 410.26, 536, 433.74, \"#521640\", { rx: 8.99, shadow: { color: \"#000000\", dx: 0, dy: 9, blur: 23, opacity: 0.22 }, name: \"panel\" });\n  const o4 = k.text(\"IronWorks Fitness\", 78.47, 441.73, { size: 17.7, font: \"Work Sans\", weight: 600, color: \"#ff7aa8\", width: 473.07, upper: true, tracking: 0.16, name: \"brand\" });\n  const o5 = k.text(\"Stronger starts today\", 78.47, 482.46, { size: 69, font: \"Anton\", weight: 400, color: \"#fff1f6\", width: 369, upper: true, tracking: 0.01, accent: { word: \"TODAY\", color: \"#ff7aa8\" }, name: \"headline\" });\n  const o6 = k.pill(\"No joining fee in March\", 78.47, 688.56, { size: 20.11, font: \"Work Sans\", weight: 600, color: \"#3b0d2e\", bg: \"#ff7aa8\" });\n  const o7 = k.icon(\"clock\", 78.47, 757.1, 19.43, \"#ff7aa8\", { name: \"details icon\" });\n  const o8 = k.text(\"Open 24/7\", 108.07, 754.88, { size: 18.5, font: \"Work Sans\", weight: 600, color: \"#fff1f6\", width: 443.47, name: \"details 1\" });\n  const o9 = k.icon(\"globe\", 78.47, 793.56, 17.74, \"#ff7aa8\", { name: \"contact icon\" });\n  const o10 = k.text(\"ironworks.fit\", 105.49, 791.53, { size: 16.89, font: \"Work Sans\", weight: 600, color: \"#d6a7bf\", width: 446.04, name: \"contact 1\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#3b0d2e",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "hero photo frame",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 535,
+     "rotation": 0,
+     "fill": "#262626",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "hero photo",
+     "x": -315,
+     "y": -650,
+     "w": 631,
+     "h": 946,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1722925541142-5db2668ca492?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8NHx8Zml0bmVzcyUyMHdvcmtvdXQlMjBneW18ZW58MXwxfHx8MTc5Mzg3MjEzNXww&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 3599,
+     "clip": {
+      "frameId": "pc_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "Xb1d-N04Quc",
+      "title": "A woman lifting a barbell in a gym",
+      "creator": "Tyler Raye",
+      "creatorUrl": "https://unsplash.com/@tcraye?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/a-woman-lifting-a-barbell-in-a-gym-Xb1d-N04Quc?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#262626"
+     }
+    },
+    {
+     "id": "pc_3",
+     "name": "panel",
+     "x": -268,
+     "y": -35,
+     "w": 536,
+     "h": 434,
+     "rotation": 0,
+     "fill": "#521640",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 9,
+      "blur": 23,
+      "opacity": 0.22
+     },
+     "kind": "rect",
+     "rx": 9
+    },
+    {
+     "id": "pc_4",
+     "name": "brand",
+     "kind": "text",
+     "x": -237,
+     "y": -4,
+     "w": 236,
+     "h": 22,
+     "rotation": 0,
+     "fill": "#ff7aa8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "IRONWORKS FITNESS",
+     "lines": [
+      "IRONWORKS FITNESS"
+     ],
+     "wrapW": 473,
+     "fontSize": 17.7,
+     "fontWeight": 600,
+     "fontFamily": "Work Sans",
+     "letterSpacing": 0.16
+    },
+    {
+     "id": "pc_5",
+     "name": "headline",
+     "kind": "text",
+     "x": -237,
+     "y": 37,
+     "w": 366,
+     "h": 166,
+     "rotation": 0,
+     "fill": "#fff1f6",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "STRONGER STARTS TODAY",
+     "lines": [
+      "STRONGER",
+      "STARTS TODAY"
+     ],
+     "wrapW": 369,
+     "fontSize": 69,
+     "fontWeight": 400,
+     "fontFamily": "Anton",
+     "letterSpacing": 0.01,
+     "spans": [
+      {
+       "start": 16,
+       "end": 21,
+       "fill": "#ff7aa8"
+      }
+     ]
+    },
+    {
+     "id": "pc_8",
+     "name": "No joining fee in March button",
+     "x": -237,
+     "y": 243,
+     "w": 272,
+     "h": 50,
+     "rotation": 0,
+     "fill": "#ff7aa8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_6",
+     "kind": "rect",
+     "rx": 25
+    },
+    {
+     "id": "pc_9",
+     "name": "No joining fee in March",
+     "kind": "text",
+     "x": -237,
+     "y": 256,
+     "w": 272,
+     "h": 25,
+     "rotation": 0,
+     "fill": "#3b0d2e",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "No joining fee in March",
+     "lines": [
+      "No joining fee in March"
+     ],
+     "wrapW": 272,
+     "fontSize": 20.11,
+     "fontWeight": 600,
+     "fontFamily": "Work Sans",
+     "groupId": "pc_6",
+     "align": "center"
+    },
+    {
+     "id": "pc_10",
+     "name": "details icon",
+     "x": -237,
+     "y": 312,
+     "w": 19,
+     "h": 19,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#ff7aa8",
+     "strokeWidth": 1.6191666666666666,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M9.7 2.4 C13.8 2.4 17 5.7 17 9.7 C17 13.8 13.8 17 9.7 17 C5.7 17 2.4 13.8 2.4 9.7 C2.4 5.7 5.7 2.4 9.7 2.4 Z M9.7 5.7 L9.7 9.7 L12.5 11.3",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_11",
+     "name": "details 1",
+     "kind": "text",
+     "x": -207,
+     "y": 309,
+     "w": 96,
+     "h": 23,
+     "rotation": 0,
+     "fill": "#fff1f6",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Open 24/7",
+     "lines": [
+      "Open 24/7"
+     ],
+     "wrapW": 443,
+     "fontSize": 18.5,
+     "fontWeight": 600,
+     "fontFamily": "Work Sans"
+    },
+    {
+     "id": "pc_12",
+     "name": "contact icon",
+     "x": -237,
+     "y": 348,
+     "w": 18,
+     "h": 18,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#ff7aa8",
+     "strokeWidth": 1.4783333333333333,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M8.9 2.2 C12.6 2.2 15.5 5.2 15.5 8.9 C15.5 12.6 12.6 15.5 8.9 15.5 C5.2 15.5 2.2 12.6 2.2 8.9 C2.2 5.2 5.2 2.2 8.9 2.2 Z M2.2 8.9 L15.5 8.9 M8.9 2.2 C7 4.4 6.3 6.7 6.3 8.9 C6.3 11.1 7 13.3 8.9 15.5 C10.7 13.3 11.5 11.1 11.5 8.9 C11.5 6.7 10.7 4.4 8.9 2.2 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_13",
+     "name": "contact 1",
+     "kind": "text",
+     "x": -210,
+     "y": 346,
+     "w": 108,
+     "h": 21,
+     "rotation": 0,
+     "fill": "#d6a7bf",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "ironworks.fit",
+     "lines": [
+      "ironworks.fit"
+     ],
+     "wrapW": 446,
+     "fontSize": 16.89,
+     "fontWeight": 600,
+     "fontFamily": "Work Sans"
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 8,
+    "typography": 7,
+    "color": 8,
+    "briefFit": 9,
+    "polish": 8,
+    "overall": 8,
+    "critique": "Strong, clean layout. The typography is functional but lacks a bit of punch; the 'TODAY' highlight is effective, but the overall font choice feels slightly generic for a gym brand.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 80
+   }
+  },
+  {
+   "id": "fl-vet",
+   "format": "flyer",
+   "presetId": "flyer",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 3563,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 91.5,
+   "breakdown": {
+    "typography": 96.90476190476191,
+    "composition": 76,
+    "relevance": 85.5,
+    "hierarchy": 100,
+    "originality": 100,
+    "color": 100
+   },
+   "genome": {
+    "family": "diagonal",
+    "variant": 0,
+    "palette": "coral",
+    "pair": "vintage",
+    "style": "warm-craft",
+    "scale": 0.93,
+    "align": "left",
+    "photo": null,
+    "motif": "blob",
+    "offer": "pill",
+    "caps": false,
+    "accentWord": true,
+    "split": 0.5,
+    "seed": 47
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "flyer",
+    "message": "Communicate a friendly free veterinary dental check offer for pets in February with clear hours and contact info.",
+    "content": {
+     "brand": "Happy Paws Vet Clinic",
+     "headline": "free dental check for pets",
+     "details": [
+      "Mon–Fri 8–6"
+     ],
+     "contact": [
+      "555-4411",
+      "happypaws.vet"
+     ],
+     "offer": "free dental check for pets in February"
+    },
+    "direction": {
+     "mood": [
+      "friendly",
+      "warm",
+      "playful"
+     ],
+     "energy": "medium",
+     "density": "balanced",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "asymmetric",
+      "editorial"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "friendly-rounded",
+     "expression": "standard"
+    },
+    "colors": {
+     "background": "light"
+    },
+    "imagery": {
+     "subject": "happy dog and cat"
+    },
+    "motifs": [
+     "blob",
+     "sticker"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 68,
+    "passed": 50,
+    "rejectedWhy": {
+     "contrast": 19,
+     "flat": 3
+    },
+    "timedOut": false,
+    "ms": 564
+   },
+   "ms": 4143,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// diagonal/0 · warm-craft · coral + vintage · score 91.5\n// brief intent: Communicate a friendly free veterinary dental check offer for pets in February with clear hours and contact info.\nfunction build(w, h) {\n  const k = kit(w, h, \"coral\", \"vintage\");\n  const o1 = k.bg();\n  const o2 = k.rect(0, 0, 630, 478.3, \"#e4533c\", { name: \"colour block\" });\n  const o3 = k.path(0, 356.4, 630, 534.6, \"M0 0 L630 106.91999999999996 L630 534.5999999999999 L0 534.5999999999999 Z\", \"#fdf1ec\", { name: \"diagonal\" });\n  const o4 = k.path(0, 348.16, 630, 123.4, \"M0 8.241415533753896 L630 115.16141553375385 L630 123.40283106750775 L0 16.482831067507792 Z\", \"#2a9d8f\", { name: \"diagonal edge\" });\n  const o5 = k.text(\"Happy Paws Vet Clinic\", 47, 78.84, { size: 22, font: \"Lora\", weight: 600, color: \"#111111\", width: 536, upper: true, tracking: 0.12, name: \"brand\" });\n  const o6 = k.text(\"free dental check for pets\", 47, 124.57, { size: 77, font: \"Abril Fatface\", weight: 400, color: \"#111111\", width: 495, accent: { word: \"pets\", color: \"#111111\" }, name: \"headline\" });\n  const o7 = k.pill(\"free dental check for pets in February\", 47, 569.07, { size: 25, font: \"Lora\", weight: 600, color: \"#111111\", bg: \"#e4533c\" });\n  const o8 = k.icon(\"calendar\", 47, 655.31, 24.15, \"#e4533c\", { name: \"details icon\" });\n  const o9 = k.text(\"Mon–Fri 8–6\", 83.8, 652.55, { size: 23, font: \"Lora\", weight: 600, color: \"#12343b\", width: 499.2, name: \"details 1\" });\n  const o10 = k.icon(\"phone\", 47, 701.8, 22.05, \"#e4533c\", { name: \"contact icon\" });\n  const o11 = k.text(\"555-4411\", 80.6, 699.28, { size: 21, font: \"Lora\", weight: 600, color: \"#566c71\", width: 502.4, name: \"contact 1\" });\n  const o12 = k.icon(\"globe\", 47, 737.25, 22.05, \"#e4533c\", { name: \"contact icon\" });\n  const o13 = k.text(\"happypaws.vet\", 80.6, 734.73, { size: 21, font: \"Lora\", weight: 600, color: \"#566c71\", width: 502.4, name: \"contact 2\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#fdf1ec",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "colour block",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 478,
+     "rotation": 0,
+     "fill": "#e4533c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "diagonal",
+     "x": -315,
+     "y": -89,
+     "w": 630,
+     "h": 535,
+     "rotation": 0,
+     "fill": "#fdf1ec",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M0 0 L630 106.91999999999996 L630 534.5999999999999 L0 534.5999999999999 Z"
+    },
+    {
+     "id": "pc_3",
+     "name": "diagonal edge",
+     "x": -315,
+     "y": -97,
+     "w": 630,
+     "h": 123,
+     "rotation": 0,
+     "fill": "#2a9d8f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M0 8.241415533753896 L630 115.16141553375385 L630 123.40283106750775 L0 16.482831067507792 Z"
+    },
+    {
+     "id": "pc_4",
+     "name": "brand",
+     "kind": "text",
+     "x": -268,
+     "y": -367,
+     "w": 328,
+     "h": 27,
+     "rotation": 0,
+     "fill": "#111111",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "HAPPY PAWS VET CLINIC",
+     "lines": [
+      "HAPPY PAWS VET CLINIC"
+     ],
+     "wrapW": 536,
+     "fontSize": 22,
+     "fontWeight": 600,
+     "fontFamily": "Lora",
+     "letterSpacing": 0.12
+    },
+    {
+     "id": "pc_5",
+     "name": "headline",
+     "kind": "text",
+     "x": -268,
+     "y": -321,
+     "w": 493,
+     "h": 185,
+     "rotation": 0,
+     "fill": "#111111",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "free dental check for pets",
+     "lines": [
+      "free dental",
+      "check for pets"
+     ],
+     "wrapW": 495,
+     "fontSize": 77,
+     "fontWeight": 400,
+     "fontFamily": "Abril Fatface",
+     "spans": [
+      {
+       "start": 22,
+       "end": 26,
+       "fill": "#111111"
+      }
+     ]
+    },
+    {
+     "id": "pc_8",
+     "name": "free dental check for pets in February button",
+     "x": -268,
+     "y": 124,
+     "w": 502,
+     "h": 61,
+     "rotation": 0,
+     "fill": "#e4533c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_6",
+     "kind": "rect",
+     "rx": 31
+    },
+    {
+     "id": "pc_9",
+     "name": "free dental check for pets in February",
+     "kind": "text",
+     "x": -268,
+     "y": 139,
+     "w": 502,
+     "h": 30,
+     "rotation": 0,
+     "fill": "#111111",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "free dental check for pets in February",
+     "lines": [
+      "free dental check for pets in February"
+     ],
+     "wrapW": 502,
+     "fontSize": 25,
+     "fontWeight": 600,
+     "fontFamily": "Lora",
+     "groupId": "pc_6",
+     "align": "center"
+    },
+    {
+     "id": "pc_10",
+     "name": "details icon",
+     "x": -268,
+     "y": 210,
+     "w": 24,
+     "h": 24,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#e4533c",
+     "strokeWidth": 2.0124999999999997,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M4 5 L20.1 5 L20.1 20.1 L4 20.1 Z M4 10.1 L20.1 10.1 M8 3 L8 7 M16.1 3 L16.1 7",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_11",
+     "name": "details 1",
+     "kind": "text",
+     "x": -231,
+     "y": 207,
+     "w": 140,
+     "h": 28,
+     "rotation": 0,
+     "fill": "#12343b",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Mon–Fri 8–6",
+     "lines": [
+      "Mon–Fri 8–6"
+     ],
+     "wrapW": 499,
+     "fontSize": 23,
+     "fontWeight": 600,
+     "fontFamily": "Lora"
+    },
+    {
+     "id": "pc_12",
+     "name": "contact icon",
+     "x": -268,
+     "y": 256,
+     "w": 22,
+     "h": 22,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#e4533c",
+     "strokeWidth": 1.8375000000000001,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M4.6 3.2 L8.3 3.2 L9.6 7.4 L7.5 8.8 C8.5 11 10.9 13.5 13.2 14.5 L14.7 12.4 L18.8 13.8 L18.8 17.5 C18.8 18.4 18.1 18.8 17.3 18.8 C9.7 18.4 3.7 12.3 3.2 4.8 C3.2 4 3.7 3.2 4.6 3.2 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_13",
+     "name": "contact 1",
+     "kind": "text",
+     "x": -234,
+     "y": 254,
+     "w": 84,
+     "h": 26,
+     "rotation": 0,
+     "fill": "#566c71",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "555-4411",
+     "lines": [
+      "555-4411"
+     ],
+     "wrapW": 502,
+     "fontSize": 21,
+     "fontWeight": 600,
+     "fontFamily": "Lora"
+    },
+    {
+     "id": "pc_14",
+     "name": "contact icon",
+     "x": -268,
+     "y": 292,
+     "w": 22,
+     "h": 22,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#e4533c",
+     "strokeWidth": 1.8375000000000001,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M11 2.8 C15.6 2.8 19.3 6.4 19.3 11 C19.3 15.6 15.6 19.3 11 19.3 C6.4 19.3 2.8 15.6 2.8 11 C2.8 6.4 6.4 2.8 11 2.8 Z M2.8 11 L19.3 11 M11 2.8 C8.7 5.5 7.8 8.3 7.8 11 C7.8 13.8 8.7 16.5 11 19.3 C13.3 16.5 14.2 13.8 14.2 11 C14.2 8.3 13.3 5.5 11 2.8 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_15",
+     "name": "contact 2",
+     "kind": "text",
+     "x": -234,
+     "y": 289,
+     "w": 147,
+     "h": 26,
+     "rotation": 0,
+     "fill": "#566c71",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "happypaws.vet",
+     "lines": [
+      "happypaws.vet"
+     ],
+     "wrapW": 502,
+     "fontSize": 21,
+     "fontWeight": 600,
+     "fontFamily": "Lora"
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   },
+   "judge": {
+    "hierarchy": 6,
+    "layout": 7,
+    "typography": 7,
+    "color": 7,
+    "briefFit": 6,
+    "polish": 7,
+    "overall": 6,
+    "critique": "The design is redundant; the headline and the pill-shaped button repeat the exact same information, wasting valuable space that could have been used for better visual balance.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 60
+   }
+  },
+  {
+   "id": "po-fest",
+   "format": "poster",
+   "presetId": "poster",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 1236,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 97.1,
+   "breakdown": {
+    "typography": 90.58329214038557,
+    "composition": 100,
+    "relevance": 100,
+    "hierarchy": 100,
+    "originality": 95,
+    "color": 100
+   },
+   "genome": {
+    "family": "typeled",
+    "variant": 2,
+    "palette": "midnight",
+    "pair": "heavy",
+    "style": "brutalist-editorial",
+    "scale": 1.07,
+    "align": "left",
+    "photo": "concert4",
+    "motif": "rule",
+    "offer": "pill",
+    "caps": true,
+    "accentWord": false,
+    "split": 0.54,
+    "seed": 10009
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "poster",
+    "message": "Communicate an energetic, high-impact music festival poster for NOISE FEST 2026.",
+    "content": {
+     "headline": "NOISE FEST 2026",
+     "details": [
+      "3 days of live music",
+      "Aug 21–23",
+      "Riverside Park"
+     ],
+     "cta": "Tickets at noisefest.live"
+    },
+    "direction": {
+     "mood": [
+      "energetic",
+      "bold",
+      "playful"
+     ],
+     "energy": "high",
+     "density": "balanced",
+     "dominant": "type"
+    },
+    "composition": {
+     "families": [
+      "typeled",
+      "diagonal"
+     ],
+     "asymmetry": "strong",
+     "imageRole": "supporting"
+    },
+    "typography": {
+     "headline": "heavy-condensed",
+     "expression": "oversized"
+    },
+    "colors": {
+     "background": "dark"
+    },
+    "imagery": {
+     "subject": "concert crowd lights"
+    },
+    "motifs": [
+     "stripes",
+     "glow"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "mutate:48",
+    "evaluated": 70,
+    "passed": 62,
+    "rejectedWhy": {
+     "overflow": 5,
+     "flat": 1,
+     "collision": 1,
+     "contrast": 2
+    },
+    "timedOut": false,
+    "ms": 639
+   },
+   "ms": 1890,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · mutate:48\n// typeled/2 · brutalist-editorial · midnight + heavy · score 97.1\n// brief intent: Communicate an energetic, high-impact music festival poster for NOISE FEST 2026.\nfunction build(w, h) {\n  const k = kit(w, h, \"midnight\", \"heavy\");\n  const o1 = k.bg(\"#0f1424\");\n  const o2 = k.rect(0, 1635, 1587, 610, \"#f4efe3\", { name: \"info bar\" });\n  const o3 = k.rect(119, 368.59, 271.81, 11.33, \"#d4af6a\", { name: \"accent rule\" });\n  const o4 = k.text(\"NOISE FEST 2026\", 119, 427.11, { size: 243, font: \"Archivo Black\", weight: 400, color: \"#f4efe3\", width: 863, upper: true, tracking: 0.01, name: \"headline\" });\n  const o5 = k.circle(145.55, 1743.14, 11.8, \"#0f1424\", { name: \"details bullet\" });\n  const o6 = k.text(\"3 days of live music\", 213.4, 1706.56, { size: 59, font: \"Archivo\", weight: 700, color: \"#0f1424\", width: 1254.6, name: \"details 1\" });\n  const o7 = k.icon(\"calendar\", 119, 1811.19, 61.95, \"#0f1424\", { name: \"details icon\" });\n  const o8 = k.text(\"Aug 21–23\", 213.4, 1804.11, { size: 59, font: \"Archivo\", weight: 700, color: \"#0f1424\", width: 1254.6, name: \"details 2\" });\n  const o9 = k.icon(\"pin\", 119, 1908.74, 61.95, \"#0f1424\", { name: \"details icon\" });\n  const o10 = k.text(\"Riverside Park\", 213.4, 1901.66, { size: 59, font: \"Archivo\", weight: 700, color: \"#0f1424\", width: 1254.6, name: \"details 3\" });\n  const o11 = k.pill(\"Tickets at noisefest.live\", 119, 2029.28, { size: 59, font: \"Archivo\", weight: 700, color: \"#f4efe3\", bg: \"#0f1424\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 2245,
+     "rotation": 0,
+     "fill": "#0f1424",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "info bar",
+     "x": -793,
+     "y": 513,
+     "w": 1587,
+     "h": 610,
+     "rotation": 0,
+     "fill": "#f4efe3",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "accent rule",
+     "x": -674,
+     "y": -754,
+     "w": 272,
+     "h": 11,
+     "rotation": 0,
+     "fill": "#d4af6a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_3",
+     "name": "headline",
+     "kind": "text",
+     "x": -674,
+     "y": -695,
+     "w": 860,
+     "h": 875,
+     "rotation": 0,
+     "fill": "#f4efe3",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "NOISE FEST 2026",
+     "lines": [
+      "NOISE",
+      "FEST",
+      "2026"
+     ],
+     "wrapW": 863,
+     "fontSize": 243,
+     "fontWeight": 400,
+     "fontFamily": "Archivo Black",
+     "letterSpacing": 0.01
+    },
+    {
+     "id": "pc_4",
+     "name": "details bullet",
+     "x": -660,
+     "y": 609,
+     "w": 24,
+     "h": 24,
+     "rotation": 0,
+     "fill": "#0f1424",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pc_5",
+     "name": "details 1",
+     "kind": "text",
+     "x": -580,
+     "y": 584,
+     "w": 541,
+     "h": 71,
+     "rotation": 0,
+     "fill": "#0f1424",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "3 days of live music",
+     "lines": [
+      "3 days of live music"
+     ],
+     "wrapW": 1255,
+     "fontSize": 59,
+     "fontWeight": 700,
+     "fontFamily": "Archivo"
+    },
+    {
+     "id": "pc_6",
+     "name": "details icon",
+     "x": -674,
+     "y": 689,
+     "w": 62,
+     "h": 62,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#0f1424",
+     "strokeWidth": 5.1625000000000005,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M10.3 12.9 L51.6 12.9 L51.6 51.6 L10.3 51.6 Z M10.3 25.8 L51.6 25.8 M20.7 7.7 L20.7 18.1 M41.3 7.7 L41.3 18.1",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_7",
+     "name": "details 2",
+     "kind": "text",
+     "x": -580,
+     "y": 682,
+     "w": 300,
+     "h": 71,
+     "rotation": 0,
+     "fill": "#0f1424",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Aug 21–23",
+     "lines": [
+      "Aug 21–23"
+     ],
+     "wrapW": 1255,
+     "fontSize": 59,
+     "fontWeight": 700,
+     "fontFamily": "Archivo"
+    },
+    {
+     "id": "pc_8",
+     "name": "details icon",
+     "x": -674,
+     "y": 786,
+     "w": 62,
+     "h": 62,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#0f1424",
+     "strokeWidth": 5.1625000000000005,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M31 54.2 C31 54.2 12.9 37.4 12.9 24.5 C12.9 14.5 20.9 6.5 31 6.5 C41 6.5 49 14.5 49 24.5 C49 37.4 31 54.2 31 54.2 Z M31 18.1 C34.6 18.1 37.4 20.9 37.4 24.5 C37.4 28.1 34.6 31 31 31 C27.4 31 24.5 28.1 24.5 24.5 C24.5 20.9 27.4 18.1 31 18.1 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_9",
+     "name": "details 3",
+     "kind": "text",
+     "x": -580,
+     "y": 779,
+     "w": 409,
+     "h": 71,
+     "rotation": 0,
+     "fill": "#0f1424",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Riverside Park",
+     "lines": [
+      "Riverside Park"
+     ],
+     "wrapW": 1255,
+     "fontSize": 59,
+     "fontWeight": 700,
+     "fontFamily": "Archivo"
+    },
+    {
+     "id": "pc_12",
+     "name": "Tickets at noisefest.live button",
+     "x": -674,
+     "y": 907,
+     "w": 792,
+     "h": 144,
+     "rotation": 0,
+     "fill": "#0f1424",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_10",
+     "kind": "rect",
+     "rx": 72
+    },
+    {
+     "id": "pc_13",
+     "name": "Tickets at noisefest.live",
+     "kind": "text",
+     "x": -674,
+     "y": 943,
+     "w": 792,
+     "h": 71,
+     "rotation": 0,
+     "fill": "#f4efe3",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Tickets at noisefest.live",
+     "lines": [
+      "Tickets at noisefest.live"
+     ],
+     "wrapW": 792,
+     "fontSize": 59,
+     "fontWeight": 700,
+     "fontFamily": "Archivo",
+     "groupId": "pc_10",
+     "align": "center"
+    }
+   ],
+   "page": {
+    "w": 1587,
+    "h": 2245,
+    "presetId": "poster"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 8,
+    "typography": 8,
+    "color": 8,
+    "briefFit": 9,
+    "polish": 9,
+    "overall": 8,
+    "critique": "The design is clean, professional, and functional. While it lacks a bold 'noise' aesthetic, it is a highly competent, well-structured layout that communicates all required information effectively.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 80
+   }
+  },
+  {
+   "id": "fl-garden",
+   "format": "flyer",
+   "presetId": "flyer",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 4730,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 95.7,
+   "breakdown": {
+    "typography": 100,
+    "composition": 93.33333333333334,
+    "relevance": 87.85,
+    "hierarchy": 100,
+    "originality": 95,
+    "color": 100
+   },
+   "genome": {
+    "family": "editorial",
+    "variant": 2,
+    "palette": "sage",
+    "pair": "clean",
+    "style": "quiet-luxury",
+    "scale": 0.86,
+    "align": "center",
+    "photo": "flowers1",
+    "motif": "wave",
+    "offer": "pill",
+    "caps": false,
+    "accentWord": true,
+    "split": 0.55,
+    "seed": 25
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "flyer",
+    "message": "Communicate professional landscaping and garden care services with a clean, natural aesthetic and a clear call for free quotes.",
+    "content": {
+     "brand": "GreenEdge",
+     "headline": "Landscaping",
+     "items": [
+      "Lawn care",
+      "Hedge trimming",
+      "Garden design"
+     ],
+     "cta": "Free quote",
+     "contact": [
+      "555-2290"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "natural",
+      "calm",
+      "professional"
+     ],
+     "energy": "medium",
+     "density": "balanced",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "asymmetric",
+      "editorial"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "geometric-bold",
+     "expression": "standard"
+    },
+    "colors": {
+     "background": "light"
+    },
+    "imagery": {
+     "subject": "lush green garden landscaping"
+    },
+    "motifs": [
+     "rule"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 69,
+    "passed": 56,
+    "rejectedWhy": {
+     "contrast": 9,
+     "flat": 1,
+     "overflow": 5,
+     "safe-area": 1
+    },
+    "timedOut": false,
+    "ms": 214
+   },
+   "ms": 4962,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// editorial/2 · quiet-luxury · sage + clean · score 95.7\n// brief intent: Communicate professional landscaping and garden care services with a clean, natural aesthetic and a clear call for free \nfunction build(w, h) {\n  const k = kit(w, h, \"sage\", \"clean\");\n  const o1 = k.bg();\n  const o2 = k.photo(\"flowers1\", 0, 428, 630, 463, { name: \"hero photo\" });\n  const o3 = k.text(\"GreenEdge\", 47, 47, { size: 22, font: \"Plus Jakarta Sans\", weight: 700, color: \"#3f6b4f\", width: 536, align: \"center\", upper: true, tracking: 0.14, name: \"brand\" });\n  const o4 = k.text(\"Landscaping\", 47, 92.73, { size: 85, font: \"Plus Jakarta Sans\", weight: 800, color: \"#1f2d24\", width: 536, align: \"center\", name: \"headline\" });\n  const o5 = k.text(\"Lawn care  ·  Hedge trimming  ·  Garden design\", 47, 237.67, { size: 24, font: \"Plus Jakarta Sans\", weight: 400, color: \"#1f2d24\", width: 536, align: \"center\", name: \"items\" });\n  const o6 = k.pill(\"Free quote\", 315, 289.15, { size: 23, font: \"Plus Jakarta Sans\", weight: 700, color: \"#ffffff\", bg: \"#3f6b4f\", anchor: \"center\" });\n  const o7 = k.text(\"555-2290\", 47, 364.4, { size: 21, font: \"Plus Jakarta Sans\", weight: 700, color: \"#56645a\", width: 536, align: \"center\", name: \"contact\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -315,
+     "y": -445,
+     "w": 630,
+     "h": 891,
+     "rotation": 0,
+     "fill": "#eef1ea",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "hero photo frame",
+     "x": -315,
+     "y": -17,
+     "w": 630,
+     "h": 463,
+     "rotation": 0,
+     "fill": "#c0c0c0",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "hero photo",
+     "x": -315,
+     "y": -345,
+     "w": 632,
+     "h": 1121,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8MXx8Zmxvd2VyJTIwYm91cXVldHxlbnwxfDF8fHwxNzkzODcyMTQwfDA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2250,
+     "naturalH": 4000,
+     "clip": {
+      "frameId": "pc_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "oEWdQsbRVZk",
+      "title": "pink roses in close up photography",
+      "creator": "Rikonavt",
+      "creatorUrl": "https://unsplash.com/@rikonavt?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/pink-roses-in-close-up-photography-oEWdQsbRVZk?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#c0c0c0"
+     }
+    },
+    {
+     "id": "pc_3",
+     "name": "brand",
+     "kind": "text",
+     "x": -268,
+     "y": -398,
+     "w": 536,
+     "h": 27,
+     "rotation": 0,
+     "fill": "#3f6b4f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "GREENEDGE",
+     "lines": [
+      "GREENEDGE"
+     ],
+     "wrapW": 536,
+     "fontSize": 22,
+     "fontWeight": 700,
+     "fontFamily": "Plus Jakarta Sans",
+     "letterSpacing": 0.14,
+     "align": "center"
+    },
+    {
+     "id": "pc_4",
+     "name": "headline",
+     "kind": "text",
+     "x": -268,
+     "y": -353,
+     "w": 536,
+     "h": 102,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Landscaping",
+     "lines": [
+      "Landscaping"
+     ],
+     "wrapW": 536,
+     "fontSize": 85,
+     "fontWeight": 800,
+     "fontFamily": "Plus Jakarta Sans",
+     "align": "center"
+    },
+    {
+     "id": "pc_5",
+     "name": "items",
+     "kind": "text",
+     "x": -268,
+     "y": -208,
+     "w": 536,
+     "h": 29,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Lawn care  ·  Hedge trimming  ·  Garden design",
+     "lines": [
+      "Lawn care  ·  Hedge trimming  ·  Garden design"
+     ],
+     "wrapW": 536,
+     "fontSize": 24,
+     "fontWeight": 400,
+     "fontFamily": "Plus Jakarta Sans",
+     "align": "center"
+    },
+    {
+     "id": "pc_8",
+     "name": "Free quote button",
+     "x": -86,
+     "y": -156,
+     "w": 172,
+     "h": 57,
+     "rotation": 0,
+     "fill": "#3f6b4f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_6",
+     "kind": "rect",
+     "rx": 28
+    },
+    {
+     "id": "pc_9",
+     "name": "Free quote",
+     "kind": "text",
+     "x": -86,
+     "y": -142,
+     "w": 172,
+     "h": 28,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Free quote",
+     "lines": [
+      "Free quote"
+     ],
+     "wrapW": 172,
+     "fontSize": 23,
+     "fontWeight": 700,
+     "fontFamily": "Plus Jakarta Sans",
+     "groupId": "pc_6",
+     "align": "center"
+    },
+    {
+     "id": "pc_10",
+     "name": "contact",
+     "kind": "text",
+     "x": -268,
+     "y": -81,
+     "w": 536,
+     "h": 26,
+     "rotation": 0,
+     "fill": "#56645a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "555-2290",
+     "lines": [
+      "555-2290"
+     ],
+     "wrapW": 536,
+     "fontSize": 21,
+     "fontWeight": 700,
+     "fontFamily": "Plus Jakarta Sans",
+     "align": "center"
+    }
+   ],
+   "page": {
+    "w": 630,
+    "h": 891,
+    "presetId": "flyer"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 7,
+    "typography": 8,
+    "color": 4,
+    "briefFit": 5,
+    "polish": 7,
+    "overall": 5,
+    "critique": "The imagery is a major disconnect; pink roses imply a florist, not a landscaping company focused on lawn care and hedge trimming. The color palette should reflect greenery and outdoor maintenance.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 50
+   }
+  },
+  {
+   "id": "po-jazz",
+   "format": "poster",
+   "presetId": "poster",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 5170,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 98.8,
+   "breakdown": {
+    "typography": 98.9795918367347,
+    "composition": 100,
+    "relevance": 97.75,
+    "hierarchy": 100,
+    "originality": 95,
+    "color": 100
+   },
+   "genome": {
+    "family": "overlap",
+    "variant": 2,
+    "palette": "royal",
+    "pair": "fashion",
+    "style": "quiet-luxury",
+    "scale": 0.81,
+    "align": "left",
+    "photo": "concert1",
+    "motif": "glow",
+    "offer": "badge",
+    "caps": false,
+    "accentWord": false,
+    "split": 0.53,
+    "seed": 10012
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "poster",
+    "message": "Communicate an intimate, sophisticated jazz performance by the Marcus Lane Quartet at The Velvet Room.",
+    "content": {
+     "headline": "Blue Hour",
+     "subhead": "The Marcus Lane Quartet",
+     "offer": "$15 entry",
+     "details": [
+      "Friday Oct 10",
+      "9pm",
+      "The Velvet Room"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "elegant",
+      "dramatic",
+      "calm"
+     ],
+     "energy": "low",
+     "density": "balanced",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "editorial",
+      "overlap"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "elegant-serif",
+     "expression": "oversized"
+    },
+    "colors": {
+     "background": "dark"
+    },
+    "imagery": {
+     "subject": "moody jazz saxophone performance"
+    },
+    "motifs": [
+     "glow",
+     "rule"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "mutate:21",
+    "evaluated": 69,
+    "passed": 67,
+    "rejectedWhy": {
+     "contrast": 2
+    },
+    "timedOut": false,
+    "ms": 449
+   },
+   "ms": 5631,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · mutate:21\n// overlap/2 · quiet-luxury · royal + fashion · score 98.8\n// brief intent: Communicate an intimate, sophisticated jazz performance by the Marcus Lane Quartet at The Velvet Room.\nfunction build(w, h) {\n  const k = kit(w, h, \"royal\", \"fashion\");\n  const o1 = k.bg();\n  const o2 = k.photo(\"concert1\", 0, 0, 1587, 1347, { name: \"hero photo\" });\n  const o3 = k.rect(119, 1144.95, 1349, 981.05, \"#221d52\", { rx: 22.65, shadow: { color: \"#000000\", dx: 0, dy: 23, blur: 32, opacity: 0.22 }, name: \"panel\" });\n  const o4 = k.badge(1277.56, 309.44, 190.44, \"$15 entry\", { size: 68.56, bg: \"#ffcc4d\", color: \"#16123a\", font: \"Bodoni Moda\", weight: 600 });\n  const o5 = k.text(\"Blue Hour\", 198.28, 1224.23, { size: 240, font: \"Bodoni Moda\", weight: 600, color: \"#f6f3ff\", width: 1190.45, name: \"headline\" });\n  const o6 = k.text(\"The Marcus Lane Quartet\", 198.28, 1557.53, { size: 83, font: \"Raleway\", weight: 400, color: \"#f6f3ff\", width: 1190.45, name: \"subhead\" });\n  const o7 = k.icon(\"calendar\", 198.28, 1787.7, 61.95, \"#ffcc4d\", { name: \"details icon\" });\n  const o8 = k.text(\"Friday Oct 10\", 292.68, 1780.62, { size: 59, font: \"Raleway\", weight: 600, color: \"#f6f3ff\", width: 1096.05, name: \"details 1\" });\n  const o9 = k.icon(\"clock\", 198.28, 1885.25, 61.95, \"#ffcc4d\", { name: \"details icon\" });\n  const o10 = k.text(\"9pm\", 292.68, 1878.17, { size: 59, font: \"Raleway\", weight: 600, color: \"#f6f3ff\", width: 1096.05, name: \"details 2\" });\n  const o11 = k.icon(\"pin\", 198.28, 1982.8, 61.95, \"#ffcc4d\", { name: \"details icon\" });\n  const o12 = k.text(\"The Velvet Room\", 292.68, 1975.72, { size: 59, font: \"Raleway\", weight: 600, color: \"#f6f3ff\", width: 1096.05, name: \"details 3\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 2245,
+     "rotation": 0,
+     "fill": "#16123a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "hero photo frame",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 1347,
+     "rotation": 0,
+     "fill": "#262626",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "hero photo",
+     "x": -793,
+     "y": -1506,
+     "w": 1588,
+     "h": 2117,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1563841930606-67e2bce48b78?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8MXx8Y29uY2VydCUyMGNyb3dkJTIwbGlnaHRzfGVufDF8MXx8fDE3OTM4NzIxMzh8MA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2054,
+     "naturalH": 2738,
+     "clip": {
+      "frameId": "pc_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "4_M8uIfPEZw",
+      "title": "crowd and stage",
+      "creator": "Muneeb S",
+      "creatorUrl": "https://unsplash.com/@muneebs?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/crowd-and-stage-4_M8uIfPEZw?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#262626"
+     }
+    },
+    {
+     "id": "pc_3",
+     "name": "panel",
+     "x": -674,
+     "y": 22,
+     "w": 1349,
+     "h": 981,
+     "rotation": 0,
+     "fill": "#221d52",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 23,
+      "blur": 32,
+      "opacity": 0.22
+     },
+     "kind": "rect",
+     "rx": 23
+    },
+    {
+     "id": "pc_5",
+     "name": "badge",
+     "x": 294,
+     "y": -1003,
+     "w": 381,
+     "h": 381,
+     "rotation": 0,
+     "fill": "#ffcc4d",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_4",
+     "kind": "ellipse"
+    },
+    {
+     "id": "pc_7",
+     "name": "$15 entry",
+     "kind": "text",
+     "x": 332,
+     "y": -855,
+     "w": 305,
+     "h": 83,
+     "rotation": 0,
+     "fill": "#16123a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "$15 entry",
+     "lines": [
+      "$15 entry"
+     ],
+     "wrapW": 305,
+     "fontSize": 68.56,
+     "fontWeight": 600,
+     "fontFamily": "Bodoni Moda",
+     "groupId": "pc_4",
+     "align": "center"
+    },
+    {
+     "id": "pc_8",
+     "name": "headline",
+     "kind": "text",
+     "x": -595,
+     "y": 102,
+     "w": 1171,
+     "h": 288,
+     "rotation": 0,
+     "fill": "#f6f3ff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Blue Hour",
+     "lines": [
+      "Blue Hour"
+     ],
+     "wrapW": 1190,
+     "fontSize": 240,
+     "fontWeight": 600,
+     "fontFamily": "Bodoni Moda"
+    },
+    {
+     "id": "pc_9",
+     "name": "subhead",
+     "kind": "text",
+     "x": -595,
+     "y": 435,
+     "w": 975,
+     "h": 100,
+     "rotation": 0,
+     "fill": "#f6f3ff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "The Marcus Lane Quartet",
+     "lines": [
+      "The Marcus Lane Quartet"
+     ],
+     "wrapW": 1190,
+     "fontSize": 83,
+     "fontWeight": 400,
+     "fontFamily": "Raleway"
+    },
+    {
+     "id": "pc_10",
+     "name": "details icon",
+     "x": -595,
+     "y": 665,
+     "w": 62,
+     "h": 62,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#ffcc4d",
+     "strokeWidth": 5.1625000000000005,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M10.3 12.9 L51.6 12.9 L51.6 51.6 L10.3 51.6 Z M10.3 25.8 L51.6 25.8 M20.7 7.7 L20.7 18.1 M41.3 7.7 L41.3 18.1",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_11",
+     "name": "details 1",
+     "kind": "text",
+     "x": -501,
+     "y": 658,
+     "w": 366,
+     "h": 71,
+     "rotation": 0,
+     "fill": "#f6f3ff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Friday Oct 10",
+     "lines": [
+      "Friday Oct 10"
+     ],
+     "wrapW": 1096,
+     "fontSize": 59,
+     "fontWeight": 600,
+     "fontFamily": "Raleway"
+    },
+    {
+     "id": "pc_12",
+     "name": "details icon",
+     "x": -595,
+     "y": 763,
+     "w": 62,
+     "h": 62,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#ffcc4d",
+     "strokeWidth": 5.1625000000000005,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M31 7.7 C43.9 7.7 54.2 18.1 54.2 31 C54.2 43.9 43.9 54.2 31 54.2 C18.1 54.2 7.7 43.9 7.7 31 C7.7 18.1 18.1 7.7 31 7.7 Z M31 18.1 L31 31 L40 36.1",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_13",
+     "name": "details 2",
+     "kind": "text",
+     "x": -501,
+     "y": 756,
+     "w": 127,
+     "h": 71,
+     "rotation": 0,
+     "fill": "#f6f3ff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "9pm",
+     "lines": [
+      "9pm"
+     ],
+     "wrapW": 1096,
+     "fontSize": 59,
+     "fontWeight": 600,
+     "fontFamily": "Raleway"
+    },
+    {
+     "id": "pc_14",
+     "name": "details icon",
+     "x": -595,
+     "y": 860,
+     "w": 62,
+     "h": 62,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#ffcc4d",
+     "strokeWidth": 5.1625000000000005,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M31 54.2 C31 54.2 12.9 37.4 12.9 24.5 C12.9 14.5 20.9 6.5 31 6.5 C41 6.5 49 14.5 49 24.5 C49 37.4 31 54.2 31 54.2 Z M31 18.1 C34.6 18.1 37.4 20.9 37.4 24.5 C37.4 28.1 34.6 31 31 31 C27.4 31 24.5 28.1 24.5 24.5 C24.5 20.9 27.4 18.1 31 18.1 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_15",
+     "name": "details 3",
+     "kind": "text",
+     "x": -501,
+     "y": 853,
+     "w": 483,
+     "h": 71,
+     "rotation": 0,
+     "fill": "#f6f3ff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "The Velvet Room",
+     "lines": [
+      "The Velvet Room"
+     ],
+     "wrapW": 1096,
+     "fontSize": 59,
+     "fontWeight": 600,
+     "fontFamily": "Raleway"
+    }
+   ],
+   "page": {
+    "w": 1587,
+    "h": 2245,
+    "presetId": "poster"
+   },
+   "judge": {
+    "hierarchy": 6,
+    "layout": 7,
+    "typography": 7,
+    "color": 6,
+    "briefFit": 8,
+    "polish": 6,
+    "overall": 6,
+    "critique": "The yellow circle feels disconnected from the rest of the design, and the background image is a generic festival shot that clashes with the intimate 'Jazz night' vibe of the brief.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 60
+   }
+  },
+  {
+   "id": "po-expo",
+   "format": "poster",
+   "presetId": "poster",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 3571,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 98.1,
+   "breakdown": {
+    "typography": 100,
+    "composition": 100,
+    "relevance": 95.35,
+    "hierarchy": 100,
+    "originality": 90,
+    "color": 100
+   },
+   "genome": {
+    "family": "editorial",
+    "variant": 1,
+    "palette": "sage",
+    "pair": "luxe",
+    "style": "quiet-luxury",
+    "scale": 1.03,
+    "align": "left",
+    "photo": "texture2",
+    "motif": null,
+    "offer": "pill",
+    "caps": false,
+    "accentWord": true,
+    "split": 0.47,
+    "seed": 11
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "poster",
+    "message": "Communicate a calm, minimalist art exhibition showcasing sculpture by Ana Ito at Lumen Gallery.",
+    "content": {
+     "eyebrow": "sculpture by Ana Ito",
+     "headline": "Quiet Forms",
+     "details": [
+      "Nov 3 – Dec 20",
+      "Lumen Gallery",
+      "Free entry"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "calm",
+      "elegant",
+      "minimal"
+     ],
+     "energy": "low",
+     "density": "airy",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "editorial",
+      "asymmetric"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "elegant-serif",
+     "expression": "quiet"
+    },
+    "colors": {
+     "background": "light"
+    },
+    "imagery": {
+     "subject": "minimalist white sculpture art"
+    },
+    "motifs": [
+     "rule"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 68,
+    "passed": 61,
+    "rejectedWhy": {
+     "contrast": 6,
+     "flat": 1
+    },
+    "timedOut": false,
+    "ms": 242
+   },
+   "ms": 3823,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// editorial/1 · quiet-luxury · sage + luxe · score 98.1\n// brief intent: Communicate a calm, minimalist art exhibition showcasing sculpture by Ana Ito at Lumen Gallery.\nfunction build(w, h) {\n  const k = kit(w, h, \"sage\", \"luxe\");\n  const o1 = k.bg();\n  const o2 = k.photo(\"texture2\", 119, 119, 1349, 936, { shape: \"round\", rx: 22.65, name: \"hero photo\" });\n  const o3 = k.text(\"sculpture by Ana Ito\", 119, 1150.2, { size: 54, font: \"Montserrat\", weight: 600, color: \"#56645a\", width: 1349, upper: true, tracking: 0.28, name: \"eyebrow\" });\n  const o4 = k.text(\"Quiet Forms\", 119, 1262.39, { size: 246, font: \"Cormorant Garamond\", weight: 600, color: \"#1f2d24\", width: 1349, accent: { word: \"Forms\", color: \"#3f6b4f\" }, name: \"headline\" });\n  const o5 = k.icon(\"calendar\", 119, 1852.64, 65.1, \"#3f6b4f\", { name: \"details icon\" });\n  const o6 = k.text(\"Nov 3 – Dec 20\", 218.2, 1845.2, { size: 62, font: \"Montserrat\", weight: 600, color: \"#1f2d24\", width: 1249.8, name: \"details 1\" });\n  const o7 = k.icon(\"pin\", 119, 1955.54, 65.1, \"#3f6b4f\", { name: \"details icon\" });\n  const o8 = k.text(\"Lumen Gallery\", 218.2, 1948.1, { size: 62, font: \"Montserrat\", weight: 600, color: \"#1f2d24\", width: 1249.8, name: \"details 2\" });\n  const o9 = k.circle(146.9, 2089.44, 12.4, \"#3f6b4f\", { name: \"details bullet\" });\n  const o10 = k.text(\"Free entry\", 218.2, 2051, { size: 62, font: \"Montserrat\", weight: 600, color: \"#1f2d24\", width: 1249.8, name: \"details 3\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 2245,
+     "rotation": 0,
+     "fill": "#eef1ea",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "hero photo frame",
+     "x": -674,
+     "y": -1003,
+     "w": 1349,
+     "h": 936,
+     "rotation": 0,
+     "fill": "#f3f3f3",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 23
+    },
+    {
+     "id": "pc_2",
+     "name": "hero photo",
+     "x": -674,
+     "y": -1547,
+     "w": 1350,
+     "h": 2025,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1604076913837-52ab5629fba9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8Mnx8YWJzdHJhY3QlMjBncmFkaWVudCUyMHRleHR1cmV8ZW58MXwxfHx8MTc5Mzg3MjE0OHww&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 3600,
+     "clip": {
+      "frameId": "pc_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "tZCrFpSNiIQ",
+      "title": "purple white and orange light",
+      "creator": "mymind",
+      "creatorUrl": "https://unsplash.com/@mymind?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/purple-white-and-orange-light-tZCrFpSNiIQ?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#f3f3f3"
+     }
+    },
+    {
+     "id": "pc_3",
+     "name": "eyebrow",
+     "kind": "text",
+     "x": -674,
+     "y": 28,
+     "w": 967,
+     "h": 65,
+     "rotation": 0,
+     "fill": "#56645a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "SCULPTURE BY ANA ITO",
+     "lines": [
+      "SCULPTURE BY ANA ITO"
+     ],
+     "wrapW": 1349,
+     "fontSize": 54,
+     "fontWeight": 600,
+     "fontFamily": "Montserrat",
+     "letterSpacing": 0.28
+    },
+    {
+     "id": "pc_4",
+     "name": "headline",
+     "kind": "text",
+     "x": -674,
+     "y": 140,
+     "w": 1227,
+     "h": 296,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Quiet Forms",
+     "lines": [
+      "Quiet Forms"
+     ],
+     "wrapW": 1349,
+     "fontSize": 246,
+     "fontWeight": 600,
+     "fontFamily": "Cormorant Garamond",
+     "spans": [
+      {
+       "start": 6,
+       "end": 11,
+       "fill": "#3f6b4f"
+      }
+     ]
+    },
+    {
+     "id": "pc_5",
+     "name": "details icon",
+     "x": -674,
+     "y": 730,
+     "w": 65,
+     "h": 65,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#3f6b4f",
+     "strokeWidth": 5.425,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M10.9 13.6 L54.3 13.6 L54.3 54.3 L10.9 54.3 Z M10.9 27.1 L54.3 27.1 M21.7 8.1 L21.7 19 M43.4 8.1 L43.4 19",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_6",
+     "name": "details 1",
+     "kind": "text",
+     "x": -575,
+     "y": 723,
+     "w": 466,
+     "h": 75,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Nov 3 – Dec 20",
+     "lines": [
+      "Nov 3 – Dec 20"
+     ],
+     "wrapW": 1250,
+     "fontSize": 62,
+     "fontWeight": 600,
+     "fontFamily": "Montserrat"
+    },
+    {
+     "id": "pc_7",
+     "name": "details icon",
+     "x": -674,
+     "y": 833,
+     "w": 65,
+     "h": 65,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#3f6b4f",
+     "strokeWidth": 5.425,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M32.6 57 C32.6 57 13.6 39.3 13.6 25.8 C13.6 15.2 22 6.8 32.6 6.8 C43.1 6.8 51.5 15.2 51.5 25.8 C51.5 39.3 32.6 57 32.6 57 Z M32.6 19 C36.3 19 39.3 22 39.3 25.8 C39.3 29.6 36.3 32.6 32.6 32.6 C28.8 32.6 25.8 29.6 25.8 25.8 C25.8 22 28.8 19 32.6 19 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_8",
+     "name": "details 2",
+     "kind": "text",
+     "x": -575,
+     "y": 826,
+     "w": 465,
+     "h": 75,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Lumen Gallery",
+     "lines": [
+      "Lumen Gallery"
+     ],
+     "wrapW": 1250,
+     "fontSize": 62,
+     "fontWeight": 600,
+     "fontFamily": "Montserrat"
+    },
+    {
+     "id": "pc_9",
+     "name": "details bullet",
+     "x": -659,
+     "y": 955,
+     "w": 25,
+     "h": 25,
+     "rotation": 0,
+     "fill": "#3f6b4f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "ellipse"
+    },
+    {
+     "id": "pc_10",
+     "name": "details 3",
+     "kind": "text",
+     "x": -575,
+     "y": 929,
+     "w": 329,
+     "h": 75,
+     "rotation": 0,
+     "fill": "#1f2d24",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Free entry",
+     "lines": [
+      "Free entry"
+     ],
+     "wrapW": 1250,
+     "fontSize": 62,
+     "fontWeight": 600,
+     "fontFamily": "Montserrat"
+    }
+   ],
+   "page": {
+    "w": 1587,
+    "h": 2245,
+    "presetId": "poster"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 8,
+    "typography": 8,
+    "color": 7,
+    "briefFit": 9,
+    "polish": 9,
+    "overall": 8,
+    "critique": "The design is clean and professional. The vibrant gradient is a bit generic and clashes slightly with the 'Quiet' theme, but the typography and layout are well-executed and highly readable.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 80
+   }
+  },
+  {
+   "id": "po-film",
+   "format": "poster",
+   "presetId": "poster",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 4720,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 95.1,
+   "breakdown": {
+    "typography": 87.68060771205755,
+    "composition": 99.03513092877402,
+    "relevance": 92,
+    "hierarchy": 100,
+    "originality": 100,
+    "color": 100
+   },
+   "genome": {
+    "family": "typeled",
+    "variant": 2,
+    "palette": "midnight",
+    "pair": "grotesk",
+    "style": "neo-tech",
+    "scale": 1.06,
+    "align": "left",
+    "photo": null,
+    "motif": "dots",
+    "offer": "pill",
+    "caps": false,
+    "accentWord": true,
+    "split": 0.51,
+    "seed": 7
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "poster",
+    "message": "Communicate an eerie, high-concept cinematic science fiction thriller experience.",
+    "content": {
+     "brand": "ORBITAL",
+     "headline": "No one returns the same.",
+     "details": [
+      "In cinemas July 2027"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "techy",
+      "dramatic",
+      "minimal"
+     ],
+     "energy": "low",
+     "density": "airy",
+     "dominant": "image"
+    },
+    "composition": {
+     "families": [
+      "overlap",
+      "typeled"
+     ],
+     "asymmetry": "strong",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "tech-wide",
+     "expression": "oversized"
+    },
+    "colors": {
+     "background": "dark"
+    },
+    "imagery": {
+     "subject": "dark deep space nebula"
+    },
+    "motifs": [
+     "glow"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 68,
+    "passed": 62,
+    "rejectedWhy": {
+     "flat": 6
+    },
+    "timedOut": false,
+    "ms": 399
+   },
+   "ms": 5127,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// typeled/2 · neo-tech · midnight + grotesk · score 95.1\n// brief intent: Communicate an eerie, high-concept cinematic science fiction thriller experience.\nfunction build(w, h) {\n  const k = kit(w, h, \"midnight\", \"grotesk\");\n  const o1 = k.bg(\"#0f1424\");\n  const o2 = k.dots(1282.12, 59.5, 6, 6, 49.08, 6.61, \"#8b97e0\", { opacity: 70 });\n  const o3 = k.rect(0, 1953, 1587, 292, \"#f4efe3\", { name: \"info bar\" });\n  const o4 = k.text(\"ORBITAL\", 119, 495.26, { size: 60, font: \"Inter\", weight: 600, color: \"#d4af6a\", width: 1349, upper: true, tracking: 0.14, name: \"brand\" });\n  const o5 = k.text(\"No one returns the same.\", 119, 614.44, { size: 244, font: \"Syne\", weight: 700, color: \"#f4efe3\", width: 1328, accent: { word: \"same\", color: \"#d4af6a\" }, name: \"headline\" });\n  const o6 = k.icon(\"calendar\", 119, 2068.94, 65.1, \"#0f1424\", { name: \"details icon\" });\n  const o7 = k.text(\"In cinemas July 2027\", 218.2, 2061.5, { size: 62, font: \"Inter\", weight: 600, color: \"#0f1424\", width: 1249.8, name: \"details 1\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 2245,
+     "rotation": 0,
+     "fill": "#0f1424",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "dot grid",
+     "x": 489,
+     "y": -1063,
+     "w": 13,
+     "h": 13,
+     "rotation": 0,
+     "fill": "#8b97e0",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 70,
+     "kind": "ellipse",
+     "repeat": {
+      "mode": "grid",
+      "cols": 6,
+      "rows": 6,
+      "gapX": 35.86,
+      "gapY": 35.86
+     }
+    },
+    {
+     "id": "pc_2",
+     "name": "info bar",
+     "x": -793,
+     "y": 831,
+     "w": 1587,
+     "h": 292,
+     "rotation": 0,
+     "fill": "#f4efe3",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_3",
+     "name": "brand",
+     "kind": "text",
+     "x": -674,
+     "y": -627,
+     "w": 310,
+     "h": 72,
+     "rotation": 0,
+     "fill": "#d4af6a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "ORBITAL",
+     "lines": [
+      "ORBITAL"
+     ],
+     "wrapW": 1349,
+     "fontSize": 60,
+     "fontWeight": 600,
+     "fontFamily": "Inter",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pc_4",
+     "name": "headline",
+     "kind": "text",
+     "x": -674,
+     "y": -508,
+     "w": 1322,
+     "h": 879,
+     "rotation": 0,
+     "fill": "#f4efe3",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "No one returns the same.",
+     "lines": [
+      "No one",
+      "returns",
+      "the same."
+     ],
+     "wrapW": 1328,
+     "fontSize": 244,
+     "fontWeight": 700,
+     "fontFamily": "Syne",
+     "spans": [
+      {
+       "start": 19,
+       "end": 23,
+       "fill": "#d4af6a"
+      }
+     ]
+    },
+    {
+     "id": "pc_5",
+     "name": "details icon",
+     "x": -674,
+     "y": 946,
+     "w": 65,
+     "h": 65,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#0f1424",
+     "strokeWidth": 5.425,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M10.9 13.6 L54.3 13.6 L54.3 54.3 L10.9 54.3 Z M10.9 27.1 L54.3 27.1 M21.7 8.1 L21.7 19 M43.4 8.1 L43.4 19",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_6",
+     "name": "details 1",
+     "kind": "text",
+     "x": -575,
+     "y": 939,
+     "w": 635,
+     "h": 75,
+     "rotation": 0,
+     "fill": "#0f1424",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "In cinemas July 2027",
+     "lines": [
+      "In cinemas July 2027"
+     ],
+     "wrapW": 1250,
+     "fontSize": 62,
+     "fontWeight": 600,
+     "fontFamily": "Inter"
+    }
+   ],
+   "page": {
+    "w": 1587,
+    "h": 2245,
+    "presetId": "poster"
+   },
+   "judge": {
+    "hierarchy": 7,
+    "layout": 7,
+    "typography": 7,
+    "color": 8,
+    "briefFit": 6,
+    "polish": 8,
+    "overall": 6,
+    "critique": "The design is clean but lacks the visual impact required for a movie poster. It feels more like a corporate slide deck than a cinematic piece; it needs imagery or a more evocative graphic treatment.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 60
+   }
+  },
+  {
+   "id": "po-run",
+   "format": "poster",
+   "presetId": "poster",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 7550,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 97,
+   "breakdown": {
+    "typography": 91.28151260504201,
+    "composition": 100,
+    "relevance": 95.75,
+    "hierarchy": 100,
+    "originality": 100,
+    "color": 100
+   },
+   "genome": {
+    "family": "diagonal",
+    "variant": 1,
+    "palette": "sunset",
+    "pair": "heavy",
+    "style": "playful-pop",
+    "scale": 1.14,
+    "align": "left",
+    "photo": null,
+    "motif": "blob",
+    "offer": "pill",
+    "caps": true,
+    "accentWord": true,
+    "split": 0.51,
+    "seed": 26
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "poster",
+    "message": "Communicate a community charity run event with clear date, time, location, and registration details.",
+    "content": {
+     "headline": "City 10K for Kids",
+     "details": [
+      "Sunday May 4",
+      "8am start",
+      "Harbor Square"
+     ],
+     "cta": "Register",
+     "contact": [
+      "city10k.org"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "energetic",
+      "friendly",
+      "bold"
+     ],
+     "energy": "high",
+     "density": "balanced",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "diagonal",
+      "typeled"
+     ],
+     "asymmetry": "strong",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "heavy-condensed",
+     "expression": "oversized"
+    },
+    "colors": {
+     "background": "color"
+    },
+    "imagery": {
+     "subject": "people running outdoors"
+    },
+    "motifs": [
+     "stripes"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 67,
+    "passed": 54,
+    "rejectedWhy": {
+     "contrast": 17,
+     "flat": 3
+    },
+    "timedOut": false,
+    "ms": 330
+   },
+   "ms": 7895,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// diagonal/1 · playful-pop · sunset + heavy · score 97\n// brief intent: Communicate a community charity run event with clear date, time, location, and registration details.\nfunction build(w, h) {\n  const k = kit(w, h, \"sunset\", \"heavy\");\n  const o1 = k.bg();\n  const o2 = k.rect(0, 0, 1587, 1205.15, \"#e5482a\", { name: \"colour block\" });\n  const o3 = k.path(0, 898, 1587, 1347, \"M0 269.4000000000001 L1587 0 L1587 1347 L0 1347 Z\", \"#fff4e8\", { name: \"diagonal\" });\n  const o4 = k.path(0, 877.24, 1587, 310.93, \"M0 290.16296257762855 L1587 20.762962577628464 L1587 41.52592515525693 L0 310.925925155257 Z\", \"#ffb627\", { name: \"diagonal edge\" });\n  const o5 = k.text(\"City 10K for Kids\", 119, 199.12, { size: 242, font: \"Archivo Black\", weight: 400, color: \"#111111\", width: 1314, upper: true, tracking: 0.01, accent: { word: \"KIDS\", color: \"#111111\" }, name: \"headline\" });\n  const o6 = k.icon(\"calendar\", 119, 1393.06, 61.95, \"#e5482a\", { name: \"details icon\" });\n  const o7 = k.text(\"Sunday May 4\", 213.4, 1385.98, { size: 59, font: \"Archivo\", weight: 700, color: \"#241a33\", width: 1254.6, name: \"details 1\" });\n  const o8 = k.icon(\"clock\", 119, 1490.61, 61.95, \"#e5482a\", { name: \"details icon\" });\n  const o9 = k.text(\"8am start\", 213.4, 1483.53, { size: 59, font: \"Archivo\", weight: 700, color: \"#241a33\", width: 1254.6, name: \"details 2\" });\n  const o10 = k.icon(\"pin\", 119, 1588.16, 61.95, \"#e5482a\", { name: \"details icon\" });\n  const o11 = k.text(\"Harbor Square\", 213.4, 1581.08, { size: 59, font: \"Archivo\", weight: 700, color: \"#241a33\", width: 1254.6, name: \"details 3\" });\n  const o12 = k.pill(\"Register\", 119, 1708.7, { size: 59, font: \"Archivo\", weight: 700, color: \"#111111\", bg: \"#e5482a\" });\n  const o13 = k.icon(\"globe\", 119, 1906.41, 55.65, \"#e5482a\", { name: \"contact icon\" });\n  const o14 = k.text(\"city10k.org\", 203.8, 1900.05, { size: 53, font: \"Archivo\", weight: 700, color: \"#665a77\", width: 1264.2, name: \"contact 1\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 2245,
+     "rotation": 0,
+     "fill": "#fff4e8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "colour block",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 1205,
+     "rotation": 0,
+     "fill": "#e5482a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "diagonal",
+     "x": -793,
+     "y": -224,
+     "w": 1587,
+     "h": 1347,
+     "rotation": 0,
+     "fill": "#fff4e8",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M0 269.4000000000001 L1587 0 L1587 1347 L0 1347 Z"
+    },
+    {
+     "id": "pc_3",
+     "name": "diagonal edge",
+     "x": -793,
+     "y": -245,
+     "w": 1587,
+     "h": 311,
+     "rotation": 0,
+     "fill": "#ffb627",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M0 290.16296257762855 L1587 20.762962577628464 L1587 41.52592515525693 L0 310.925925155257 Z"
+    },
+    {
+     "id": "pc_4",
+     "name": "headline",
+     "kind": "text",
+     "x": -674,
+     "y": -923,
+     "w": 1308,
+     "h": 581,
+     "rotation": 0,
+     "fill": "#111111",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "CITY 10K FOR KIDS",
+     "lines": [
+      "CITY 10K",
+      "FOR KIDS"
+     ],
+     "wrapW": 1314,
+     "fontSize": 242,
+     "fontWeight": 400,
+     "fontFamily": "Archivo Black",
+     "letterSpacing": 0.01,
+     "spans": [
+      {
+       "start": 13,
+       "end": 17,
+       "fill": "#111111"
+      }
+     ]
+    },
+    {
+     "id": "pc_5",
+     "name": "details icon",
+     "x": -674,
+     "y": 271,
+     "w": 62,
+     "h": 62,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#e5482a",
+     "strokeWidth": 5.1625000000000005,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M10.3 12.9 L51.6 12.9 L51.6 51.6 L10.3 51.6 Z M10.3 25.8 L51.6 25.8 M20.7 7.7 L20.7 18.1 M41.3 7.7 L41.3 18.1",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_6",
+     "name": "details 1",
+     "kind": "text",
+     "x": -580,
+     "y": 263,
+     "w": 390,
+     "h": 71,
+     "rotation": 0,
+     "fill": "#241a33",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Sunday May 4",
+     "lines": [
+      "Sunday May 4"
+     ],
+     "wrapW": 1255,
+     "fontSize": 59,
+     "fontWeight": 700,
+     "fontFamily": "Archivo"
+    },
+    {
+     "id": "pc_7",
+     "name": "details icon",
+     "x": -674,
+     "y": 368,
+     "w": 62,
+     "h": 62,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#e5482a",
+     "strokeWidth": 5.1625000000000005,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M31 7.7 C43.9 7.7 54.2 18.1 54.2 31 C54.2 43.9 43.9 54.2 31 54.2 C18.1 54.2 7.7 43.9 7.7 31 C7.7 18.1 18.1 7.7 31 7.7 Z M31 18.1 L31 31 L40 36.1",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_8",
+     "name": "details 2",
+     "kind": "text",
+     "x": -580,
+     "y": 361,
+     "w": 264,
+     "h": 71,
+     "rotation": 0,
+     "fill": "#241a33",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "8am start",
+     "lines": [
+      "8am start"
+     ],
+     "wrapW": 1255,
+     "fontSize": 59,
+     "fontWeight": 700,
+     "fontFamily": "Archivo"
+    },
+    {
+     "id": "pc_9",
+     "name": "details icon",
+     "x": -674,
+     "y": 466,
+     "w": 62,
+     "h": 62,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#e5482a",
+     "strokeWidth": 5.1625000000000005,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M31 54.2 C31 54.2 12.9 37.4 12.9 24.5 C12.9 14.5 20.9 6.5 31 6.5 C41 6.5 49 14.5 49 24.5 C49 37.4 31 54.2 31 54.2 Z M31 18.1 C34.6 18.1 37.4 20.9 37.4 24.5 C37.4 28.1 34.6 31 31 31 C27.4 31 24.5 28.1 24.5 24.5 C24.5 20.9 27.4 18.1 31 18.1 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_10",
+     "name": "details 3",
+     "kind": "text",
+     "x": -580,
+     "y": 459,
+     "w": 408,
+     "h": 71,
+     "rotation": 0,
+     "fill": "#241a33",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Harbor Square",
+     "lines": [
+      "Harbor Square"
+     ],
+     "wrapW": 1255,
+     "fontSize": 59,
+     "fontWeight": 700,
+     "fontFamily": "Archivo"
+    },
+    {
+     "id": "pc_13",
+     "name": "Register button",
+     "x": -674,
+     "y": 586,
+     "w": 369,
+     "h": 144,
+     "rotation": 0,
+     "fill": "#e5482a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_11",
+     "kind": "rect",
+     "rx": 72
+    },
+    {
+     "id": "pc_14",
+     "name": "Register",
+     "kind": "text",
+     "x": -674,
+     "y": 623,
+     "w": 369,
+     "h": 71,
+     "rotation": 0,
+     "fill": "#111111",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Register",
+     "lines": [
+      "Register"
+     ],
+     "wrapW": 369,
+     "fontSize": 59,
+     "fontWeight": 700,
+     "fontFamily": "Archivo",
+     "groupId": "pc_11",
+     "align": "center"
+    },
+    {
+     "id": "pc_15",
+     "name": "contact icon",
+     "x": -674,
+     "y": 784,
+     "w": 56,
+     "h": 56,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#e5482a",
+     "strokeWidth": 4.6375,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M27.8 7 C39.4 7 48.7 16.2 48.7 27.8 C48.7 39.4 39.4 48.7 27.8 48.7 C16.2 48.7 7 39.4 7 27.8 C7 16.2 16.2 7 27.8 7 Z M7 27.8 L48.7 27.8 M27.8 7 C22 13.9 19.7 20.9 19.7 27.8 C19.7 34.8 22 41.7 27.8 48.7 C33.6 41.7 35.9 34.8 35.9 27.8 C35.9 20.9 33.6 13.9 27.8 7 Z",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_16",
+     "name": "contact 1",
+     "kind": "text",
+     "x": -590,
+     "y": 778,
+     "w": 287,
+     "h": 64,
+     "rotation": 0,
+     "fill": "#665a77",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "city10k.org",
+     "lines": [
+      "city10k.org"
+     ],
+     "wrapW": 1264,
+     "fontSize": 53,
+     "fontWeight": 700,
+     "fontFamily": "Archivo"
+    }
+   ],
+   "page": {
+    "w": 1587,
+    "h": 2245,
+    "presetId": "poster"
+   },
+   "judge": {
+    "hierarchy": 7,
+    "layout": 6,
+    "typography": 6,
+    "color": 7,
+    "briefFit": 8,
+    "polish": 6,
+    "overall": 6,
+    "critique": "The layout is functional but lacks visual interest. The diagonal split is a good start, but the bottom half feels empty and disconnected from the bold header.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 60
+   }
+  },
+  {
+   "id": "po-launch",
+   "format": "poster",
+   "presetId": "poster",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 4844,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 92.1,
+   "breakdown": {
+    "typography": 81.97154471544715,
+    "composition": 100,
+    "relevance": 85.5,
+    "hierarchy": 100,
+    "originality": 95,
+    "color": 100
+   },
+   "genome": {
+    "family": "typeled",
+    "variant": 3,
+    "palette": "electric",
+    "pair": "modern",
+    "style": "swiss-modern",
+    "scale": 1.14,
+    "align": "left",
+    "photo": null,
+    "motif": "rule",
+    "offer": "pill",
+    "caps": false,
+    "accentWord": false,
+    "split": 0.51,
+    "seed": 35
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "poster",
+    "message": "Communicate the sleekness and lightness of the new Aero 2 wireless earbuds with a high-impact tech launch poster.",
+    "content": {
+     "headline": "Hear everything. Carry nothing.",
+     "details": [
+      "Available Sept 5"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "techy",
+      "minimal"
+     ],
+     "energy": "medium",
+     "density": "airy",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "asymmetric",
+      "overlap"
+     ],
+     "asymmetry": "strong",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "tech-wide",
+     "expression": "oversized"
+    },
+    "colors": {
+     "background": "dark"
+    },
+    "imagery": {
+     "subject": "sleek wireless earbuds"
+    },
+    "motifs": [
+     "glow",
+     "rings"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 68,
+    "passed": 54,
+    "rejectedWhy": {
+     "overflow": 8,
+     "flat": 6,
+     "safe-area": 7
+    },
+    "timedOut": false,
+    "ms": 342
+   },
+   "ms": 5193,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// typeled/3 · swiss-modern · electric + modern · score 92.1\n// brief intent: Communicate the sleekness and lightness of the new Aero 2 wireless earbuds with a high-impact tech launch poster.\nfunction build(w, h) {\n  const k = kit(w, h, \"electric\", \"modern\");\n  const o1 = k.bg(\"#0b0b0f\");\n  const o2 = k.rect(0, 1953, 1587, 292, \"#ffffff\", { name: \"info bar\" });\n  const o3 = k.rect(119, 515.09, 271.81, 11.33, \"#c6ff3d\", { name: \"accent rule\" });\n  const o4 = k.text(\"Hear everything. Carry nothing.\", 119, 573.61, { size: 250, font: \"Instrument Serif\", weight: 400, color: \"#ffffff\", width: 1257, name: \"headline\" });\n  const o5 = k.icon(\"calendar\", 119, 2068.94, 65.1, \"#8f7bff\", { name: \"details icon\" });\n  const o6 = k.text(\"Available Sept 5\", 218.2, 2061.5, { size: 62, font: \"Manrope\", weight: 700, color: \"#0b0b0f\", width: 1249.8, name: \"details 1\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -793,
+     "y": -1122,
+     "w": 1587,
+     "h": 2245,
+     "rotation": 0,
+     "fill": "#0b0b0f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "info bar",
+     "x": -793,
+     "y": 831,
+     "w": 1587,
+     "h": 292,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "accent rule",
+     "x": -674,
+     "y": -607,
+     "w": 272,
+     "h": 11,
+     "rotation": 0,
+     "fill": "#c6ff3d",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_3",
+     "name": "headline",
+     "kind": "text",
+     "x": -674,
+     "y": -549,
+     "w": 1251,
+     "h": 900,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Hear everything. Carry nothing.",
+     "lines": [
+      "Hear",
+      "everything.",
+      "Carry nothing."
+     ],
+     "wrapW": 1257,
+     "fontSize": 250,
+     "fontWeight": 400,
+     "fontFamily": "Instrument Serif"
+    },
+    {
+     "id": "pc_4",
+     "name": "details icon",
+     "x": -674,
+     "y": 946,
+     "w": 65,
+     "h": 65,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#8f7bff",
+     "strokeWidth": 5.425,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M10.9 13.6 L54.3 13.6 L54.3 54.3 L10.9 54.3 Z M10.9 27.1 L54.3 27.1 M21.7 8.1 L21.7 19 M43.4 8.1 L43.4 19",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_5",
+     "name": "details 1",
+     "kind": "text",
+     "x": -575,
+     "y": 939,
+     "w": 474,
+     "h": 75,
+     "rotation": 0,
+     "fill": "#0b0b0f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Available Sept 5",
+     "lines": [
+      "Available Sept 5"
+     ],
+     "wrapW": 1250,
+     "fontSize": 62,
+     "fontWeight": 700,
+     "fontFamily": "Manrope"
+    }
+   ],
+   "page": {
+    "w": 1587,
+    "h": 2245,
+    "presetId": "poster"
+   },
+   "judge": {
+    "hierarchy": 6,
+    "layout": 7,
+    "typography": 7,
+    "color": 6,
+    "briefFit": 4,
+    "polish": 7,
+    "overall": 5,
+    "critique": "The design is clean but fails the brief; it omits the product name 'Aero 2', making it impossible for the audience to know what is being launched.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 50
+   }
+  },
+  {
+   "id": "so-webinar",
+   "format": "social",
+   "presetId": "sq",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 1490,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 97.7,
+   "breakdown": {
+    "typography": 96.46464646464646,
+    "composition": 99.86411179698217,
+    "relevance": 93,
+    "hierarchy": 100,
+    "originality": 100,
+    "color": 100
+   },
+   "genome": {
+    "family": "typeled",
+    "variant": 3,
+    "palette": "noir",
+    "pair": "condensed",
+    "style": "swiss-modern",
+    "scale": 0.96,
+    "align": "left",
+    "photo": null,
+    "motif": "dots",
+    "offer": "pill",
+    "caps": true,
+    "accentWord": true,
+    "split": 0.5,
+    "seed": 10011
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "social",
+    "message": "Communicate a free webinar on freelance pricing with clear date, time, and access details in a professional, modern layout.",
+    "content": {
+     "headline": "Pricing for Freelancers",
+     "subhead": "Free webinar",
+     "details": [
+      "Thursday 6pm EST"
+     ],
+     "cta": "link in bio"
+    },
+    "direction": {
+     "mood": [
+      "professional",
+      "bold"
+     ],
+     "energy": "medium",
+     "density": "airy",
+     "dominant": "type"
+    },
+    "composition": {
+     "families": [
+      "typeled",
+      "asymmetric"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "none"
+    },
+    "typography": {
+     "headline": "geometric-bold",
+     "expression": "oversized"
+    },
+    "colors": {
+     "background": "dark"
+    },
+    "imagery": {
+     "subject": "free webinar pricing freelancers thursday est"
+    },
+    "motifs": [
+     "rule"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "mutate:28",
+    "evaluated": 68,
+    "passed": 57,
+    "rejectedWhy": {
+     "contrast": 11
+    },
+    "timedOut": false,
+    "ms": 275
+   },
+   "ms": 1773,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · mutate:28\n// typeled/3 · swiss-modern · noir + condensed · score 97.7\n// brief intent: Communicate a free webinar on freelance pricing with clear date, time, and access details in a professional, modern layo\nfunction build(w, h) {\n  const k = kit(w, h, \"noir\", \"condensed\");\n  const o1 = k.bg(\"#111111\");\n  const o2 = k.dots(899.1, 40.5, 6, 6, 28.08, 3.78, \"#f5f2ec\", { opacity: 70 });\n  const o3 = k.rect(0, 823, 1080, 257, \"#f5f2ec\", { name: \"info bar\" });\n  const o4 = k.text(\"Pricing for Freelancers\", 81, 157.19, { size: 186, font: \"Bebas Neue\", weight: 400, color: \"#f5f2ec\", width: 798, upper: true, tracking: 0.01, accent: { word: \"FREELANCERS\", color: \"#e63946\" }, name: \"headline\" });\n  const o5 = k.text(\"Free webinar\", 81, 630.11, { size: 50, font: \"Inter\", weight: 400, color: \"#f5f2ec\", width: 918, name: \"subhead\" });\n  const o6 = k.icon(\"calendar\", 81, 875.8, 36.75, \"#e63946\", { name: \"details icon\" });\n  const o7 = k.text(\"Thursday 6pm EST\", 137, 871.6, { size: 35, font: \"Inter\", weight: 600, color: \"#111111\", width: 862, name: \"details 1\" });\n  const o8 = k.pill(\"link in bio\", 81, 946, { size: 35, font: \"Inter\", weight: 600, color: \"#111111\", bg: \"#e63946\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -540,
+     "y": -540,
+     "w": 1080,
+     "h": 1080,
+     "rotation": 0,
+     "fill": "#111111",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "dot grid",
+     "x": 359,
+     "y": -499,
+     "w": 8,
+     "h": 8,
+     "rotation": 0,
+     "fill": "#f5f2ec",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 70,
+     "kind": "ellipse",
+     "repeat": {
+      "mode": "grid",
+      "cols": 6,
+      "rows": 6,
+      "gapX": 20.52,
+      "gapY": 20.52
+     }
+    },
+    {
+     "id": "pc_2",
+     "name": "info bar",
+     "x": -540,
+     "y": 283,
+     "w": 1080,
+     "h": 257,
+     "rotation": 0,
+     "fill": "#f5f2ec",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_3",
+     "name": "headline",
+     "kind": "text",
+     "x": -459,
+     "y": -383,
+     "w": 795,
+     "h": 447,
+     "rotation": 0,
+     "fill": "#f5f2ec",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "PRICING FOR FREELANCERS",
+     "lines": [
+      "PRICING FOR",
+      "FREELANCERS"
+     ],
+     "wrapW": 798,
+     "fontSize": 186,
+     "fontWeight": 400,
+     "fontFamily": "Bebas Neue",
+     "letterSpacing": 0.01,
+     "spans": [
+      {
+       "start": 12,
+       "end": 23,
+       "fill": "#e63946"
+      }
+     ]
+    },
+    {
+     "id": "pc_4",
+     "name": "subhead",
+     "kind": "text",
+     "x": -459,
+     "y": 90,
+     "w": 310,
+     "h": 60,
+     "rotation": 0,
+     "fill": "#f5f2ec",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Free webinar",
+     "lines": [
+      "Free webinar"
+     ],
+     "wrapW": 918,
+     "fontSize": 50,
+     "fontWeight": 400,
+     "fontFamily": "Inter"
+    },
+    {
+     "id": "pc_5",
+     "name": "details icon",
+     "x": -459,
+     "y": 336,
+     "w": 37,
+     "h": 37,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#e63946",
+     "strokeWidth": 3.0625,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M6.1 7.7 L30.6 7.7 L30.6 30.6 L6.1 30.6 Z M6.1 15.3 L30.6 15.3 M12.3 4.6 L12.3 10.7 M24.5 4.6 L24.5 10.7",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_6",
+     "name": "details 1",
+     "kind": "text",
+     "x": -403,
+     "y": 332,
+     "w": 323,
+     "h": 42,
+     "rotation": 0,
+     "fill": "#111111",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Thursday 6pm EST",
+     "lines": [
+      "Thursday 6pm EST"
+     ],
+     "wrapW": 862,
+     "fontSize": 35,
+     "fontWeight": 600,
+     "fontFamily": "Inter"
+    },
+    {
+     "id": "pc_9",
+     "name": "link in bio button",
+     "x": -459,
+     "y": 406,
+     "w": 238,
+     "h": 85,
+     "rotation": 0,
+     "fill": "#e63946",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_7",
+     "kind": "rect",
+     "rx": 43
+    },
+    {
+     "id": "pc_10",
+     "name": "link in bio",
+     "kind": "text",
+     "x": -459,
+     "y": 428,
+     "w": 238,
+     "h": 42,
+     "rotation": 0,
+     "fill": "#111111",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "link in bio",
+     "lines": [
+      "link in bio"
+     ],
+     "wrapW": 238,
+     "fontSize": 35,
+     "fontWeight": 600,
+     "fontFamily": "Inter",
+     "groupId": "pc_7",
+     "align": "center"
+    }
+   ],
+   "page": {
+    "w": 1080,
+    "h": 1080,
+    "presetId": "sq"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 7,
+    "typography": 7,
+    "color": 8,
+    "briefFit": 9,
+    "polish": 8,
+    "overall": 7,
+    "critique": "The design is clean and functional, but the alignment of the bottom section feels slightly disconnected from the main headline. The visual weight is good, but it lacks a cohesive grid structure.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 70
+   }
+  },
+  {
+   "id": "so-coffee",
+   "format": "social",
+   "presetId": "sq",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 5045,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 97.5,
+   "breakdown": {
+    "typography": 99.94708994708995,
+    "composition": 100,
+    "relevance": 87.7,
+    "hierarchy": 100,
+    "originality": 100,
+    "color": 100
+   },
+   "genome": {
+    "family": "asymmetric",
+    "variant": 3,
+    "palette": "cream",
+    "pair": "vintage",
+    "style": "warm-craft",
+    "scale": 1.02,
+    "align": "left",
+    "photo": "coffee2",
+    "motif": "wave",
+    "offer": "pill",
+    "caps": false,
+    "accentWord": true,
+    "split": 0.45,
+    "seed": 10014
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "social",
+    "message": "Communicate the calm, comforting ritual of Daybreak Coffee's new oat-milk honey latte.",
+    "content": {
+     "brand": "Daybreak Coffee",
+     "headline": "Your new morning ritual",
+     "subhead": "New oat-milk honey latte"
+    },
+    "direction": {
+     "mood": [
+      "warm",
+      "calm",
+      "natural"
+     ],
+     "energy": "low",
+     "density": "airy",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "editorial",
+      "overlap"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "classic-serif",
+     "expression": "standard"
+    },
+    "colors": {
+     "background": "light"
+    },
+    "imagery": {
+     "subject": "oat milk honey latte"
+    },
+    "motifs": []
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "mutate:19",
+    "evaluated": 70,
+    "passed": 55,
+    "rejectedWhy": {
+     "contrast": 13,
+     "flat": 4,
+     "overflow": 3
+    },
+    "timedOut": false,
+    "ms": 342
+   },
+   "ms": 5397,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · mutate:19\n// asymmetric/3 · warm-craft · cream + vintage · score 97.5\n// brief intent: Communicate the calm, comforting ritual of Daybreak Coffee's new oat-milk honey latte.\nfunction build(w, h) {\n  const k = kit(w, h, \"cream\", \"vintage\");\n  const o1 = k.bg();\n  const o2 = k.photo(\"coffee2\", 626.4, 81, 372.6, 918, { shape: \"arch\", rx: 17.28, name: \"hero photo\" });\n  const o3 = k.text(\"Daybreak Coffee\", 81, 251.04, { size: 34, font: \"Lora\", weight: 600, color: \"#b8442c\", width: 464.4, upper: true, tracking: 0.12, name: \"brand\" });\n  const o4 = k.text(\"Your new morning ritual\", 81, 319.04, { size: 101, font: \"Abril Fatface\", weight: 400, color: \"#2b211c\", width: 438, accent: { word: \"ritual\", color: \"#b8442c\" }, name: \"headline\" });\n  const o5 = k.text(\"New oat-milk honey latte\", 81, 708.96, { size: 50, font: \"Lora\", weight: 400, color: \"#2b211c\", width: 464.4, name: \"subhead\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -540,
+     "y": -540,
+     "w": 1080,
+     "h": 1080,
+     "rotation": 0,
+     "fill": "#f6efe6",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "hero photo frame",
+     "x": 86,
+     "y": -459,
+     "w": 373,
+     "h": 918,
+     "rotation": 0,
+     "fill": "#0c260c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M0 918 L0 186.3 C0 83.4 83.4 0 186.3 0 C289.2 0 372.6 83.4 372.6 186.3 L372.6 918 Z"
+    },
+    {
+     "id": "pc_2",
+     "name": "hero photo",
+     "x": -33,
+     "y": -459,
+     "w": 613,
+     "h": 919,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1507133750040-4a8f57021571?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8Mnx8Y29mZmVlJTIwc2hvcCUyMGxhdHRlfGVufDF8MXx8fDE3OTM4NzIxMzN8MA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 3600,
+     "clip": {
+      "frameId": "pc_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "c2Y16tC3yO8",
+      "title": "high angle photo of two green mugs filled with coffee",
+      "creator": "Nathan Dumlao",
+      "creatorUrl": "https://unsplash.com/@nate_dumlao?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/high-angle-photo-of-two-green-mugs-filled-with-coffee-c2Y16tC3yO8?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#0c260c"
+     }
+    },
+    {
+     "id": "pc_3",
+     "name": "brand",
+     "kind": "text",
+     "x": -459,
+     "y": -289,
+     "w": 379,
+     "h": 41,
+     "rotation": 0,
+     "fill": "#b8442c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "DAYBREAK COFFEE",
+     "lines": [
+      "DAYBREAK COFFEE"
+     ],
+     "wrapW": 464,
+     "fontSize": 34,
+     "fontWeight": 600,
+     "fontFamily": "Lora",
+     "letterSpacing": 0.12
+    },
+    {
+     "id": "pc_4",
+     "name": "headline",
+     "kind": "text",
+     "x": -459,
+     "y": -221,
+     "w": 435,
+     "h": 364,
+     "rotation": 0,
+     "fill": "#2b211c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Your new morning ritual",
+     "lines": [
+      "Your new",
+      "morning",
+      "ritual"
+     ],
+     "wrapW": 438,
+     "fontSize": 101,
+     "fontWeight": 400,
+     "fontFamily": "Abril Fatface",
+     "spans": [
+      {
+       "start": 17,
+       "end": 23,
+       "fill": "#b8442c"
+      }
+     ]
+    },
+    {
+     "id": "pc_5",
+     "name": "subhead",
+     "kind": "text",
+     "x": -459,
+     "y": 169,
+     "w": 317,
+     "h": 120,
+     "rotation": 0,
+     "fill": "#2b211c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "New oat-milk honey latte",
+     "lines": [
+      "New oat-milk",
+      "honey latte"
+     ],
+     "wrapW": 464,
+     "fontSize": 50,
+     "fontWeight": 400,
+     "fontFamily": "Lora"
+    }
+   ],
+   "page": {
+    "w": 1080,
+    "h": 1080,
+    "presetId": "sq"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 8,
+    "typography": 8,
+    "color": 9,
+    "briefFit": 7,
+    "polish": 9,
+    "overall": 8,
+    "critique": "The design is clean and professional, but the product name is visually subordinate to the tagline, making it harder to identify the actual offer at a glance.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 80
+   }
+  },
+  {
+   "id": "so-story",
+   "format": "social",
+   "presetId": "story",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 3024,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 94.2,
+   "breakdown": {
+    "typography": 90,
+    "composition": 92,
+    "relevance": 91.6,
+    "hierarchy": 100,
+    "originality": 100,
+    "color": 100
+   },
+   "genome": {
+    "family": "overlap",
+    "variant": 2,
+    "palette": "cream",
+    "pair": "friendly",
+    "style": "playful-pop",
+    "scale": 1.11,
+    "align": "left",
+    "photo": "bakery2",
+    "motif": "blob",
+    "offer": "pill",
+    "caps": false,
+    "accentWord": true,
+    "split": 0.52,
+    "seed": 27
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "social",
+    "message": "Communicate an urgent, irresistible bakery flash sale for Butter & Bloom.",
+    "content": {
+     "brand": "Butter & Bloom",
+     "headline": "All croissants $2 today only",
+     "offer": "$2"
+    },
+    "direction": {
+     "mood": [
+      "warm",
+      "playful"
+     ],
+     "energy": "high",
+     "density": "airy",
+     "dominant": "balanced"
+    },
+    "composition": {
+     "families": [
+      "overlap",
+      "typeled"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "friendly-rounded",
+     "expression": "oversized"
+    },
+    "colors": {
+     "background": "color"
+    },
+    "imagery": {
+     "subject": "fresh golden croissants bakery"
+    },
+    "motifs": [
+     "sticker"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 70,
+    "passed": 55,
+    "rejectedWhy": {
+     "contrast": 11,
+     "flat": 6,
+     "overflow": 2,
+     "safe-area": 1
+    },
+    "timedOut": false,
+    "ms": 377
+   },
+   "ms": 3411,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// overlap/2 · playful-pop · cream + friendly · score 94.2\n// brief intent: Communicate an urgent, irresistible bakery flash sale for Butter & Bloom.\nfunction build(w, h) {\n  const k = kit(w, h, \"cream\", \"friendly\");\n  const o1 = k.bg();\n  const o2 = k.photo(\"bakery2\", 0, 0, 1080, 1152, { name: \"hero photo\" });\n  const o3 = k.rect(81, 979.2, 918, 859.8, \"#fffaf3\", { rx: 16.2, shadow: { color: \"#000000\", dx: 0, dy: 16, blur: 32, opacity: 0.22 }, name: \"panel\" });\n  const o4 = k.text(\"Butter & Bloom\", 137.7, 1035.9, { size: 43, font: \"Outfit\", weight: 600, color: \"#b8442c\", width: 804.6, upper: true, tracking: 0.14, name: \"brand\" });\n  const o5 = k.text(\"All croissants $2 today only\", 137.7, 1121.65, { size: 117, font: \"Bricolage Grotesque\", weight: 700, color: \"#2b211c\", width: 782, accent: { word: \"only\", color: \"#b8442c\" }, name: \"headline\" });\n  const o6 = k.pill(\"$2\", 137.7, 1662.54, { size: 49, font: \"Outfit\", weight: 600, color: \"#ffffff\", bg: \"#b8442c\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -540,
+     "y": -960,
+     "w": 1080,
+     "h": 1920,
+     "rotation": 0,
+     "fill": "#f6efe6",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "hero photo frame",
+     "x": -540,
+     "y": -960,
+     "w": 1080,
+     "h": 1152,
+     "rotation": 0,
+     "fill": "#d9a673",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "hero photo",
+     "x": -576,
+     "y": -960,
+     "w": 1153,
+     "h": 1153,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1647264067640-7d0a7e898f7f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8Mnx8Y2FrZSUyMGJha2VyeXxlbnwxfDJ8fHwxNzkzODcyMTUxfDA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 2400,
+     "clip": {
+      "frameId": "pc_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "Wmeyp16whLI",
+      "title": "a hand holding a piece of food",
+      "creator": "Victoria Shes",
+      "creatorUrl": "https://unsplash.com/@victoriakosmo?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/a-hand-holding-a-piece-of-food-Wmeyp16whLI?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#d9a673"
+     }
+    },
+    {
+     "id": "pc_3",
+     "name": "panel",
+     "x": -459,
+     "y": 19,
+     "w": 918,
+     "h": 860,
+     "rotation": 0,
+     "fill": "#fffaf3",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 16,
+      "blur": 32,
+      "opacity": 0.22
+     },
+     "kind": "rect",
+     "rx": 16
+    },
+    {
+     "id": "pc_4",
+     "name": "brand",
+     "kind": "text",
+     "x": -402,
+     "y": 76,
+     "w": 441,
+     "h": 52,
+     "rotation": 0,
+     "fill": "#b8442c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "BUTTER & BLOOM",
+     "lines": [
+      "BUTTER & BLOOM"
+     ],
+     "wrapW": 805,
+     "fontSize": 43,
+     "fontWeight": 600,
+     "fontFamily": "Outfit",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pc_5",
+     "name": "headline",
+     "kind": "text",
+     "x": -402,
+     "y": 162,
+     "w": 779,
+     "h": 281,
+     "rotation": 0,
+     "fill": "#2b211c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "All croissants $2 today only",
+     "lines": [
+      "All croissants",
+      "$2 today only"
+     ],
+     "wrapW": 782,
+     "fontSize": 117,
+     "fontWeight": 700,
+     "fontFamily": "Bricolage Grotesque",
+     "spans": [
+      {
+       "start": 24,
+       "end": 28,
+       "fill": "#b8442c"
+      }
+     ]
+    },
+    {
+     "id": "pc_8",
+     "name": "$2 button",
+     "x": -402,
+     "y": 703,
+     "w": 165,
+     "h": 120,
+     "rotation": 0,
+     "fill": "#b8442c",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_6",
+     "kind": "rect",
+     "rx": 60
+    },
+    {
+     "id": "pc_9",
+     "name": "$2",
+     "kind": "text",
+     "x": -402,
+     "y": 733,
+     "w": 165,
+     "h": 59,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "$2",
+     "lines": [
+      "$2"
+     ],
+     "wrapW": 165,
+     "fontSize": 49,
+     "fontWeight": 600,
+     "fontFamily": "Outfit",
+     "groupId": "pc_6",
+     "align": "center"
+    }
+   ],
+   "page": {
+    "w": 1080,
+    "h": 1920,
+    "presetId": "story"
+   },
+   "judge": {
+    "hierarchy": 7,
+    "layout": 8,
+    "typography": 7,
+    "color": 8,
+    "briefFit": 4,
+    "polish": 8,
+    "overall": 6,
+    "critique": "The image shows a muffin/cake, not a croissant, which creates a major disconnect with the brief. The design itself is clean and well-composed, but the visual asset is factually incorrect.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 60
+   }
+  },
+  {
+   "id": "so-yt",
+   "format": "social",
+   "presetId": "yt",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 7156,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 92.3,
+   "breakdown": {
+    "typography": 71.39317889317888,
+    "composition": 100,
+    "relevance": 100,
+    "hierarchy": 100,
+    "originality": 95,
+    "color": 100
+   },
+   "genome": {
+    "family": "asymmetric",
+    "variant": 2,
+    "palette": "electric",
+    "pair": "condensed",
+    "style": "brutalist-editorial",
+    "scale": 1.14,
+    "align": "left",
+    "photo": "house1",
+    "motif": "stripes",
+    "offer": "pill",
+    "caps": true,
+    "accentWord": false,
+    "split": 0.43,
+    "seed": 10024
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "banner",
+    "message": "This thumbnail must instantly communicate the incredible feat of building a tiny house in just 30 days.",
+    "content": {
+     "headline": "I Built a Tiny House in 30 Days"
+    },
+    "direction": {
+     "mood": [
+      "dramatic",
+      "energetic",
+      "bold"
+     ],
+     "energy": "high",
+     "density": "balanced",
+     "dominant": "image"
+    },
+    "composition": {
+     "families": [
+      "overlap",
+      "asymmetric"
+     ],
+     "asymmetry": "strong",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "heavy-condensed",
+     "expression": "oversized"
+    },
+    "colors": {
+     "background": "dark"
+    },
+    "imagery": {
+     "subject": "tiny house construction site"
+    },
+    "motifs": [
+     "glow"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "mutate:54",
+    "evaluated": 68,
+    "passed": 66,
+    "rejectedWhy": {
+     "flat": 2
+    },
+    "timedOut": false,
+    "ms": 422
+   },
+   "ms": 7585,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · mutate:54\n// asymmetric/2 · brutalist-editorial · electric + condensed · score 92.3\n// brief intent: This thumbnail must instantly communicate the incredible feat of building a tiny house in just 30 days.\nfunction build(w, h) {\n  const k = kit(w, h, \"electric\", \"condensed\");\n  const o1 = k.bg();\n  const o2 = k.photo(\"house1\", 54, 54, 474.4, 612, { shape: \"round\", rx: 14.4, name: \"hero photo\" });\n  const o3 = k.path(1078.4, 0, 201.6, 201.6, \"M0 201.60000000000002 L14.112000000000004 201.60000000000002 L201.60000000000002 14.112000000000004 L201.60000000000002 0 Z M31.04640000000001 201.60000000000002 L45.158400000000015 201.60000000000002 L201.60000000000002 45.158400000000015 L201.60000000000002 31.04640000000001 Z M62.09280000000002 201.60000000000002 L76.20480000000002 201.60000000000002 L201.60000000000002 76.20480000000002 L201.60000000000002 62.09280000000002 Z M93.13920000000003 201.60000000000002 L107.25120000000004 201.60000000000002 L201.60000000000002 107.25120000000004 L201.60000000000002 93.13920000000003 Z\", \"#8f7bff\", { opacity: 80, name: \"stripes\" });\n  const o4 = k.text(\"I Built a Tiny House in 30 Days\", 582.4, 228, { size: 110, font: \"Bebas Neue\", weight: 400, color: \"#ffffff\", width: 610, upper: true, tracking: 0.01, name: \"headline\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -640,
+     "y": -360,
+     "w": 1280,
+     "h": 720,
+     "rotation": 0,
+     "fill": "#0b0b0f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "hero photo frame",
+     "x": -586,
+     "y": -306,
+     "w": 474,
+     "h": 612,
+     "rotation": 0,
+     "fill": "#f3f3f3",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 14
+    },
+    {
+     "id": "pc_2",
+     "name": "hero photo",
+     "x": -757,
+     "y": -306,
+     "w": 818,
+     "h": 613,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8MXx8bW9kZXJuJTIwaG91c2UlMjBleHRlcmlvcnxlbnwxfDB8fHwxNzkzODcyMTUyfDA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 1800,
+     "clip": {
+      "frameId": "pc_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "_TPTXZd9mOo",
+      "title": "white and brown concrete building under blue sky during daytime",
+      "creator": "Ярослав Алексеенко",
+      "creatorUrl": "https://unsplash.com/@webaliser?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/white-and-brown-concrete-building-under-blue-sky-during-daytime-_TPTXZd9mOo?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#f3f3f3"
+     }
+    },
+    {
+     "id": "pc_3",
+     "name": "stripes",
+     "x": 438,
+     "y": -360,
+     "w": 202,
+     "h": 202,
+     "rotation": 0,
+     "fill": "#8f7bff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 80,
+     "kind": "path",
+     "d": "M0 201.60000000000002 L14.112000000000004 201.60000000000002 L201.60000000000002 14.112000000000004 L201.60000000000002 0 Z M31.04640000000001 201.60000000000002 L45.158400000000015 201.60000000000002 L201.60000000000002 45.158400000000015 L201.60000000000002 31.04640000000001 Z M62.09280000000002 201.60000000000002 L76.20480000000002 201.60000000000002 L201.60000000000002 76.20480000000002 L201.60000000000002 62.09280000000002 Z M93.13920000000003 201.60000000000002 L107.25120000000004 201.60000000000002 L201.60000000000002 107.25120000000004 L201.60000000000002 93.13920000000003 Z"
+    },
+    {
+     "id": "pc_4",
+     "name": "headline",
+     "kind": "text",
+     "x": -58,
+     "y": -132,
+     "w": 607,
+     "h": 264,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "I BUILT A TINY HOUSE IN 30 DAYS",
+     "lines": [
+      "I BUILT A TINY",
+      "HOUSE IN 30 DAYS"
+     ],
+     "wrapW": 610,
+     "fontSize": 110,
+     "fontWeight": 400,
+     "fontFamily": "Bebas Neue",
+     "letterSpacing": 0.01
+    }
+   ],
+   "page": {
+    "w": 1280,
+    "h": 720,
+    "presetId": "yt"
+   },
+   "judge": {
+    "hierarchy": 4,
+    "layout": 4,
+    "typography": 5,
+    "color": 4,
+    "briefFit": 2,
+    "polish": 4,
+    "overall": 3,
+    "critique": "The image shows a massive luxury villa, which directly contradicts the 'tiny house' brief. The layout is static and lacks the visual punch required for a high-CTR YouTube thumbnail.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 30
+   }
+  },
+  {
+   "id": "so-hiring",
+   "format": "social",
+   "presetId": "sq",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 3693,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 98.5,
+   "breakdown": {
+    "typography": 96.17604617604617,
+    "composition": 99.44801668952904,
+    "relevance": 98,
+    "hierarchy": 100,
+    "originality": 100,
+    "color": 100
+   },
+   "genome": {
+    "family": "typeled",
+    "variant": 3,
+    "palette": "electric",
+    "pair": "heavy",
+    "style": "swiss-modern",
+    "scale": 0.96,
+    "align": "left",
+    "photo": null,
+    "motif": "dots",
+    "offer": "pill",
+    "caps": true,
+    "accentWord": true,
+    "split": 0.5,
+    "seed": 28
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "social",
+    "message": "Communicate an open Senior Product Designer role at Northwind with a clean, professional tech recruitment post.",
+    "content": {
+     "brand": "Northwind",
+     "headline": "We're hiring",
+     "subhead": "Senior Product Designer",
+     "details": [
+      "remote"
+     ],
+     "cta": "Apply at northwind.io/jobs"
+    },
+    "direction": {
+     "mood": [
+      "professional",
+      "techy",
+      "minimal"
+     ],
+     "energy": "medium",
+     "density": "airy",
+     "dominant": "type"
+    },
+    "composition": {
+     "families": [
+      "typeled",
+      "asymmetric"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "none"
+    },
+    "typography": {
+     "headline": "geometric-bold",
+     "expression": "oversized"
+    },
+    "colors": {
+     "background": "dark"
+    },
+    "imagery": {
+     "subject": "linkedin-style we're hiring senior product designer"
+    },
+    "motifs": [
+     "rule",
+     "glow"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 68,
+    "passed": 50,
+    "rejectedWhy": {
+     "flat": 15,
+     "overflow": 1,
+     "contrast": 3
+    },
+    "timedOut": false,
+    "ms": 245
+   },
+   "ms": 3948,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// typeled/3 · swiss-modern · electric + heavy · score 98.5\n// brief intent: Communicate an open Senior Product Designer role at Northwind with a clean, professional tech recruitment post.\nfunction build(w, h) {\n  const k = kit(w, h, \"electric\", \"heavy\");\n  const o1 = k.bg(\"#0b0b0f\");\n  const o2 = k.dots(899.1, 40.5, 6, 6, 28.08, 3.78, \"#8f7bff\", { opacity: 70 });\n  const o3 = k.rect(0, 823, 1080, 257, \"#ffffff\", { name: \"info bar\" });\n  const o4 = k.text(\"Northwind\", 81, 126.69, { size: 34, font: \"Archivo\", weight: 700, color: \"#c6ff3d\", width: 918, upper: true, tracking: 0.14, name: \"brand\" });\n  const o5 = k.text(\"We're hiring\", 81, 194.69, { size: 183, font: \"Archivo Black\", weight: 400, color: \"#ffffff\", width: 756, upper: true, tracking: 0.01, accent: { word: \"HIRING\", color: \"#c6ff3d\" }, name: \"headline\" });\n  const o6 = k.text(\"Senior Product Designer\", 81, 660.61, { size: 50, font: \"Archivo\", weight: 400, color: \"#ffffff\", width: 918, name: \"subhead\" });\n  const o7 = k.text(\"remote\", 81, 871.6, { size: 35, font: \"Archivo\", weight: 700, color: \"#0b0b0f\", width: 918, name: \"details 1\" });\n  const o8 = k.pill(\"Apply at northwind.io/jobs\", 81, 946, { size: 35, font: \"Archivo\", weight: 700, color: \"#111111\", bg: \"#8f7bff\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -540,
+     "y": -540,
+     "w": 1080,
+     "h": 1080,
+     "rotation": 0,
+     "fill": "#0b0b0f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "dot grid",
+     "x": 359,
+     "y": -499,
+     "w": 8,
+     "h": 8,
+     "rotation": 0,
+     "fill": "#8f7bff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 70,
+     "kind": "ellipse",
+     "repeat": {
+      "mode": "grid",
+      "cols": 6,
+      "rows": 6,
+      "gapX": 20.52,
+      "gapY": 20.52
+     }
+    },
+    {
+     "id": "pc_2",
+     "name": "info bar",
+     "x": -540,
+     "y": 283,
+     "w": 1080,
+     "h": 257,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_3",
+     "name": "brand",
+     "kind": "text",
+     "x": -459,
+     "y": -413,
+     "w": 257,
+     "h": 41,
+     "rotation": 0,
+     "fill": "#c6ff3d",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "NORTHWIND",
+     "lines": [
+      "NORTHWIND"
+     ],
+     "wrapW": 918,
+     "fontSize": 34,
+     "fontWeight": 700,
+     "fontFamily": "Archivo",
+     "letterSpacing": 0.14
+    },
+    {
+     "id": "pc_4",
+     "name": "headline",
+     "kind": "text",
+     "x": -459,
+     "y": -345,
+     "w": 752,
+     "h": 440,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "WE'RE HIRING",
+     "lines": [
+      "WE'RE",
+      "HIRING"
+     ],
+     "wrapW": 756,
+     "fontSize": 183,
+     "fontWeight": 400,
+     "fontFamily": "Archivo Black",
+     "letterSpacing": 0.01,
+     "spans": [
+      {
+       "start": 6,
+       "end": 12,
+       "fill": "#c6ff3d"
+      }
+     ]
+    },
+    {
+     "id": "pc_5",
+     "name": "subhead",
+     "kind": "text",
+     "x": -459,
+     "y": 121,
+     "w": 542,
+     "h": 60,
+     "rotation": 0,
+     "fill": "#ffffff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Senior Product Designer",
+     "lines": [
+      "Senior Product Designer"
+     ],
+     "wrapW": 918,
+     "fontSize": 50,
+     "fontWeight": 400,
+     "fontFamily": "Archivo"
+    },
+    {
+     "id": "pc_6",
+     "name": "details 1",
+     "kind": "text",
+     "x": -459,
+     "y": 332,
+     "w": 119,
+     "h": 42,
+     "rotation": 0,
+     "fill": "#0b0b0f",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "remote",
+     "lines": [
+      "remote"
+     ],
+     "wrapW": 918,
+     "fontSize": 35,
+     "fontWeight": 700,
+     "fontFamily": "Archivo"
+    },
+    {
+     "id": "pc_9",
+     "name": "Apply at northwind.io/jobs button",
+     "x": -459,
+     "y": 406,
+     "w": 512,
+     "h": 85,
+     "rotation": 0,
+     "fill": "#8f7bff",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "groupId": "pc_7",
+     "kind": "rect",
+     "rx": 43
+    },
+    {
+     "id": "pc_10",
+     "name": "Apply at northwind.io/jobs",
+     "kind": "text",
+     "x": -459,
+     "y": 428,
+     "w": 512,
+     "h": 42,
+     "rotation": 0,
+     "fill": "#111111",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Apply at northwind.io/jobs",
+     "lines": [
+      "Apply at northwind.io/jobs"
+     ],
+     "wrapW": 512,
+     "fontSize": 35,
+     "fontWeight": 700,
+     "fontFamily": "Archivo",
+     "groupId": "pc_7",
+     "align": "center"
+    }
+   ],
+   "page": {
+    "w": 1080,
+    "h": 1080,
+    "presetId": "sq"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 7,
+    "typography": 7,
+    "color": 6,
+    "briefFit": 9,
+    "polish": 7,
+    "overall": 7,
+    "critique": "The color palette is disjointed; the purple button clashes with the lime green accent. The layout is functional but lacks a cohesive visual system to tie the top and bottom sections together.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 70
+   }
+  },
+  {
+   "id": "so-fbcover",
+   "format": "social",
+   "presetId": "fbcover",
+   "director": "gemini-3.5-flash-lite",
+   "directorMs": 3502,
+   "costUsd": 0,
+   "passed": true,
+   "sandboxOk": true,
+   "gateErrors": 0,
+   "score": 100,
+   "breakdown": {
+    "typography": 100,
+    "composition": 100,
+    "relevance": 100,
+    "hierarchy": 100,
+    "originality": 100,
+    "color": 100
+   },
+   "genome": {
+    "family": "overlap",
+    "variant": 2,
+    "palette": "midnight",
+    "pair": "vintage",
+    "style": "warm-craft",
+    "scale": 1.09,
+    "align": "left",
+    "photo": "beach4",
+    "motif": "wave",
+    "offer": "pill",
+    "caps": false,
+    "accentWord": true,
+    "split": 0.38,
+    "seed": 33
+   },
+   "warnings": [],
+   "blueprint": {
+    "version": 1,
+    "format": "banner",
+    "message": "Communicate the serene adventure of coastal kayaking with a wide banner layout optimized for Facebook.",
+    "content": {
+     "brand": "Coastal Kayak Tours",
+     "headline": "Paddle the hidden coast",
+     "details": [
+      "Tours daily from April"
+     ]
+    },
+    "direction": {
+     "mood": [
+      "natural",
+      "calm"
+     ],
+     "energy": "low",
+     "density": "airy",
+     "dominant": "image"
+    },
+    "composition": {
+     "families": [
+      "overlap",
+      "editorial"
+     ],
+     "asymmetry": "subtle",
+     "imageRole": "hero"
+    },
+    "typography": {
+     "headline": "classic-serif",
+     "expression": "standard"
+    },
+    "colors": {
+     "background": "dark"
+    },
+    "imagery": {
+     "subject": "kayaker calm water coast"
+    },
+    "motifs": [
+     "wave"
+    ]
+   },
+   "log": {
+    "engine": "2.0.0",
+    "blueprintVersion": 1,
+    "compiler": 1,
+    "seed": 7,
+    "lineage": "seed",
+    "evaluated": 70,
+    "passed": 65,
+    "rejectedWhy": {
+     "contrast": 3,
+     "flat": 2
+    },
+    "timedOut": false,
+    "ms": 242
+   },
+   "ms": 3754,
+   "program": "// Jimoo Creative Engine 2.0.0 · seed 7 · seed\n// overlap/2 · warm-craft · midnight + vintage · score 100\n// brief intent: Communicate the serene adventure of coastal kayaking with a wide banner layout optimized for Facebook.\nfunction build(w, h) {\n  const k = kit(w, h, \"midnight\", \"vintage\");\n  const o1 = k.bg();\n  const o2 = k.photo(\"beach4\", 340, 0, 511, 315, { name: \"hero photo\" });\n  const o3 = k.rect(24, 24, 425.5, 267, \"#1a2138\", { rx: 4.72, shadow: { color: \"#000000\", dx: 0, dy: 5, blur: 11, opacity: 0.22 }, name: \"panel\" });\n  const o4 = k.text(\"Coastal Kayak Tours\", 40.54, 72.67, { size: 13, font: \"Lora\", weight: 600, color: \"#d4af6a\", width: 392.43, upper: true, tracking: 0.12, name: \"brand\" });\n  const o5 = k.text(\"Paddle the hidden coast\", 40.54, 98.52, { size: 48, font: \"Abril Fatface\", weight: 400, color: \"#f4efe3\", width: 283, accent: { word: \"coast\", color: \"#d4af6a\" }, name: \"headline\" });\n  const o6 = k.icon(\"calendar\", 40.54, 227.89, 13.65, \"#d4af6a\", { name: \"details icon\" });\n  const o7 = k.text(\"Tours daily from April\", 61.34, 226.33, { size: 13, font: \"Lora\", weight: 600, color: \"#f4efe3\", width: 371.63, name: \"details 1\" });\n  return k.build();\n}\n",
+   "objectsSnapshot": [
+    {
+     "id": "pc_0",
+     "name": "background",
+     "x": -425,
+     "y": -157,
+     "w": 851,
+     "h": 315,
+     "rotation": 0,
+     "fill": "#0f1424",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_1",
+     "name": "hero photo frame",
+     "x": -85,
+     "y": -157,
+     "w": 511,
+     "h": 315,
+     "rotation": 0,
+     "fill": "#0c8ca6",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "rect",
+     "rx": 0
+    },
+    {
+     "id": "pc_2",
+     "name": "hero photo",
+     "x": -85,
+     "y": -172,
+     "w": 512,
+     "h": 347,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "kind": "image",
+     "src": "https://images.unsplash.com/photo-1672841828459-bc913fdcd995?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDk4MDA4fDB8MXxzZWFyY2h8NHx8dHJvcGljYWwlMjBiZWFjaHxlbnwxfDB8fHwxNzkzODcyMTQ1fDA&ixlib=rb-4.1.0&q=85&w=2400&auto=format",
+     "naturalW": 2400,
+     "naturalH": 1623,
+     "clip": {
+      "frameId": "pc_1"
+     },
+     "asset": {
+      "provider": "unsplash",
+      "id": "BJ-FvNGCfEY",
+      "title": "a tropical beach with palm trees and clear water",
+      "creator": "Simon Spring",
+      "creatorUrl": "https://unsplash.com/@springsimon?utm_source=vectoline&utm_medium=referral",
+      "source": "Unsplash",
+      "page": "https://unsplash.com/photos/a-tropical-beach-with-palm-trees-and-clear-water-BJ-FvNGCfEY?utm_source=vectoline&utm_medium=referral",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "color": "#0c8ca6"
+     }
+    },
+    {
+     "id": "pc_3",
+     "name": "panel",
+     "x": -401,
+     "y": -133,
+     "w": 426,
+     "h": 267,
+     "rotation": 0,
+     "fill": "#1a2138",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 5,
+      "blur": 11,
+      "opacity": 0.22
+     },
+     "kind": "rect",
+     "rx": 5
+    },
+    {
+     "id": "pc_4",
+     "name": "brand",
+     "kind": "text",
+     "x": -385,
+     "y": -85,
+     "w": 184,
+     "h": 16,
+     "rotation": 0,
+     "fill": "#d4af6a",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "COASTAL KAYAK TOURS",
+     "lines": [
+      "COASTAL KAYAK TOURS"
+     ],
+     "wrapW": 392,
+     "fontSize": 13,
+     "fontWeight": 600,
+     "fontFamily": "Lora",
+     "letterSpacing": 0.12
+    },
+    {
+     "id": "pc_5",
+     "name": "headline",
+     "kind": "text",
+     "x": -385,
+     "y": -59,
+     "w": 280,
+     "h": 116,
+     "rotation": 0,
+     "fill": "#f4efe3",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Paddle the hidden coast",
+     "lines": [
+      "Paddle the",
+      "hidden coast"
+     ],
+     "wrapW": 283,
+     "fontSize": 48,
+     "fontWeight": 400,
+     "fontFamily": "Abril Fatface",
+     "spans": [
+      {
+       "start": 18,
+       "end": 23,
+       "fill": "#d4af6a"
+      }
+     ]
+    },
+    {
+     "id": "pc_6",
+     "name": "details icon",
+     "x": -385,
+     "y": 70,
+     "w": 14,
+     "h": 14,
+     "rotation": 0,
+     "fill": "transparent",
+     "stroke": "#d4af6a",
+     "strokeWidth": 1.1375,
+     "opacity": 100,
+     "kind": "path",
+     "d": "M2.3 2.8 L11.4 2.8 L11.4 11.4 L2.3 11.4 Z M2.3 5.7 L11.4 5.7 M4.6 1.7 L4.6 4 M9.1 1.7 L9.1 4",
+     "strokeCap": "round",
+     "strokeJoin": "round"
+    },
+    {
+     "id": "pc_7",
+     "name": "details 1",
+     "kind": "text",
+     "x": -364,
+     "y": 69,
+     "w": 137,
+     "h": 16,
+     "rotation": 0,
+     "fill": "#f4efe3",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "opacity": 100,
+     "text": "Tours daily from April",
+     "lines": [
+      "Tours daily from April"
+     ],
+     "wrapW": 372,
+     "fontSize": 13,
+     "fontWeight": 600,
+     "fontFamily": "Lora"
+    }
+   ],
+   "page": {
+    "w": 851,
+    "h": 315,
+    "presetId": "fbcover"
+   },
+   "judge": {
+    "hierarchy": 8,
+    "layout": 7,
+    "typography": 8,
+    "color": 9,
+    "briefFit": 9,
+    "polish": 8,
+    "overall": 8,
+    "critique": "The design is clean and professional. The primary issue is the awkward cropping of the palm tree on the right, which feels slightly cramped against the edge of the frame.",
+    "model": "gemini-3.1-flash-lite",
+    "score": 80
+   }
+  }
+ ]
+}

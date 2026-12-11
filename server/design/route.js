@@ -9,6 +9,9 @@
 //   { mode: "repair",   history, issues }            // gate problems (text)
 //   { mode: "repair",   history, error: { kind, message, line? } }
 //   { mode: "critique", history, image: { mimeType: "image/png"|"image/jpeg", data }, focus? }
+//   { mode: "blueprint", brief, page: { w, h, presetId?, name? } }
+//     (Creative Engine v2: ONE cheap call → { blueprint | null, model, usage } — the
+//      client's engine builds the design; provider may also be "groq" here)
 //   { mode: "edit", program, instruction, page: { w, h }, changes?, selection?, image? }
 //     (a follow-up on a Studio design: the program behind the canvas + the request;
 //      `changes` = the user's hand edits, `image` = the current canvas, Claude only;
@@ -32,7 +35,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import { claudeConfig } from "../claude.js";
-import { claudeSpentToday, hasClaudeKey, hasGeminiKey, hasNvidiaKey, hasOpenAIKey, recordClaudeSpend } from "../brain.js";
+import { claudeSpentToday, hasClaudeKey, hasGeminiKey, hasGroqKey, hasNvidiaKey, hasOpenAIKey, recordClaudeSpend } from "../brain.js";
+import { directBlueprint } from "./creative-director.js";
 import { designCallOther } from "./providers.js";
 import { designSystem } from "./prompt.js";
 import { designCall } from "./claude-design.js";
@@ -128,8 +132,17 @@ export function validHistory(h) {
 /** Validate a request; returns null when OK, else a short reason. */
 export const DESIGN_PROVIDERS = ["claude", "gemini", "openai", "nvidia"];
 
+export const BLUEPRINT_PROVIDERS = [...DESIGN_PROVIDERS, "groq"];
+
 export function validateDesignPayload(p) {
   if (!isObj(p)) return "body must be an object";
+  if (p.mode === "blueprint") {
+    if (p.provider !== undefined && !BLUEPRINT_PROVIDERS.includes(p.provider)) return "provider must be claude, gemini, openai, nvidia or groq";
+    if (!str(p.brief, DESIGN_LIMITS.brief)) return `brief must be 1–${DESIGN_LIMITS.brief} chars`;
+    const pg = p.page;
+    if (!isObj(pg) || !Number.isFinite(pg.w) || !Number.isFinite(pg.h) || pg.w < 50 || pg.h < 50 || pg.w > 10000 || pg.h > 10000) return "page needs w and h (50–10000)";
+    return null;
+  }
   if (p.provider !== undefined && !DESIGN_PROVIDERS.includes(p.provider)) return "provider must be claude, gemini, openai or nvidia";
   if (p.mode === "critique" && !looks(p.provider)) return "critique is Claude / Orion Pro only";
   if (!optStr(p.readout, DESIGN_LIMITS.readout)) return `readout must be ≤ ${DESIGN_LIMITS.readout} chars`;
@@ -164,7 +177,7 @@ export function validateDesignPayload(p) {
     if (!optStr(p.focus, DESIGN_LIMITS.instruction)) return `focus must be ≤ ${DESIGN_LIMITS.instruction} chars`;
     return null;
   }
-  return "mode must be generate, edit, repair or critique";
+  return "mode must be generate, blueprint, edit, repair or critique";
 }
 
 /** Handle one /api/design request. Never throws. */
@@ -172,11 +185,28 @@ export async function handleDesign(payload, { signal } = {}) {
   const bad = validateDesignPayload(payload);
   if (bad) return { status: 422, body: { error: bad, code: "VALIDATION_ERROR" } };
   const provider = payload.provider ?? "claude";
-  const hasKey = provider === "claude" ? hasClaudeKey() : provider === "gemini" ? hasGeminiKey() : provider === "nvidia" ? hasNvidiaKey() : hasOpenAIKey();
+  const hasKey = provider === "claude" ? hasClaudeKey() : provider === "gemini" ? hasGeminiKey() : provider === "nvidia" ? hasNvidiaKey() : provider === "groq" ? hasGroqKey() : hasOpenAIKey();
   if (!hasKey) return { status: 503, body: { error: `Jimoo Studio has no ${provider} key on the server`, code: "NO_CLAUDE" } };
   const cfg = claudeConfig();
   if (provider === "claude" && cfg.dailyBudgetUsd > 0 && claudeSpentToday() >= cfg.dailyBudgetUsd) {
     return { status: 429, body: { error: `daily Claude spend cap of $${cfg.dailyBudgetUsd} reached`, code: "BUDGET" } };
+  }
+
+  if (payload.mode === "blueprint") {
+    try {
+      const pg = payload.page;
+      const r = await directBlueprint(provider, {
+        brief: payload.brief.trim(),
+        page: { w: Math.round(pg.w), h: Math.round(pg.h), name: typeof pg.name === "string" ? pg.name.slice(0, 60) : undefined },
+        signal, client: provider === "claude" ? claude() : undefined,
+      });
+      if (provider === "claude") recordClaudeSpend({ in: r.usage.in, out: r.usage.out, costUsd: r.costUsd });
+      return { status: 200, body: { blueprint: r.blueprint, attempts: r.attempts, usage: { in: r.usage.in, out: r.usage.out, costUsd: Math.round(r.costUsd * 1e5) / 1e5 }, model: r.model, provider } };
+    } catch (e) {
+      if (provider !== "claude" && e?.status === 429) return { status: 429, body: { error: `${provider} is busy (rate limit)`, code: "UPSTREAM" } };
+      if (e instanceof Anthropic.APIUserAbortError || e?.name === "AbortError") return { status: 504, body: { error: "design request cancelled or timed out", code: "TIMEOUT" } };
+      return { status: 502, body: { error: "creative director call failed", code: "UPSTREAM" } };
+    }
   }
 
   let messages;

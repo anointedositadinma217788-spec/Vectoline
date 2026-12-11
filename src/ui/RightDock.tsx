@@ -517,6 +517,7 @@ function JimooPanel({ count, err }: { count: number; err: string }) {
             result = await runStudio({
               brief: text,
               provider: brain,
+              engine: setting("jimoo.engine"),
               page: studioPage,
               signal: ctrl.signal,
               ...(editing ? { base: {

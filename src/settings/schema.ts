@@ -65,6 +65,7 @@ export const DEFAULTS = {
   "photos.placement": "behind" as "behind" | "top",
   "photos.bgQuality": "auto" as "auto" | "best" | "fast",
   "jimoo.studio": true,
+  "jimoo.engine": "studio" as "v2" | "studio",
   "advanced.perfMeter": false,
 };
 
@@ -147,6 +148,8 @@ export const SETTINGS: SettingDef[] = [
     options: [{ value: "behind", label: "Behind text" }, { value: "top", label: "On top" }] },
   // --------------------------------------------------------------- jimoo --
   { key: "jimoo.studio", section: "jimoo", type: "toggle", label: "Jimoo Studio (beta)", help: "Design new pages by writing code (Orion 2.0m Pro, Pro and 1.5m). Slower but far better results.", keywords: "ai code program quality orion pro claude gemini openai beta" },
+  { key: "jimoo.engine", section: "jimoo", type: "choice", label: "Design engine", help: "Creative Engine v2: Jimoo directs, Vectorline's layout engine explores dozens of layouts and keeps the best (fast, one small AI call). Studio: the AI writes the whole design as code.", keywords: "creative engine v2 blueprint layout search studio code",
+    options: [{ value: "v2", label: "Creative Engine v2" }, { value: "studio", label: "Studio (code)" }] },
   { key: "advanced.perfMeter", section: "advanced", type: "toggle", label: "Show performance meter", help: "A small corner readout: frame times, input lag and re-renders of the last drag, resize or rotate.", keywords: "fps speed lag debug frames" },
   { key: "photos.bgQuality", section: "photos", type: "choice", label: "Background remover",
     help: "Runs on your device; nothing is uploaded. Best (115 MB, one-time) cuts out anything — people, products, food, animals; quickest with a good GPU. Fast (13–26 MB) is only made for people. Auto uses Best on computers and Fast on phones.",

@@ -20,6 +20,7 @@ import { loadTemplateFonts } from "../../canvas/templates/prepare";
 import { handChanges, keptEditIssues, type HandChanges } from "./diff";
 import { readout, tidyIssues } from "./readout";
 import { formatIssues } from "../../design/gate";
+import { engineSupports, type EngineResult } from "../../design/creative/engine";
 
 export type StudioStage = "reading" | "editing" | "designing" | "checking" | "fixing" | "polishing";
 export type StudioFailureKind = "no-claude" | "budget" | "refusal" | "network" | "cancelled" | "failed";
@@ -66,6 +67,10 @@ export interface StudioOptions {
   tidy?: boolean;
   /** object id tag for this turn's runs (default random; an edit keeps the base's) */
   runTag?: string;
+  /** "v2" = Creative Engine v2 for new designs (one director call + the
+   *  native layout engine); falls back to the Studio loop when it can't
+   *  design the page. Default "studio". Edits always use Studio. */
+  engine?: "v2" | "studio";
   /** a follow-up EDIT of the Studio design on the canvas: `brief` is the
    *  user's request, `program`/`tag` the run behind the canvas */
   base?: StudioEditBase;
@@ -103,6 +108,8 @@ export interface StudioSuccess {
   unchanged?: boolean;
   /** how many hand edits were sent to the model */
   handEdits?: number;
+  /** made by Creative Engine v2 (the run's log: seed, lineage, candidates) */
+  engine?: { version: string; family: string; score: number; evaluated: number; passed: number; seed: number; ms: number; director: string };
 }
 
 export interface StudioFailure {
@@ -191,6 +198,14 @@ async function defaultRender(objects: VecObject[], page: StudioPage): Promise<St
 }
 
 /** Run one Jimoo Studio turn. Never throws. */
+/** layout families shown lately (v2 avoids repeating the last ones) */
+const recentBuckets: string[] = [];
+const V2_WORDS: Record<string, string> = {
+  asymmetric: "an asymmetric split", editorial: "an editorial layout", overlap: "a layered photo layout",
+  typeled: "a type-led layout", diagonal: "a diagonal layout", modular: "a modular grid",
+};
+const v2Reply = (family: string) => `Here's ${V2_WORDS[family] ?? "a design"} — I explored dozens of options and kept the strongest.`;
+
 export async function runStudio(opts: StudioOptions): Promise<StudioResult> {
   const { brief, page, signal } = opts;
   const deps = opts.deps ?? {};
@@ -276,6 +291,57 @@ export async function runStudio(opts: StudioOptions): Promise<StudioResult> {
   const errorFor = (e: ProgramError) => ({ kind: e.kind.slice(0, 40), message: (e.message || "error").slice(0, 2000), ...(Number.isInteger(e.line) ? { line: e.line } : {}) });
   const money = () => Math.round(costUsd * 1e5) / 1e5;
 
+  // ---- Creative Engine v2 (docs/Jimoo_Creative_Engine_v2_Architecture.pdf):
+  // the model directs (a Blueprint), the engine constructs, scores and compiles.
+  // null = the engine couldn't design this page: the Studio loop takes over.
+  const creativeV2 = async (): Promise<StudioSuccess | null> => {
+    stage("reading");
+    let director: unknown;
+    let directorModel = "offline";
+    try {
+      const f = deps.fetch ?? globalThis.fetch;
+      const res = await f(endpoint, {
+        method: "POST", headers: { "Content-Type": "application/json" }, signal,
+        body: JSON.stringify({ mode: "blueprint", ...(provider !== "claude" ? { provider } : {}), brief, page: { w: page.w, h: page.h, ...(page.presetId ? { presetId: page.presetId } : {}), ...(page.name ? { name: page.name } : {}) } }),
+      });
+      const d = await res.json().catch(() => null) as { blueprint?: unknown; usage?: { costUsd?: number }; model?: string } | null;
+      if (res.ok && d) {
+        calls++;
+        const c = Number(d.usage?.costUsd);
+        if (Number.isFinite(c) && c > 0) costUsd += c;
+        if (d.blueprint) { director = d.blueprint; directorModel = typeof d.model === "string" ? d.model : provider; }
+      }
+    } catch {
+      // no director (offline, no key, busy): the engine reads the brief itself
+    }
+    checkAbort();
+    stage("designing");
+    let r: EngineResult;
+    try {
+      const { createDesign } = await import("../../design/creative/engine");
+      r = await createDesign({
+        brief, page: { w: page.w, h: page.h, ...(page.presetId ? { presetId: page.presetId } : {}) }, director, recent: recentBuckets.slice(-4), yieldMs: 40,
+        loadFonts: (faces) => abortable(loadFonts(faces.map((f) => ({ kind: "text", fontFamily: f.family, fontWeight: f.weight, text: "a", lines: ["a"] }) as unknown as VecObject)), signal),
+      });
+    } catch (e) {
+      if (e instanceof StudioError) throw e;
+      return null;
+    }
+    checkAbort();
+    if (!r.ok) return null;
+    stage("checking");
+    const run = await measured(r.program);
+    if (!run.ok || studioCheck(run.objects, page).count > 0) return null;
+    recentBuckets.push(`${r.genome.family}:${r.genome.variant}`);
+    if (recentBuckets.length > 8) recentBuckets.shift();
+    show(run.objects, r.program, true);
+    return {
+      ok: true, reply: v2Reply(r.genome.family), program: r.program, objects: run.objects, costUsd: money(), calls,
+      passed: true, issues: 0, revised: false, runTag, model: directorModel,
+      engine: { version: r.log.engine, family: r.genome.family, score: r.score, evaluated: r.log.evaluated, passed: r.log.passed, seed: r.log.seed, ms: r.log.ms, director: directorModel },
+    };
+  };
+
   const sameProgram = (a: string, b: string) => a.replace(/\s+/g, "") === b.replace(/\s+/g, "");
   let hand: HandChanges | null = null;
   /** the brains that look at a render (Gemini's vision edits measured worse, 2026-11-05) */
@@ -312,6 +378,10 @@ export async function runStudio(opts: StudioOptions): Promise<StudioResult> {
         };
       }
     } else {
+      if (opts.engine === "v2" && engineSupports(page)) {
+        const v2 = await creativeV2();
+        if (v2) return v2;
+      }
       // ---- generate + repair loop
       stage("designing");
       r = await call({ mode: "generate", ...(provider !== "claude" ? { provider } : {}), brief, page: { w: page.w, h: page.h, ...(page.presetId ? { presetId: page.presetId } : {}), ...(page.name ? { name: page.name } : {}) } });
