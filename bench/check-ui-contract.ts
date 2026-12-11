@@ -157,5 +157,20 @@ check("Jimoo composer flows only while busy", cv.length > 0 && (await readFile(j
   check("no cyan left in the mascot", !/#(14e6f8|1fe6f8|7ff6ff|34dcef|05cde2)/i.test(bot + (await readFile(join(ROOT, "ui/jimoo/JimooCore.tsx"), "utf8"))));
 }
 
+// ---- Prism Lab atoms: every control speaks the same language
+{
+  const lab = await readFile(join(ROOT, "ui/brand/prismlab.css"), "utf8");
+  const uiTsx = files.filter((f) => f.endsWith(".tsx") && !f.endsWith("PrismColor.tsx") && !f.endsWith("PrismSelect.tsx"));
+  const src = (await Promise.all(uiTsx.map((f) => readFile(f, "utf8")))).join("\n");
+  check("no native colour inputs (the OS dialog can't be styled)", !/<input[^>]*type="color"/s.test(src));
+  check("no native <select> (its open list can't be styled)", !/<select\b/.test(src));
+  check("colour picker keeps the native event contract", /onChange\(\{ target: \{ value: v \} \}\)/.test(await readFile(join(ROOT, "ui/PrismColor.tsx"), "utf8")));
+  check("colour picker + dropdown are canvas UI (data-ui)", (await readFile(join(ROOT, "ui/PrismColor.tsx"), "utf8")).includes("data-ui=\"\"") && (await readFile(join(ROOT, "ui/PrismSelect.tsx"), "utf8")).includes("data-ui=\"\""));
+  check("primary actions + the AI cut-out share the Prism Edge", /\.vl-btn\.primary,\n\.ds-bg-btn,\n\.jm-btn\.primary \{[\s\S]*?var\(--spectrum\) border-box/.test(lab));
+  check("sliders fill with the spectrum up to --fill", /::-webkit-slider-runnable-track \{[\s\S]*?var\(--fill, 0%\)[\s\S]*?var\(--vl-spectrum-x\)/.test(lab));
+  check("every range input sets its fill", (src.match(/type="range"/g) ?? []).length === (src.match(/style=\{rangeFill\(/g) ?? []).length);
+  check("popovers + dialogs fall back to solid without transparency", /prefers-reduced-transparency[\s\S]*?\.ps-pop, \.pc-pop \{ background: var\(--glass-solid\)/.test(lab));
+}
+
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASS");
 if (fails) process.exit(1);

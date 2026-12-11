@@ -16,6 +16,7 @@ import {
 import { loadBase, renderPreview, scaled, turned, adjustCanvas, PREVIEW_MAX } from "../imageedit/render";
 import { applyImageEdit, closeImageEditor, useImageEditor } from "../imageedit/store";
 import "./imageeditor.css";
+import { rangeFill } from "./rangeFill";
 
 type Tab = "crop" | "adjust" | "cutout";
 
@@ -295,7 +296,7 @@ function ImageEditor({ id, openedSrc, initialTab }: { id: string; openedSrc: str
                 {SLIDERS.map((s) => (
                   <label key={s.key} className="ie-slider" onDoubleClick={() => setAdj(s.key, 0)} title="Double-click to reset">
                     <span className="ie-slider-top"><span>{s.label}</span><b>{edit.adjust[s.key] > 0 && s.min < 0 ? "+" : ""}{edit.adjust[s.key]}</b></span>
-                    <input type="range" min={s.min} max={s.max} step={1} value={edit.adjust[s.key]} onChange={(e) => setAdj(s.key, Number(e.target.value))} />
+                    <input type="range" min={s.min} max={s.max} step={1} value={edit.adjust[s.key]} style={rangeFill(edit.adjust[s.key], s.min, s.max)} onChange={(e) => setAdj(s.key, Number(e.target.value))} />
                   </label>
                 ))}
               </>

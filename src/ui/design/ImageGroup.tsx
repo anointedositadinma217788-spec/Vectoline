@@ -6,6 +6,7 @@ import { SliderRow, usePickerCheckpoint } from "./rows";
 import { useBgRemoval, type BgJob } from "../../bgremove/store";
 import { cancelBackgroundRemoval, removeBackgrounds, warmUp } from "../../bgremove/run";
 import { openImageEditor } from "../../imageedit/store";
+import PrismColorInput from "../PrismColor";
 
 const STAGE_LABEL: Record<BgJob["stage"], string> = {
   prepare: "Reading photo…",
@@ -118,8 +119,7 @@ function OverlayControls({ o }: { o: ImageObj }) {
           {ov ? "On" : "Off"}
         </button>
         {ov && (
-          <input
-            type="color"
+          <PrismColorInput
             className="ds-native"
             value={cur.color}
             disabled={o.locked}

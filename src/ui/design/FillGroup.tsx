@@ -3,6 +3,8 @@ import { SliderRow, usePickerCheckpoint } from "./rows";
 import { isGradient, type VecObject } from "../../canvas/types";
 import { useDoc } from "../../store/doc";
 import ColorField from "../ColorField";
+import PrismColorInput from "../PrismColor";
+import { rangeFill } from "../rangeFill";
 
 const QUICK = ["#0a0a0a", "#111214", "#f4f4f4", "#00f0ff", "#7c3aed", "#22c55e", "#eab308", "#ff4d4d"];
 const HEX6 = /^#[0-9a-f]{6}$/i;
@@ -107,9 +109,8 @@ export default function FillGroup({ o }: { o: VecObject }) {
             patch({ fill: "transparent" });
           }}
         />
-        <input
+        <PrismColorInput
           className="ds-native"
-          type="color"
           value={hex}
           onPointerDown={picker.arm}
           onFocus={picker.arm}
@@ -135,16 +136,16 @@ export default function FillGroup({ o }: { o: VecObject }) {
       <div className="ds-gradient-colors">
         <label title="First gradient color">
           <span>Start</span>
-          <input type="color" value={gradientFrom} onChange={(e) => setGradientFrom(e.target.value)} aria-label="Gradient start color" />
+          <PrismColorInput value={gradientFrom} onChange={(e) => setGradientFrom(e.target.value)} aria-label="Gradient start color" />
         </label>
         <label title="Last gradient color">
           <span>End</span>
-          <input type="color" value={gradientTo} onChange={(e) => setGradientTo(e.target.value)} aria-label="Gradient end color" />
+          <PrismColorInput value={gradientTo} onChange={(e) => setGradientTo(e.target.value)} aria-label="Gradient end color" />
         </label>
       </div>
       <div className="ds-row">
         <span className="ds-label">Angle</span>
-        <input type="range" className="ds-slider" min={0} max={359} value={gradientAngle} onChange={(e) => setGradientAngle(Number(e.target.value))} aria-label="Gradient angle" />
+        <input type="range" className="ds-slider" min={0} max={359} value={gradientAngle} style={rangeFill(gradientAngle, 0, 359)} onChange={(e) => setGradientAngle(Number(e.target.value))} aria-label="Gradient angle" />
         <span className="ds-angle-value">{gradientAngle}°</span>
       </div>
       <button className="ds-chip-btn ds-gradient-apply" onClick={commitGradient}>

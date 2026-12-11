@@ -54,6 +54,8 @@ import { CANVAS_CMD_EVENT, type CanvasCmd } from "./canvasCommands";
 import TouchActions from "./TouchActions";
 import ZoomPill from "./ZoomPill";
 import HistoryPill from "./HistoryPill";
+import PrismColorInput from "./PrismColor";
+import PrismSelect from "./PrismSelect";
 
 const GRID = 24;
 
@@ -5246,8 +5248,7 @@ export default function CanvasViewport() {
             onDoubleClick={(e) => e.stopPropagation()}
           >
             <span className="vl-span-tag">{editSel.end - editSel.start === 1 ? "1 letter" : `${editSel.end - editSel.start} letters`}</span>
-            <input
-              type="color"
+            <PrismColorInput
               aria-label="Letter color"
               title="Letter color"
               value={hex}
@@ -5259,7 +5260,7 @@ export default function CanvasViewport() {
               onChange={(f) => applyStyleToSel({ fontFamily: f, fontWeight: nearestWeight(f, cur.fontWeight) })}
               onClose={() => editAreaRef.current?.focus()}
             />
-            <select
+            <PrismSelect
               aria-label="Letter weight"
               title="Letter weight"
               value={nearestWeight(cur.fontFamily, cur.fontWeight)}
@@ -5268,7 +5269,7 @@ export default function CanvasViewport() {
               {fontWeights(cur.fontFamily).map((w) => (
                 <option key={w} value={w}>{w}</option>
               ))}
-            </select>
+            </PrismSelect>
             <div className="vl-span-size" role="group" aria-label="Letter size">
               <button type="button" title="Smaller" aria-label="Smaller" onClick={() => setSize(cur.fontSize - step)}>−</button>
               <input

@@ -8,6 +8,9 @@ import { fetchProviders, setServerProvider, bustHealthCache, type ProvidersInfo 
 import { getStoredProvider, storeProvider, MODELS, type ProviderChoice } from "../../ai/provider-settings";
 import { storageUsage } from "../../store/appStorage";
 import { clearCache, formatSize } from "../../store/cleanup";
+import PrismColorInput from "../PrismColor";
+import { rangeFill } from "../rangeFill";
+import PrismSelect from "../PrismSelect";
 
 const ICONS: Record<SectionId, typeof Palette> = {
   appearance: Palette, canvas: Grid3x3, tools: Brush, text: Type, snapping: Magnet,
@@ -34,7 +37,7 @@ function NumberControl({ def, value, onChange }: { def: Extract<SettingDef, { ty
   return (
     <div className="st-num">
       <input
-        type="range" min={def.min} max={def.max} step={def.step} value={value}
+        type="range" min={def.min} max={def.max} step={def.step} value={value} style={rangeFill(value, def.min, def.max)}
         aria-label={def.label}
         onChange={(e) => onChange(Number(e.target.value))}
       />
@@ -59,9 +62,9 @@ function NumberControl({ def, value, onChange }: { def: Extract<SettingDef, { ty
 function ChoiceControl({ def, value, onChange }: { def: Extract<SettingDef, { type: "choice" }>; value: string; onChange: (v: string) => void }) {
   if (def.options.length > 4) {
     return (
-      <select className="st-select" value={value} aria-label={def.label} onChange={(e) => onChange(e.target.value)}>
+      <PrismSelect className="st-select" value={value} aria-label={def.label} onChange={(e) => onChange(e.target.value)}>
         {def.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
+      </PrismSelect>
     );
   }
   return (
@@ -86,8 +89,7 @@ function ColorControl({ def, value, onChange }: { def: Extract<SettingDef, { typ
       {def.presets?.map((c) => (
         <button key={c} className={`st-dot${value === c ? " active" : ""}`} style={{ background: c }} title={c} aria-label={`Use ${c}`} onClick={() => onChange(c)} />
       ))}
-      <input
-        type="color" className="st-native" value={/^#[0-9a-f]{6}$/i.test(shown) ? shown : "#7955e7"}
+      <PrismColorInput className="st-native" value={/^#[0-9a-f]{6}$/i.test(shown) ? shown : "#7955e7"}
         aria-label={`${def.label}: custom colour`}
         onChange={(e) => onChange(e.target.value)}
       />

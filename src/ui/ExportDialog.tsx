@@ -9,6 +9,7 @@ import {
   exportFileName,
   type RasterScale,
 } from "../canvas/export";
+import { rangeFill } from "./rangeFill";
 
 type Format = "png" | "jpeg" | "pdf" | "svg";
 
@@ -239,6 +240,7 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
               min={50}
               max={100}
               value={quality}
+              style={rangeFill(quality, 50, 100)}
               onChange={(e) => setQuality(Number(e.target.value))}
               aria-label="JPEG quality"
             />

@@ -43,6 +43,7 @@ import { useDoc } from "../../store/doc";
 import { text as makeText, rect as makeRect, ellipse as makeEllipse } from "../../canvas/templates/helpers";
 import { useCommitCounter } from "../PerfMeter";
 import { useLiveOffset } from "../../canvas/gesture";
+import PrismSelect from "../PrismSelect";
 
 const KIND_ICON: Record<string, LucideIcon> = {
   rect: Box,
@@ -184,7 +185,7 @@ function TextBasic({ o }: { o: Extract<VecObject, { kind: "text" }> }) {
       {/* the weights this font actually ships (1–9 depending on the font) */}
       <div className="ds-row">
         <span className="ds-label">Weight</span>
-        <select
+        <PrismSelect
           className="ds-text"
           value={nearestWeight(o.fontFamily, o.fontWeight)}
           aria-label="Font weight"
@@ -197,7 +198,7 @@ function TextBasic({ o }: { o: Extract<VecObject, { kind: "text" }> }) {
           {fontWeights(o.fontFamily).map((w) => (
             <option key={w} value={w}>{WEIGHT_NAMES[w] ? `${WEIGHT_NAMES[w]} · ${w}` : w}</option>
           ))}
-        </select>
+        </PrismSelect>
       </div>
       {!pathText && (
         <Segmented<TextAlign>

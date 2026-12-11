@@ -1,6 +1,7 @@
 import { useDoc } from "../../store/doc";
 import { SHADOW_OPACITY, type VecObject } from "../../canvas/types";
 import { SliderRow, usePickerCheckpoint } from "./rows";
+import PrismColorInput from "../PrismColor";
 
 /** Non-destructive drop shadow (feDropShadow). Toggle + offsets + blur.
  *  One history step per gesture (SliderRow checkpoints on first change). */
@@ -38,8 +39,7 @@ export default function ShadowGroup({ o }: { o: VecObject }) {
           {sh ? "On" : "Off"}
         </button>
         {sh && (
-          <input
-            type="color"
+          <PrismColorInput
             className="ds-native"
             value={cur.color}
             onPointerDown={picker.arm}

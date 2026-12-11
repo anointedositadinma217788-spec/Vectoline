@@ -2,6 +2,7 @@ import { NumRow, Segmented, SliderRow, usePickerCheckpoint } from "./rows";
 import { cleanDash, strokeStyle, type StrokeCap, type StrokeJoin, type VecObject } from "../../canvas/types";
 import { useDoc } from "../../store/doc";
 import ColorField from "../ColorField";
+import PrismColorInput from "../PrismColor";
 
 const QUICK = ["#00f0ff", "#7c3aed", "#f4f4f4", "#111214", "#22c55e", "#eab308", "#ff4d4d"];
 const HEX6 = /^#[0-9a-f]{6}$/i;
@@ -101,9 +102,8 @@ export default function StrokeGroup({ o }: { o: VecObject }) {
                 patch({ stroke: v.toLowerCase() });
               }}
             />
-            <input
+            <PrismColorInput
               className="ds-native"
-              type="color"
               value={hex}
               onPointerDown={picker.arm}
               onFocus={picker.arm}

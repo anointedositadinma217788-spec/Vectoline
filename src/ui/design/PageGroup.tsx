@@ -7,6 +7,7 @@ import { useDoc } from "../../store/doc";
 import { pageBorder, pageFill } from "../../canvas/pagePaint";
 import ColorField from "../ColorField";
 import { NumRow, usePickerCheckpoint } from "./rows";
+import PrismColorInput from "../PrismColor";
 
 const SWATCHES = ["#ffffff", "#f7f4ee", "#111214", "#0b2545", "#00f0ff", "#7c3aed", "#e4572e", "#ffe14d", "#2f6b4f", "#fbf0f2"];
 
@@ -48,9 +49,8 @@ export default function PageGroup() {
           ariaLabel="Page background: hex or name"
           onCommit={(v) => !same(bg, v) && commit({ fill: v })}
         />
-        <input
+        <PrismColorInput
           className="ds-native"
-          type="color"
           value={bg}
           onPointerDown={bgPicker.arm}
           onFocus={bgPicker.arm}
@@ -75,9 +75,8 @@ export default function PageGroup() {
           onCommit={(v) => !(border && same(border.color, v)) && commit({ stroke: v })}
           onNone={() => border && commit({ stroke: "none" })}
         />
-        <input
+        <PrismColorInput
           className="ds-native"
-          type="color"
           value={border ? border.color : "#111214"}
           onPointerDown={borderPicker.arm}
           onFocus={borderPicker.arm}

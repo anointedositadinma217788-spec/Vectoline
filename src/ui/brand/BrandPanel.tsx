@@ -9,6 +9,8 @@ import { TYPE_PAIRS, pickPalette, type Palette } from "../../layout/tokens";
 import { useDoc } from "../../store/doc";
 import { readComposition } from "../../layout/compose";
 import ColorField from "../ColorField";
+import PrismColorInput from "../PrismColor";
+import PrismSelect from "../PrismSelect";
 
 const ROLES: { key: keyof Omit<Palette, "mood" | "accent2">; label: string; hint: string }[] = [
   { key: "ground", label: "Background", hint: "page background" },
@@ -84,8 +86,7 @@ function Editor({ draft, onClose }: { draft: Draft; onClose: () => void }) {
       {ROLES.map((r) => (
         <div className="ds-row" key={r.key}>
           <span className="ds-label" title={r.hint}>{r.label}</span>
-          <input
-            type="color"
+          <PrismColorInput
             value={HEX.test(d.palette[r.key]) ? d.palette[r.key].toLowerCase() : "#000000"}
             onChange={(e) => setColor(r.key, e.target.value)}
             aria-label={`${r.label} colour`}
@@ -101,7 +102,7 @@ function Editor({ draft, onClose }: { draft: Draft; onClose: () => void }) {
       ))}
       <div className="ds-row">
         <span className="ds-label">Type</span>
-        <select
+        <PrismSelect
           className="ds-text"
           value={d.type}
           onChange={(e) => setD((v) => ({ ...v, type: e.target.value }))}
@@ -112,7 +113,7 @@ function Editor({ draft, onClose }: { draft: Draft; onClose: () => void }) {
               {k} — {t.display}
             </option>
           ))}
-        </select>
+        </PrismSelect>
       </div>
       <div className="ds-row">
         <span className="ds-label">Voice</span>

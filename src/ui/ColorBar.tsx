@@ -7,6 +7,8 @@ import ColorField, { useColorNames } from "./ColorField";
 import { nearestName, type ColorName } from "../color/names";
 import { useShallow } from "zustand/react/shallow";
 import { useCommitCounter } from "./PerfMeter";
+import PrismColorInput from "./PrismColor";
+import { rangeFill } from "./rangeFill";
 
 /** "Sage · #9caf88" (or "≈ Sage · #9db089"): swatches read as colours, not codes. */
 function colorLabel(list: ColorName[] | null, hex: string): string {
@@ -210,8 +212,7 @@ export default function ColorBar() {
         onNone={effTarget === "stroke" ? noOutline : undefined}
         onTransparent={() => paint("transparent")}
       />
-      <input
-        type="color"
+      <PrismColorInput
         className="vl-cb-picker"
         title="Pick any colour"
         value={pickerValue}
@@ -241,6 +242,7 @@ export default function ColorBar() {
         <input
           type="range" min={0} max={100}
           value={selOpacity === -1 ? opAvg : selOpacity}
+          style={rangeFill(selOpacity === -1 ? opAvg : selOpacity, 0, 100)}
           onPointerDown={() => {
             armRef.current.op = true;
           }}

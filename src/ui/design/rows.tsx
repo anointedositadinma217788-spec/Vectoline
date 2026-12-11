@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
 import { useDoc } from "../../store/doc";
+import { rangeFill } from "../rangeFill";
 
 /** Commit-on-blur/Enter number row. Empty/Esc cancels (no no-op history). */
 export function NumRow(props: {
@@ -80,6 +81,7 @@ export function SliderRow(props: {
         max={props.max}
         step={props.step ?? 1}
         value={props.value}
+        style={rangeFill(props.value, props.min, props.max)}
         onPointerDown={() => {
           armed.current = true;
         }}
