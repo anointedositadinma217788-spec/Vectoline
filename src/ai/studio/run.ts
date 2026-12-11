@@ -378,7 +378,7 @@ export async function runStudio(opts: StudioOptions): Promise<StudioResult> {
         };
       }
     } else {
-      if (opts.engine === "v2" && engineSupports(page)) {
+      if (opts.engine === "v2" && engineSupports(page, brief)) {
         const v2 = await creativeV2();
         if (v2) return v2;
       }

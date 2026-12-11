@@ -60,7 +60,7 @@ check("director: shape error on a missing headline", server.blueprintShapeError(
 check("route: blueprint mode validates", validateDesignPayload({ mode: "blueprint", brief: "x", page: { w: 600, h: 800 } }) === null
   && validateDesignPayload({ mode: "blueprint", provider: "groq", brief: "x", page: { w: 600, h: 800 } }) === null
   && validateDesignPayload({ mode: "blueprint", brief: "", page: { w: 600, h: 800 } }) !== null);
-check("engine: logos and cards stay on Studio", !engineSupports({ w: 1200, h: 1200, presetId: "logo" }) && !engineSupports({ w: 336, h: 192, presetId: "bizcard" }) && engineSupports({ w: 1080, h: 1080, presetId: "sq" }));
+check("engine: logos and cards stay on Studio", !engineSupports({ w: 1080, h: 1080, presetId: "sq" }, "Design a logo for Omi Academy") && !engineSupports({ w: 630, h: 891 }, "business card for Priya") && !engineSupports({ w: 1200, h: 1200, presetId: "logo" }) && !engineSupports({ w: 336, h: 192, presetId: "bizcard" }) && engineSupports({ w: 1080, h: 1080, presetId: "sq" }));
 
 // ---------------------------------------------------------------- engine
 const CASES = [

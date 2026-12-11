@@ -31,8 +31,10 @@ export const ENGINE_VERSION = "2.0.0";
 export interface EnginePage { w: number; h: number; presetId?: string }
 
 /** Formats v2 designs (PDF §11: flyers, social, posters first). Logos and cards stay on Studio. */
-export function engineSupports(page: EnginePage): boolean {
+export function engineSupports(page: EnginePage, brief = ""): boolean {
   if (page.presetId === "logo" || page.presetId === "bizcard") return false;
+  // a logo / card asked for on any page is a mark, not a layout: Studio draws it
+  if (/\b(?:logo|logos|logotype|wordmark|monogram|emblem|business cards?|visiting cards?)\b/i.test(brief)) return false;
   if (Math.min(page.w, page.h) < 240) return false;
   const r = page.w / page.h;
   return r >= 0.45 && r <= 3;
