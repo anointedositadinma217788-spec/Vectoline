@@ -93,7 +93,7 @@ const prism = await readFile(join(ROOT, "ui/brand/prism.css"), "utf8");
 const app = await readFile(join(ROOT, "App.tsx"), "utf8");
 const skin = await readFile(join(ROOT, "ui/skin.css"), "utf8");
 check("prism.css loads before every other app sheet", app.indexOf('"./ui/brand/prism.css"') > -1 && app.indexOf('"./ui/brand/prism.css"') < app.indexOf('"./ui/settings/settings.css"'));
-check("skin.css still loads last", app.lastIndexOf('import "./ui/') === app.indexOf('import "./ui/skin.css"'));
+check("skin.css loads after every component sheet, prismlab.css last", app.lastIndexOf('import "./ui/') === app.indexOf('import "./ui/brand/prismlab.css"') && app.indexOf('import "./ui/skin.css"') > app.indexOf('import "./ui/phone/phone.css"'));
 for (const t of ["--vl-violet: #7955e7", "--vl-ink: #19191b", "--vl-porcelain: #f5f4f1", "--vl-focus: #4c2dbb", "--vl-radius-composer: 18px", "--vl-duration: 220ms"]) {
   check(`token ${t}`, prism.includes(t));
 }
@@ -119,10 +119,43 @@ check("history + zoom pills mounted in the canvas", cv.includes("<ZoomPill />") 
 check("zoom pill shows on every screen", !zoom.includes("if (!vp.coarse) return null"));
 check("liquid glass: no animation loop, no re-render per keystroke", !/requestAnimationFrame|useState/.test(liquid));
 check("rail flyouts never get a backdrop blur", !/@supports[^{]*\{\s*\.vl-flyout/.test(skin));
-check("canvas pills drop the backdrop blur", skin.includes(".vl-history-pill.vl-prism-glass, .vl-zoom-pill.vl-prism-glass {\n  -webkit-backdrop-filter: none; backdrop-filter: none;"));
+check("canvas pills are clear Prism Glass", hist.includes("vl-history-pill prism-glass") && zoom.includes("vl-zoom-pill prism-glass"));
 check("Liquid Glass edge is a masked pseudo-element (glass stays see-through)", /\.vl-liquid-glass::before \{[\s\S]*?mask-composite: exclude;/.test(prism));
 check("reduced transparency drops liquid pools", /prefers-reduced-transparency[\s\S]*\.vl-liquid \{ display: none; \}/.test(prism));
 check("Jimoo composer flows only while busy", cv.length > 0 && (await readFile(join(ROOT, "ui/jimoo/Composer.tsx"), "utf8")).includes("aria-busy={pending || undefined}"));
+
+// the canvas row must not grow to fit its content: a tall tool capsule once
+// pushed the colour + status bars off-screen at 100% browser zoom
+{
+  const last = skin.lastIndexOf('.vl-shell {\n  /* minmax(0, 1fr)');
+  const block = skin.slice(last, skin.indexOf("}", last + 40));
+  check("workspace canvas row is minmax(0, 1fr) (bottom bars stay on screen)", last > 0 && /grid-template-rows: 60px 52px minmax\(0, 1fr\) 50px 28px;/.test(block));
+  check("safe-area variant also uses minmax(0, 1fr)", skin.includes("calc(60px + env(safe-area-inset-top)) 52px minmax(0, 1fr) 50px"));
+  check("rail tightens on short windows", /@media \(max-height: 700px\)[\s\S]*?\.vl-rail > \.vl-slot > \.vl-tool \{ width: 40px; height: 38px;/.test(await readFile(join(ROOT, "ui/brand/prismlab.css"), "utf8")));
+}
+
+// ---- Prism Lab 2.0 (editor handoff v2.0)
+{
+  const lab = await readFile(join(ROOT, "ui/brand/prismlab.css"), "utf8");
+  const icons = await readFile(join(ROOT, "ui/toolIcons.tsx"), "utf8");
+  const toolIds = [...(await readFile(join(ROOT, "ui/toolGroups.ts"), "utf8")).matchAll(/\{ id: "(\w+)"/g)].map((m) => m[1]);
+  check("every rail tool has its own Vector Objects icon", toolIds.length > 15 && toolIds.every((id) => new RegExp(`\\n  ${id}: \\w+Icon,`).test(icons)));
+  check("tool icons are original SVG, not lucide", !icons.includes("lucide-react"));
+  const iconNames = [...icons.matchAll(/\n  \w+: (\w+Icon),/g)].map((m) => m[1]);
+  check("tool icons are distinct", new Set(iconNames).size === iconNames.length);
+  check("Focus iris is prismatic (six spectrum wedges)", /const IRIS = SPECTRUM\.map/.test(icons) && /SPECTRUM = \[V, O, C, R, Y, J\]/.test(icons));
+  check("light tokens: workspace #e4e3df, panel #faf9f7, ink #222226", /:root\[data-theme="light"\] \{[\s\S]*?--pl-workspace: #e4e3df;[\s\S]*?--pl-panel: #faf9f7;[\s\S]*?--pl-ink: #222226;/.test(lab));
+  check("dark tokens: workspace #151519, surface #202024, raised #303037", /--pl-workspace: #151519;[\s\S]*?--pl-surface: #202024;[\s\S]*?--pl-raised: #303037;/.test(lab));
+  check("graphite rail in both themes", /:root:not\(\[data-vp="phone"\]\) \.vl-rail \{[\s\S]*?var\(--pl-rail\)/.test(lab) && /--pl-rail: rgb\(37 37 45/.test(lab));
+  check("Prism Glass: solid fallback before blur", lab.indexOf(".prism-glass {") < lab.indexOf("@supports ((backdrop-filter"));
+  check("Prism Glass: reduced transparency drops the blur", /prefers-reduced-transparency[\s\S]*?\.prism-glass \{ background: var\(--glass-solid\); -webkit-backdrop-filter: none; backdrop-filter: none; \}/.test(lab));
+  check("rail flyouts never get a backdrop blur (Prism Lab)", !/\.vl-flyout[^{}]*\{[^}]*backdrop-filter:\s*blur/.test(lab));
+  check("halo levels 10 / 18 / 24 %", /--halo-hover:[^;]*\/ 10%/.test(lab) && /--halo-selected:[^;]*\/ 18%/.test(lab) && /--halo-ai:[^;]*\/ 24%/.test(lab));
+  const bot = await readFile(join(ROOT, "ui/jimoo/jimoo.css"), "utf8");
+  check("Jimoo: Porcelain + Obsidian materials follow the theme", /\.jm-bot \{[\s\S]*?--bot-shell-a: #ffffff;/.test(bot) && /:root\[data-theme="dark"\] \.jm-bot \{[\s\S]*?--bot-shell-a: #4b4b55;/.test(bot));
+  check("Jimoo: no looping glow at idle", !/^\.jm-bot-(halo|body|bulb-glow|floor|eyes|pupils) \{[^}]*animation:/m.test(bot));
+  check("no cyan left in the mascot", !/#(14e6f8|1fe6f8|7ff6ff|34dcef|05cde2)/i.test(bot + (await readFile(join(ROOT, "ui/jimoo/JimooCore.tsx"), "utf8"))));
+}
 
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASS");
 if (fails) process.exit(1);

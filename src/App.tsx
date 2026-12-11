@@ -15,6 +15,7 @@ import "./ui/photos/photos.css";
 import "./ui/home/home.css";
 import "./ui/phone/phone.css";
 import "./ui/skin.css";
+import "./ui/brand/prismlab.css";
 
 // Home and the editor are separate chunks: the last view is remembered, so a
 // visit needs only one of them. Settings is opened rarely.

@@ -37,6 +37,8 @@ export default function TopBar() {
   }, [savedAt]);
   const justSaved = savedAt > 0 && savedShownFor !== savedAt;
   const [menu, setMenu] = useState<Menu>(null);
+  // the size menu can open from the artboard chip (centre) or the File menu
+  const [atChip, setAtChip] = useState(false);
   // the template list loads when its menu first opens (own chunk)
   const templates = useTemplates(menu === "templates");
   const [showExport, setShowExport] = useState(false);
@@ -118,9 +120,9 @@ export default function TopBar() {
       ) : (
         <button
           className={`vl-wordmark-btn${menu ? " active" : ""}`}
-          onClick={() => setMenu(menu ? null : "file")}
+          onClick={() => { setAtChip(false); setMenu(menu ? null : "file"); }}
           aria-haspopup="menu"
-          aria-expanded={menu !== null}
+          aria-expanded={menu !== null && !atChip}
           aria-label="Vectorline file menu"
         >
           <Logo size={24} />
@@ -130,13 +132,31 @@ export default function TopBar() {
       <span className="vl-project" title={`${page.name} · ${page.w}×${page.h} · ${count} object${count === 1 ? "" : "s"}`}>
         <span className="vl-project-name">{title}</span>
         <span className="vl-project-sep" aria-hidden="true">/</span>
-        <span className="vl-project-state" role="status">{justSaved ? "Saved" : dirty ? "Saving…" : "All changes saved"}</span>
+        <span className={`vl-project-state${dirty && !justSaved ? " saving" : ""}`} role="status">{justSaved ? "Saved" : dirty ? "Saving…" : "All changes saved"}</span>
       </span>
+      {!phone && (
+        <button
+          type="button"
+          className={`vl-size-chip${menu === "size" && atChip ? " open" : ""}`}
+          onClick={() => {
+            if (menu === "size" && atChip) return close();
+            setAtChip(true);
+            openSize();
+          }}
+          aria-haspopup="menu"
+          aria-expanded={menu === "size" && atChip}
+          title="Canvas size"
+        >
+          {page.presetId !== "custom" && <span className="vl-size-chip-name">{page.name}</span>}
+          <span className="vl-size-chip-dim">{page.w} × {page.h} px</span>
+          <ChevronDown size={14} aria-hidden="true" />
+        </button>
+      )}
 
       {menu && (
         <>
           <div className="vl-menu-scrim" onClick={close} />
-          <div className="vl-menu" role="menu" aria-label="File menu">
+          <div className={`vl-menu${atChip && menu === "size" ? " at-chip" : ""}`} role="menu" aria-label={atChip && menu === "size" ? "Canvas size" : "File menu"}>
             {menu === "file" && (
               <>
                 <button className="vl-menu-item" role="menuitem" onClick={newBlank}>

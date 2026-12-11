@@ -51,11 +51,11 @@ check("prompt untouched when nothing is focused", focusPrompt(objs, ["gone"], "m
 {
   const src = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
   const groups = src("../src/ui/toolGroups.ts");
-  const icons = src("../src/ui/icons.tsx");
+  const icons = src("../src/ui/toolIcons.tsx");
   const vp = src("../src/ui/CanvasViewport.tsx");
   const dock = src("../src/ui/RightDock.tsx");
   const doc = src("../src/store/doc.ts");
-  check("toolbar has the Focus tool (G)", groups.includes('id: "focus"') && groups.includes('key: "G"') && icons.includes("focus: ScanEye"));
+  check("toolbar has the Focus tool (G)", groups.includes('id: "focus"') && groups.includes('key: "G"') && icons.includes("focus: FocusIcon"));
   check("G picks the tool", vp.includes('g: "focus"'));
   check("clicking an object pins it and opens the chat", vp.includes('st.tool === "focus"') && vp.includes("d.setAiFocus([target])") && vp.includes('d.setDockTab("jimoo")'));
   check("focused objects get a ring on the canvas", vp.includes("aiFocusNow.map("));

@@ -1,48 +1,6 @@
-import {
-  Circle,
-  Eraser,
-  Hexagon,
-  ImagePlus,
-  LayoutGrid,
-  LoaderPinwheel,
-  Magnet,
-  MousePointer2,
-  Pencil,
-  PenTool,
-  Pipette,
-  ScanEye,
-  Scissors,
-  Slash,
-  Square,
-  Star,
-  Type,
-  Waypoints,
-  ZoomIn,
-  type LucideIcon,
-} from "lucide-react";
-import type { ToolId } from "../store/doc";
+// Tool icons: the Prism Lab "Vector Objects" set (toolIcons.tsx). Spec: 24×24
+// grid, 22–24px display, 1.5–1.8px core strokes, 44–48px hit area.
+export { TOOL_ICONS, PhotosIcon } from "./toolIcons";
 
-export const TOOL_ICONS: Record<ToolId, LucideIcon> = {
-  move: MousePointer2,
-  zoom: ZoomIn,
-  rect: Square,
-  ellipse: Circle,
-  line: Slash,
-  polygon: Hexagon,
-  star: Star,
-  spiral: LoaderPinwheel,
-  pen: Pencil,
-  bezier: PenTool,
-  node: Waypoints,
-  text: Type,
-  eye: Pipette,
-  break: Scissors,
-  eraser: Eraser,
-  image: ImagePlus,
-  layout: LayoutGrid,
-  smart: Magnet,
-  focus: ScanEye,
-};
-
-export const ICON_SIZE = 18;
-export const ICON_STROKE = 1.8;
+export const ICON_SIZE = 22;
+export const ICON_STROKE = 1.6;

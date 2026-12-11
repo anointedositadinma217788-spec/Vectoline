@@ -1,0 +1,419 @@
+/* ============================================================================
+   prismlab.css — Vectorline / PRISM LAB 2.0 editor (design handoff v2.0,
+   11 Dec 2026: Vector_Line_Prism_Lab_Implementation_Specification.pdf).
+   Loaded LAST (App.tsx, after skin.css). Restyle only: no class or data hook
+   that logic queries changes (bench/check-ui-contract.ts).
+   Five foundations: Canvas. Ink. Spectrum. Glass. Expression.
+   - Porcelain (light): warm grey workspace, white bars, porcelain inspector,
+     graphite (smoked) rail.  Obsidian (dark): layered carbon surfaces.
+   - Glass is a functional overlay (pills, popovers, rail), never the canvas
+     or the full-height inspector. One backdrop blur per floating component,
+     solid fallback, never animated with canvas movement.
+   - Prism Edge: a crisp 1.5px spectrum border, its halo separate and soft:
+     idle 0 · hover 10% · selected 18% · AI active 24%.
+   ========================================================================== */
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+
+/* ------------------------------------------------------- semantic tokens -- */
+:root,
+:root[data-theme="dark"] {
+  /* Obsidian Studio: layered carbon surfaces (spec page 04) */
+  --pl-workspace: #151519;
+  --pl-surface: #202024;    /* top bar, bottom bar */
+  --pl-panel: #222227;      /* inspector + assistant */
+  --pl-border: #38383f;
+  --pl-ink: #f1f0f3;
+  --pl-muted: #b0afba;
+  --pl-rail: rgb(40 40 47 / 94%);
+  --pl-raised: #303037;
+
+  --bg: var(--pl-workspace);
+  --work: var(--pl-workspace);
+  --panel: var(--pl-surface);
+  --panel-2: #2a2a30;
+  --panel-3: var(--pl-raised);
+  --line: var(--pl-border);
+  --line-soft: #2d2d33;
+  --ink: var(--pl-ink);
+  --dim: var(--pl-muted);
+  --faint: #8e8d98;
+  --dot: #2a2a31;
+  --hover: rgb(255 255 255 / 6%);
+  --press: rgb(255 255 255 / 10%);
+  --vl-border: var(--pl-border);
+  --vl-muted: var(--pl-muted);
+  --vl-surface: var(--pl-surface);
+  --page-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 16px 44px rgb(0 0 0 / 45%);
+
+  /* Prism Glass (spec page 09) */
+  --glass-tint: rgb(43 43 51 / 82%);
+  --glass-edge: rgb(255 255 255 / 14%);
+  --glass-hi: rgb(255 255 255 / 18%);
+  --glass-shadow: rgb(0 0 0 / 28%);
+  --glass-solid: #303037;
+  --glass-reflect: rgb(255 255 255 / 7%);
+}
+
+:root[data-theme="light"] {
+  /* Porcelain Studio */
+  --pl-workspace: #e4e3df;
+  --pl-surface: #ffffff;
+  --pl-panel: #faf9f7;
+  --pl-border: #d3d2ce;
+  --pl-ink: #222226;
+  --pl-muted: #66666c;
+  --pl-rail: rgb(37 37 45 / 95%);
+  --pl-raised: #ffffff;
+
+  --bg: #f5f4f1;
+  --work: var(--pl-workspace);
+  --panel: var(--pl-surface);
+  --panel-2: #f3f2ef;
+  --panel-3: #eceae6;
+  --line: var(--pl-border);
+  --line-soft: #e6e5e1;
+  --ink: var(--pl-ink);
+  --dim: var(--pl-muted);
+  --faint: #727277;         /* 4.6:1 on white */
+  --dot: #c9c7c2;
+  --hover: rgb(34 34 38 / 5%);
+  --press: rgb(34 34 38 / 9%);
+  --vl-border: var(--pl-border);
+  --vl-muted: var(--pl-muted);
+  --page-shadow: 0 1px 2px rgb(25 25 27 / 8%), 0 10px 30px rgb(25 25 27 / 10%);
+
+  --glass-tint: rgb(255 255 255 / 76%);
+  --glass-edge: rgb(255 255 255 / 85%);
+  --glass-hi: rgb(255 255 255 / 95%);
+  --glass-shadow: rgb(25 25 27 / 10%);
+  --glass-solid: #faf9f7;
+  --glass-reflect: rgb(255 255 255 / 20%);
+}
+
+:root {
+  --spectrum: var(--vl-spectrum);
+  --mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  /* Prism Edge halos: the crisp edge and its diffuse glow stay separate */
+  --halo-hover: -3px 0 9px rgb(121 85 231 / 10%), 3px 0 9px rgb(249 150 72 / 10%), 0 0 10px rgb(216 83 177 / 10%);
+  --halo-selected: -3px 0 10px rgb(121 85 231 / 18%), 3px 0 10px rgb(249 150 72 / 18%), 0 0 12px rgb(216 83 177 / 18%);
+  --halo-ai: -4px 0 12px rgb(121 85 231 / 24%), 4px 0 12px rgb(50 185 139 / 24%), 0 0 14px rgb(216 83 177 / 24%);
+  --pl-focus: 0 0 0 2px var(--panel), 0 0 0 4px var(--vl-focus);
+}
+
+/* ----------------------------------------------------------- Prism Glass -- */
+/* Solid first; tint + blur where supported; reflection local + inert. */
+.prism-glass {
+  position: relative; isolation: isolate;
+  background: var(--glass-solid);
+  border: 1px solid var(--glass-edge);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .prism-glass {
+    background: var(--glass-tint);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(18px) saturate(145%);
+  }
+}
+.prism-glass::before {
+  content: ""; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(160deg, var(--glass-reflect), transparent 38%);
+}
+:root[data-theme="light"] .prism-glass { border-color: color-mix(in srgb, var(--pl-border) 55%, #fff); }
+.prism-glass.smoked {
+  --glass-tint: rgb(37 37 45 / 88%);
+  --glass-edge: rgb(255 255 255 / 18%);
+  --glass-hi: rgb(255 255 255 / 25%);
+  --glass-solid: #25252d;
+  color: #f5f4f6;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .prism-glass { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.vl-reduce-transparency .prism-glass { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ------------------------------------------------------------ Prism Edge -- */
+.prism-edge {
+  --edge-fill: var(--panel);
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--edge-fill), var(--edge-fill)) padding-box, var(--spectrum) border-box;
+}
+
+/* ================================================================ SHELL === */
+:root:not([data-vp="phone"]) .vl-shell { background: var(--pl-workspace); }
+.vl-canvas { background: var(--pl-workspace); }
+
+/* ---- top bar: white surface · brand · title + save state · artboard chip ·
+   utilities · Export (black in Porcelain, light in Obsidian, fine edge) ---- */
+.vl-top { background: var(--pl-surface); border-bottom: 1px solid var(--line); }
+:root:not([data-vp="phone"]) .vl-top { gap: 6px; padding: 0 14px 0 10px; }
+:root:not([data-vp="phone"]) .vl-project {
+  position: static; transform: none; max-width: min(26vw, 300px);
+  display: grid; grid-template-columns: auto; row-gap: 2px; align-items: start;
+  margin-left: 8px; padding-left: 14px; border-left: 1px solid var(--line);
+}
+:root:not([data-vp="phone"]) .vl-project-name {
+  color: var(--ink); font: 600 13.5px/1.2 var(--vl-interface); letter-spacing: -0.005em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root:not([data-vp="phone"]) .vl-project-sep { display: none; }
+:root:not([data-vp="phone"]) .vl-project-state {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 400 11.5px/1.2 var(--vl-interface); color: var(--dim);
+}
+:root:not([data-vp="phone"]) .vl-project-state::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2fa877; flex: none;
+}
+:root:not([data-vp="phone"]) .vl-project-state.saving::before { background: var(--vl-orange); }
+@media (max-width: 1180px) { :root:not([data-vp="phone"]) .vl-project-state { display: inline-flex; } }
+
+.vl-size-chip {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px 0 14px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--pl-surface);
+  color: var(--ink); font: 500 12.5px var(--vl-interface); white-space: nowrap; cursor: pointer;
+}
+.vl-size-chip:hover, .vl-size-chip.open { background: var(--panel-2); }
+.vl-size-chip:active:not(:disabled) { transform: translate(-50%, -50%); }
+.vl-size-chip-name::after { content: "·"; margin-left: 7px; color: var(--faint); }
+.vl-size-chip-dim { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+.vl-size-chip svg { color: var(--faint); }
+@media (max-width: 1060px) { .vl-size-chip { display: none; } }
+.vl-menu.at-chip { left: 50%; transform: translateX(-50%); top: 52px; }
+
+.vl-top .vl-icon-btn { width: 36px; height: 36px; border-radius: 10px; color: var(--dim); }
+.vl-top .vl-icon-btn:hover:not(:disabled) { color: var(--ink); background: var(--hover); }
+
+/* Export: graphite with a fine Prism Edge (kept at idle, spec page 10) */
+.vl-btn.primary.vl-export-btn {
+  --edge-fill: #19191b;
+  min-height: 40px; padding: 0 18px; margin-left: 6px; gap: 8px;
+  border: 1.5px solid transparent; border-radius: 12px;
+  background: linear-gradient(var(--edge-fill), var(--edge-fill)) padding-box, var(--spectrum) border-box;
+  color: #ffffff; font: 600 13.5px var(--vl-interface);
+  box-shadow: 0 1px 2px rgb(25 25 27 / 14%);
+}
+.vl-btn.primary.vl-export-btn:hover:not(:disabled) {
+  --edge-fill: #2a2a30;
+  border-color: transparent;
+  background: linear-gradient(var(--edge-fill), var(--edge-fill)) padding-box, var(--spectrum) border-box;
+  box-shadow: var(--halo-hover), 0 1px 2px rgb(25 25 27 / 14%);
+}
+:root[data-theme="dark"] .vl-btn.primary.vl-export-btn { --edge-fill: #f1f0f3; color: #19191b; }
+:root[data-theme="dark"] .vl-btn.primary.vl-export-btn:hover:not(:disabled) { --edge-fill: #ffffff; }
+
+/* ---- property strip: solid, floating, compact numeric fields ---- */
+:root:not([data-vp="phone"]) .vl-opts {
+  background: var(--pl-surface); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 1px 2px var(--glass-shadow);
+}
+:root[data-theme="dark"]:not([data-vp="phone"]) .vl-opts { background: var(--pl-surface); }
+.vl-opts input:not([type="range"]):not([type="checkbox"]):not([type="color"]) { border-radius: 7px; }
+
+/* ===================================================== DRAWING RAIL ====== */
+/* Smoked graphite in BOTH themes (mandatory in light mode). It sits in its
+   own grid column over the flat workspace, so the smoke is a tint with a
+   specular top edge, not a live blur (nothing behind it to refract). */
+:root:not([data-vp="phone"]) .vl-rail,
+:root:not([data-vp="phone"]) .vl-rail:hover,
+:root:not([data-vp="phone"]) .vl-rail.vl-rail-locked,
+:root:not([data-vp="phone"]) .vl-rail.vl-rail-locked:hover { width: 62px; }
+:root:not([data-vp="phone"]) .vl-rail {
+  align-self: start; justify-self: end;
+  margin: 12px 0 12px 12px; padding: 6px; gap: 4px;
+  max-height: calc(100% - 24px);
+  border-radius: 24px;
+  color: #f5f4f6;
+  border: 1px solid rgb(255 255 255 / 12%);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 0%) 22%),
+    var(--pl-rail);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 20%),
+    inset 0 -1px 0 rgb(0 0 0 / 35%),
+    0 12px 28px rgb(25 25 27 / 22%),
+    0 2px 6px rgb(25 25 27 / 14%);
+}
+:root[data-theme="light"]:not([data-vp="phone"]) .vl-rail { border-color: rgb(25 25 27 / 55%); }
+:root[data-theme="dark"]:not([data-vp="phone"]) .vl-rail {
+  border-color: rgb(255 255 255 / 16%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), inset 0 -1px 0 rgb(0 0 0 / 40%), 0 14px 32px rgb(0 0 0 / 45%);
+}
+
+/* tool tiles: 48px hit area, 22px glyph, icon-only (names stay as tooltips
+   and accessible names); idle neutral, hover faint, selected = edge */
+.vl-rail > .vl-slot { display: flex; justify-content: center; }
+.vl-rail > .vl-slot > .vl-tool,
+:root:not([data-vp="phone"]) .vl-rail > .vl-slot > .vl-tool {
+  width: 48px; height: 48px; min-height: 0; padding: 0; gap: 0;
+  border: 1.5px solid transparent; border-radius: 14px;
+  color: rgb(245 244 246 / 80%); background: transparent;
+  transition: color 120ms var(--vl-ease), background-color 120ms var(--vl-ease), box-shadow 160ms var(--vl-ease);
+}
+.vl-rail > .vl-slot > .vl-tool .lbl { display: none; }
+.vl-rail > .vl-slot > .vl-tool .glyph { width: 24px; height: 24px; color: inherit; }
+.vl-rail > .vl-slot > .vl-tool:hover {
+  color: #ffffff; background: rgb(255 255 255 / 8%); box-shadow: var(--halo-hover);
+}
+.vl-rail > .vl-slot.active > .vl-tool,
+.vl-rail > .vl-slot > .vl-tool.active,
+:root:not([data-vp="phone"]) .vl-rail > .vl-slot.active > .vl-tool,
+:root:not([data-vp="phone"]) .vl-rail > .vl-slot > .vl-tool.active {
+  color: #ffffff;
+  border: 1.5px solid transparent;
+  background: linear-gradient(180deg, #41414b, #33333c) padding-box, var(--spectrum) border-box;
+  box-shadow: var(--halo-selected), inset 0 1px 0 rgb(255 255 255 / 10%);
+}
+.vl-rail > .vl-slot.active > .vl-tool .glyph,
+.vl-rail > .vl-slot > .vl-tool.active .glyph { color: #ffffff; }
+.vl-rail > .vl-slot > .vl-tool:focus-visible { outline: 2px solid #c9b8ff; outline-offset: 2px; }
+.vl-rail > .vl-slot > .vl-tool .fly-arrow,
+:root:not([data-vp="phone"]) .vl-rail > .vl-slot > .vl-tool .fly-arrow {
+  right: 4px; bottom: 4px; border-left-width: 4px; border-bottom: 4px solid rgb(255 255 255 / 32%);
+}
+.vl-rail > .vl-slot > .vl-tool:hover .fly-arrow,
+.vl-rail > .vl-slot.active > .vl-tool .fly-arrow { border-bottom-color: rgb(255 255 255 / 75%); }
+
+/* rail flyouts: smoked popovers that match the rail. They stay MOUNTED
+   (opacity-hidden) over the canvas, so: no backdrop blur, ever. */
+.vl-flyout,
+:root[data-theme="light"] .vl-flyout {
+  margin-left: 10px; padding: 6px; gap: 2px; min-width: 176px;
+  color: #f5f4f6;
+  border: 1px solid rgb(255 255 255 / 14%); border-radius: 16px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 7%), rgb(255 255 255 / 0%) 30%), #25252d;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), 0 14px 32px rgb(25 25 27 / 26%), 0 2px 6px rgb(25 25 27 / 16%);
+}
+.vl-flyout .vl-tool {
+  flex-direction: row; justify-content: flex-start; gap: 10px;
+  min-height: 44px; padding: 8px 12px; border: none; border-radius: 10px;
+  color: rgb(245 244 246 / 82%); background: transparent;
+}
+.vl-flyout .vl-tool .glyph { width: 24px; height: 24px; color: inherit; }
+.vl-flyout .vl-tool .lbl { opacity: 1; font: 500 12.5px var(--vl-interface); letter-spacing: 0; color: inherit; }
+.vl-flyout .vl-tool:hover { color: #ffffff; background: rgb(255 255 255 / 8%); }
+.vl-flyout .vl-tool.active { color: #ffffff; background: rgb(121 85 231 / 30%); }
+.vl-flyout .vl-tool.active .glyph { color: #ffffff; }
+.vl-flyout .vl-tool:focus-visible { outline: 2px solid #c9b8ff; outline-offset: -2px; }
+
+/* short windows: the rail tightens instead of pushing the bottom bars off */
+@media (max-height: 800px) {
+  :root:not([data-vp="phone"]) .vl-rail { padding: 5px; gap: 2px; }
+  :root:not([data-vp="phone"]) .vl-rail > .vl-slot > .vl-tool { width: 44px; height: 44px; border-radius: 12px; }
+}
+@media (max-height: 700px) {
+  :root:not([data-vp="phone"]) .vl-rail { margin: 8px 0 8px 12px; padding: 4px; gap: 1px; max-height: calc(100% - 16px); border-radius: 20px; }
+  :root:not([data-vp="phone"]) .vl-rail > .vl-slot > .vl-tool { width: 40px; height: 38px; border-radius: 11px; }
+  :root:not([data-vp="phone"]) .vl-rail > .vl-slot > .vl-tool .glyph { width: 22px; height: 22px; }
+}
+
+/* ============================================ FLOATING INSTRUMENTS ====== */
+/* Undo/redo + zoom: clear Prism Glass, one small local blur each. */
+.vl-history-pill.prism-glass, .vl-zoom-pill.prism-glass {
+  position: absolute; z-index: 30; padding: 4px; gap: 2px; border-radius: 999px;
+}
+.vl-history-pill button, .vl-zoom-pill button {
+  height: 36px; min-width: 38px; padding: 0 10px; border-radius: 999px; color: var(--ink);
+}
+.vl-history-pill button { padding: 0; width: 40px; }
+.vl-history-pill button:hover:not(:disabled), .vl-zoom-pill button:hover { background: var(--hover); }
+.vl-history-pill button:disabled { color: var(--faint); opacity: .7; }
+.vl-zoom-pill button.lvl { min-width: 58px; font: 500 13px var(--mono); }
+.vl-pill-sep { height: 18px; background: var(--line); }
+/* popovers, context + file menus: clear glass (mounted only when open) */
+.vl-menu, .vl-ctx, .vl-home-menu {
+  border-radius: 16px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-solid);
+  box-shadow: 0 12px 32px var(--glass-shadow), 0 1px 3px var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
+}
+:root[data-theme="light"] .vl-menu, :root[data-theme="light"] .vl-ctx, :root[data-theme="light"] .vl-home-menu { border-color: color-mix(in srgb, var(--pl-border) 70%, #fff); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vl-menu, .vl-ctx, .vl-home-menu {
+    background: color-mix(in srgb, var(--glass-solid) 88%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .vl-menu, .vl-ctx, .vl-home-menu { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.vl-menu-item, .vl-ctx-item { border-radius: 9px; }
+
+/* ===================================================== INSPECTOR ======== */
+/* Solid porcelain body for stable reading; a glass tab strip on top. */
+.vl-dock { background: var(--pl-panel); border-left: 1px solid var(--line); }
+.vl-tabs { padding: 10px 10px 8px; gap: 6px; border-bottom: 1px solid var(--line-soft); align-items: center; }
+.vl-tabs-pill {
+  flex: 1; min-width: 0; padding: 3px; gap: 2px; flex-wrap: wrap;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--glass-tint);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 1px 2px var(--glass-shadow);
+}
+.vl-tabs-pill .vl-tab {
+  flex: 1 1 auto; justify-content: center;
+  border: 1.5px solid transparent; border-radius: 11px; padding: 6px 10px;
+  font: 500 13px var(--vl-interface); color: var(--dim);
+}
+.vl-tabs-pill .vl-tab:hover { color: var(--ink); background: var(--hover); }
+.vl-tabs-pill .vl-tab.active,
+:root[data-theme="dark"] .vl-tabs-pill .vl-tab.active {
+  color: var(--ink); font-weight: 600;
+  background: linear-gradient(var(--pl-raised), var(--pl-raised)) padding-box, var(--spectrum) border-box;
+  box-shadow: 0 1px 3px var(--glass-shadow);
+}
+.vl-tabs-pill .vl-tab.active::after { display: none; }
+.vl-tabs-pill .vl-tab.active svg { color: var(--vl-violet); }
+:root[data-theme="dark"] .vl-tabs-pill .vl-tab.active svg { color: #b49dff; }
+@container docktabs (max-width: 340px) {
+  .vl-tabs-pill .vl-tab:not(.active) { padding: 6px 4px; }
+  .vl-tabs-pill .vl-tab.active { padding: 6px 10px; }
+}
+.vl-dock-toggle { align-self: center; margin: 0; }
+
+/* inspector content: numeric fields in IBM Plex Mono, compact radii */
+.ds-num, .ds-hex, .ds-mini-num, .vl-hex { font-family: var(--mono); }
+.ds-num, .ds-hex, .ds-text { border-radius: 7px; }
+.ds-card { border-radius: 12px; }
+.ds-swatch { border-radius: 5px; }
+
+/* ---- Jimoo: Porcelain body, quiet suggestion cards, spectral composer ---- */
+.jm-top-name { font-family: var(--vl-display); font-weight: 400; letter-spacing: -0.03em; }
+.jm-hero-logo::before {
+  inset: -22%;
+  background: radial-gradient(circle, rgb(121 85 231 / 14%) 0%, rgb(216 83 177 / 6%) 46%, transparent 70%);
+}
+.jm-hero-logo::after { display: none; }
+.jm-hero-title { font-family: var(--vl-display); font-weight: 500; font-size: 21px; letter-spacing: -0.035em; }
+.jm-hero-card {
+  border-radius: 12px; border-color: var(--line); padding: 10px 11px;
+  background: var(--pl-raised);
+  box-shadow: 0 1px 2px var(--glass-shadow);
+}
+.jm-hero-card:hover:not(:disabled) {
+  background: var(--pl-raised); border-color: color-mix(in srgb, var(--vl-violet) 40%, var(--line));
+  box-shadow: var(--halo-hover), 0 1px 2px var(--glass-shadow);
+}
+.jm-hero-card-icon { border-radius: 9px; color: var(--vl-violet); background: color-mix(in srgb, var(--vl-violet) 11%, transparent); }
+:root[data-theme="dark"] .jm-hero-card-icon { color: #b49dff; background: rgb(121 85 231 / 18%); }
+/* AI active: the composer edge travels and its halo rises to 24% */
+.vl-liquid-glass[aria-busy="true"] { box-shadow: var(--halo-ai), var(--vl-shadow); }
+
+/* ================================================= BOTTOM PALETTE ======= */
+/* Solid: true swatches, compact fields. */
+.vl-colorbar { background: var(--pl-surface); border-top: 1px solid var(--line); }
+.vl-status { background: var(--pl-surface); border-top: 1px solid var(--line-soft); }
+.vl-colorbar .vl-seg { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 2px; }
+.vl-colorbar .vl-seg button { border-radius: 8px; padding: 0 14px; font: 600 12.5px var(--vl-interface); color: var(--dim); }
+.vl-colorbar .vl-seg button.active,
+:root[data-theme="dark"] .vl-colorbar .vl-seg button.active { background: var(--ink); color: var(--pl-surface); box-shadow: none; }
+.vl-swatch { border-radius: 5px; }
+.vl-swatch.active { box-shadow: 0 0 0 2px var(--pl-surface), 0 0 0 3.5px var(--ink); }
+.vl-hex { border-radius: 7px; border: 1px solid var(--line); background: var(--pl-surface); }
+.vl-cb-pick { border-radius: 10px; }
+
+/* ===================================================== GUARDRAILS ======= */
+@media (prefers-reduced-motion: reduce) {
+  .vl-rail > .vl-slot > .vl-tool, .vl-flyout .vl-tool { transition: none; }
+}

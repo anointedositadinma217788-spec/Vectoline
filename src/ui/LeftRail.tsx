@@ -1,8 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useDoc, type ToolId } from "../store/doc";
 import { TOOL_GROUPS, type RailGroup, type RailTool } from "./toolGroups";
-import { ICON_SIZE, ICON_STROKE, TOOL_ICONS } from "./icons";
-import { Images } from "lucide-react";
+import { ICON_SIZE, ICON_STROKE, PhotosIcon, TOOL_ICONS } from "./icons";
 import { viewport } from "./viewport";
 
 function ToolIcon({ id }: { id: ToolId }) {
@@ -133,7 +132,7 @@ function PhotosSlot() {
         onClick={() => useDoc.getState().openPhotos()}
       >
         <span className="glyph">
-          <Images size={ICON_SIZE} strokeWidth={ICON_STROKE} aria-hidden="true" focusable="false" />
+          <PhotosIcon size={ICON_SIZE} strokeWidth={ICON_STROKE} aria-hidden="true" focusable="false" />
         </span>
         <span className="lbl">Photos</span>
       </button>

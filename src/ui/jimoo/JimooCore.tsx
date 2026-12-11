@@ -2,13 +2,14 @@ import { useId } from "react";
 
 export type CoreState = "idle" | "thinking" | "streaming" | "confirming" | "fallback" | "offline";
 
-/** JIMOO — the robot mascot (brand/gimoo_nobg.png, redrawn as vector so every
- *  part can move and it stays crisp from 18 px to the Home logo). Soft
- *  gradient shell, a gloss, rosy cheeks; a halo breathes behind it. Per
- *  state: idle floats, looks around and blinks; thinking pulses the antenna,
- *  wiggles the ears and glances up; streaming talks; confirming glows violet;
- *  fallback amber; offline dims and sleeps. CSS keyframes on
- *  transform/opacity only (jimoo.css, .jm-bot-*). */
+const SPECTRUM = ["#7955E7", "#D853B1", "#F35F67", "#F99648", "#F2C94C", "#32B98B"];
+
+/** JIMOO — the Prism Lab mascot (spec page 07). One silhouette, two
+ *  materials that follow the app theme through CSS variables (jimoo.css):
+ *  Porcelain = white ceramic shell; Obsidian = smoked graphite with a
+ *  controlled orchid rim light. Dark visor, glowing expressive eyes, small
+ *  antenna and a static prismatic orbit (from 28 px up). Idle is still — no
+ *  looping glow; thinking / streaming animate (CSS, transform + opacity). */
 export default function JimooCore({
   state,
   size = 32,
@@ -18,7 +19,7 @@ export default function JimooCore({
 }) {
   // gradient ids must be unique per instance (many robots on one page)
   const uid = `jb${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  // tiny avatars drop the floor shadow, cheeks and glints (mush below ~28 px)
+  // tiny avatars drop the orbit, floor shadow and glints (mush below ~28 px)
   const detail = size >= 28;
   return (
     <span
@@ -30,56 +31,69 @@ export default function JimooCore({
       <span className="jm-bot-halo" />
       <svg className="jm-bot-svg" viewBox="0 0 64 64" focusable="false">
         <defs>
-          <linearGradient id={`${uid}-shell`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#7ff6ff" />
-            <stop offset=".42" stopColor="#1fe6f8" />
-            <stop offset="1" stopColor="#06c3dc" />
+          <linearGradient id={`${uid}-shell`} x1="0" y1="0" x2="0.35" y2="1">
+            <stop offset="0" style={{ stopColor: "var(--bot-shell-a)" }} />
+            <stop offset="1" style={{ stopColor: "var(--bot-shell-b)" }} />
           </linearGradient>
-          <linearGradient id={`${uid}-ear`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#6ff1ff" />
-            <stop offset="1" stopColor="#12cfe6" />
+          <linearGradient id={`${uid}-visor`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style={{ stopColor: "var(--bot-visor-a)" }} />
+            <stop offset="1" style={{ stopColor: "var(--bot-visor-b)" }} />
+          </linearGradient>
+          <linearGradient id={`${uid}-orbit`} x1="0" y1="0" x2="1" y2="0">
+            {SPECTRUM.map((c, i) => (
+              <stop key={c} offset={i / (SPECTRUM.length - 1)} stopColor={c} />
+            ))}
           </linearGradient>
           <radialGradient id={`${uid}-bulb`} cx=".38" cy=".35" r=".7">
-            <stop offset="0" stopColor="#ffffff" />
-            <stop offset=".45" stopColor="#62f2ff" />
-            <stop offset="1" stopColor="#0ccbe3" />
+            <stop offset="0" stopColor="#ffd6f1" />
+            <stop offset=".5" stopColor="#e86cc4" />
+            <stop offset="1" stopColor="#b13a92" />
           </radialGradient>
         </defs>
-        {detail && <ellipse className="jm-bot-floor" cx="32" cy="60.5" rx="17" ry="1.8" />}
+        {detail && <ellipse className="jm-bot-floor" cx="32" cy="61" rx="15" ry="1.7" />}
         <g className="jm-bot-body">
+          {/* orbit, back half (behind the head) */}
+          {detail && (
+            <g transform="rotate(-14 32 40)">
+              <path className="jm-bot-orbit" d="M2.5 40 A29.5 7.5 0 0 1 61.5 40" stroke={`url(#${uid}-orbit)`} opacity=".55" />
+            </g>
+          )}
           <g className="jm-bot-antenna">
-            <rect x="30.9" y="10" width="2.2" height="10" rx="1.1" className="jm-bot-ink" />
-            <circle className="jm-bot-bulb-glow" cx="32" cy="7.6" r="6" />
-            <circle className="jm-bot-bulb" cx="32" cy="7.6" r="3.8" style={{ fill: `url(#${uid}-bulb)` }} />
+            <rect x="30.9" y="9" width="2.2" height="10" rx="1.1" className="jm-bot-ink" />
+            <circle className="jm-bot-bulb-glow" cx="32" cy="7.4" r="5.6" />
+            <circle className="jm-bot-bulb" cx="32" cy="7.4" r="3.7" style={{ fill: `url(#${uid}-bulb)` }} />
           </g>
-          <rect className="jm-bot-ear jm-bot-ear-l" x="4.5" y="27.5" width="7" height="13" rx="2" style={{ fill: `url(#${uid}-ear)` }} />
-          <rect className="jm-bot-ear jm-bot-ear-r" x="52.5" y="27.5" width="7" height="13" rx="2" style={{ fill: `url(#${uid}-ear)` }} />
-          <rect className="jm-bot-head" x="13" y="19" width="38" height="34" rx="6" style={{ fill: `url(#${uid}-shell)` }} />
-          {/* gloss: a soft top sheen and a corner glint */}
-          <rect x="17" y="21.8" width="30" height="2" rx="1" fill="#ffffff" opacity=".5" />
-          {detail && <path d="M16.2 26.5 q0 -3.6 3.6 -3.6 h2.4 q-4.6 1.2 -6 6.4 z" fill="#ffffff" opacity=".55" />}
-          <rect x="16.5" y="46.2" width="31" height="3.8" rx="1.9" className="jm-bot-band" />
+          <rect className="jm-bot-ear jm-bot-ear-l" x="5.5" y="28" width="7" height="15" rx="3.5" style={{ fill: `url(#${uid}-shell)` }} />
+          <rect className="jm-bot-ear jm-bot-ear-r" x="51.5" y="28" width="7" height="15" rx="3.5" style={{ fill: `url(#${uid}-shell)` }} />
+          <rect x="7.6" y="31" width="2.4" height="9" rx="1.2" fill={SPECTRUM[0]} opacity=".85" />
+          <rect x="54" y="31" width="2.4" height="9" rx="1.2" fill={SPECTRUM[1]} opacity=".85" />
+          <rect className="jm-bot-head" x="11" y="17" width="42" height="35" rx="15" style={{ fill: `url(#${uid}-shell)` }} />
+          {/* Obsidian rim light (transparent on Porcelain) */}
+          <path className="jm-bot-rim" d="M44 18.6 A14 14 0 0 1 52 31 V38" />
+          {/* ceramic gloss */}
+          <path d="M17.5 25 q1.2-5.6 8-6.4" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" fill="none" className="jm-bot-gloss" />
+          <rect className="jm-bot-visor" x="16" y="23.5" width="32" height="22" rx="10" style={{ fill: `url(#${uid}-visor)` }} />
+          {detail && <path d="M21 26.4 h12" stroke="#ffffff" strokeOpacity=".16" strokeWidth="1.4" strokeLinecap="round" />}
           <g className="jm-bot-eyes">
-            <rect className="jm-bot-eye" x="20" y="27" width="8" height="9" rx="1.6" />
-            <rect className="jm-bot-eye" x="36" y="27" width="8" height="9" rx="1.6" />
             <g className="jm-bot-pupils">
-              <circle className="jm-bot-pupil" cx="23" cy="31.5" r="2.3" />
-              <circle className="jm-bot-pupil" cx="39" cy="31.5" r="2.3" />
               {detail && (
                 <>
-                  <circle cx="22.2" cy="30.6" r=".8" fill="#ffffff" />
-                  <circle cx="38.2" cy="30.6" r=".8" fill="#ffffff" />
+                  <ellipse className="jm-bot-eye-glow" cx="25.5" cy="33.8" rx="5" ry="5.8" />
+                  <ellipse className="jm-bot-eye-glow" cx="38.5" cy="33.8" rx="5" ry="5.8" />
                 </>
               )}
+              <rect className="jm-bot-eye" x="22.6" y="29.4" width="5.8" height="8.8" rx="2.9" />
+              <rect className="jm-bot-eye" x="35.6" y="29.4" width="5.8" height="8.8" rx="2.9" />
             </g>
           </g>
+          <rect className="jm-bot-mouth" x="29" y="40.2" width="6" height="1.8" rx=".9" />
+          {/* orbit, front half (over the shell) */}
           {detail && (
-            <>
-              <ellipse className="jm-bot-cheek" cx="18.6" cy="40.4" rx="2.6" ry="1.5" />
-              <ellipse className="jm-bot-cheek" cx="45.4" cy="40.4" rx="2.6" ry="1.5" />
-            </>
+            <g transform="rotate(-14 32 40)">
+              <path className="jm-bot-orbit" d="M61.5 40 A29.5 7.5 0 0 1 2.5 40" stroke={`url(#${uid}-orbit)`} />
+              <circle cx="61.5" cy="40" r="1.5" fill={SPECTRUM[4]} />
+            </g>
           )}
-          <rect className="jm-bot-mouth" x="25" y="40.6" width="14" height="3.2" rx="1.6" />
         </g>
       </svg>
     </span>

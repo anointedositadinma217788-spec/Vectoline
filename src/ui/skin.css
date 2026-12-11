@@ -1136,11 +1136,13 @@ select.ds-text { cursor: pointer; }
    data hook the logic queries is unchanged (bench/check-ui-contract.ts).
    ========================================================================== */
 :root:not([data-vp="phone"]) .vl-shell {
-  grid-template-rows: 60px 52px 1fr 50px 28px;
+  /* minmax(0, 1fr): the canvas row never grows to fit its content (the tool
+     capsule), so the colour + status bars always stay on screen */
+  grid-template-rows: 60px 52px minmax(0, 1fr) 50px 28px;
   grid-template-columns: 84px 1fr var(--dock-w, 300px);
   background: var(--work);
 }
-:root:not([data-vp="phone"]) .vl-shell { grid-template-rows: calc(60px + env(safe-area-inset-top)) 52px 1fr 50px calc(28px + env(safe-area-inset-bottom)); }
+:root:not([data-vp="phone"]) .vl-shell { grid-template-rows: calc(60px + env(safe-area-inset-top)) 52px minmax(0, 1fr) 50px calc(28px + env(safe-area-inset-bottom)); }
 
 /* ---- top bar: brand · title / save state · actions · Export ---- */
 :root:not([data-vp="phone"]) .vl-top { position: relative; padding: 0 16px 0 10px; gap: 6px; border-bottom: 1px solid var(--line); }
@@ -1280,13 +1282,6 @@ select.ds-text { cursor: pointer; }
 /* ---- inputs + sliders (inspector): solid white fields, graphite track ---- */
 .vl-dock input[type="range"] { accent-color: var(--vl-ink); }
 :root[data-theme="dark"] .vl-dock input[type="range"] { accent-color: var(--vl-primary); }
-/* the canvas pills sit over a live canvas: glass look without a backdrop blur
-   (no per-frame re-blur while panning or dragging) */
-.vl-history-pill.vl-prism-glass, .vl-zoom-pill.vl-prism-glass {
-  -webkit-backdrop-filter: none; backdrop-filter: none;
-  background: linear-gradient(160deg, var(--vl-glass-top), var(--vl-glass-bottom)), var(--panel);
-  border: 1px solid var(--line);
-}
 
 /* ---- inspector content (Design panel): ink headings, porcelain fields,
    graphite sliders, underline sub-tabs ---- */
@@ -1308,3 +1303,4 @@ select.ds-text { cursor: pointer; }
 .ds-slider:focus-visible { outline: 2px solid var(--vl-focus); outline-offset: 4px; }
 .ds-swatch.active, .vl-swatch.active { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--vl-violet); }
 .ds-layer-row.active, .ds-layer-row.sel { background: color-mix(in srgb, var(--vl-violet) 9%, transparent); }
+/* short-window rail sizing + the Prism Lab 2.0 editor: brand/prismlab.css (loads after this sheet) */
