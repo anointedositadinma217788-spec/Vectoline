@@ -46,7 +46,9 @@
 /* ----------------------------------------------------------------- stage -- */
 .vh-hero { padding: 6px clamp(12px, 2vw, 32px) 0; }
 .vh-stage {
-  position: relative; isolation: isolate; overflow: hidden;
+  /* no overflow clip here: the size pickers hang below the stage (the
+     shapes layer clips the decoration instead) */
+  position: relative; isolation: isolate;
   min-height: min(calc(100vh - 220px), 680px);
   min-height: min(calc(100dvh - 220px), 680px);
   display: flex; align-items: center; justify-content: center;
@@ -67,7 +69,9 @@
     linear-gradient(to bottom, rgb(255 255 255 / 5%) 1px, transparent 1px);
 }
 
-.vh-shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.vh-shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; border-radius: inherit; }
+/* an open picker lifts the whole stage over the sections below it */
+.vh-stage:has(.vh-pp) { z-index: 50; }
 .vh-shapes svg { position: absolute; height: auto; }
 .vh-shape-left { left: 1.5%; top: 8%; width: clamp(150px, 19vw, 320px); }
 .vh-shape-right { right: 1%; top: 5%; width: clamp(140px, 17vw, 300px); }
