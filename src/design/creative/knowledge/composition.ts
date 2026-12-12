@@ -29,6 +29,7 @@ export const FAMILY_META: Record<FamilyId, FamilyMeta> = {
   overlap: { id: "overlap", primitives: ["full-bleed image", "scrim", "layered panel", "hero focal point"], aspects: ["tall", "portrait", "square", "wide"], needsImage: true, density: ["airy", "balanced"], variants: 4 },
   typeled: { id: "typeled", primitives: ["oversized type", "negative space", "accent shape", "info bar"], aspects: ["tall", "portrait", "square", "wide"], needsImage: false, density: ["airy", "balanced", "dense"], variants: 4 },
   diagonal: { id: "diagonal", primitives: ["diagonal section", "framed image", "angled band"], aspects: ["tall", "portrait", "square", "wide"], needsImage: false, density: ["airy", "balanced"], variants: 4 },
+  collage: { id: "collage", primitives: ["layered photos", "framed images", "offset depth", "type column"], aspects: ["tall", "portrait", "square", "wide"], needsImage: true, density: ["airy", "balanced"], variants: 3 },
   modular: { id: "modular", primitives: ["offset grid", "tiles", "framed image", "info modules"], aspects: ["tall", "portrait", "square"], needsImage: true, density: ["balanced", "dense"], variants: 3 },
 };
 

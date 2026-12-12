@@ -20,7 +20,7 @@ import { designCallOther } from "./providers.js";
 // Mirrors src/design/creative/blueprint/schema.ts BLUEPRINT_SCHEMA_TEXT
 // (bench/check-creative.ts fails when the two drift apart).
 export const MOODS = ["bold", "calm", "elegant", "playful", "energetic", "minimal", "warm", "techy", "luxury", "natural", "retro", "dramatic", "friendly", "professional"];
-export const FAMILIES = ["asymmetric", "editorial", "overlap", "typeled", "diagonal", "modular"];
+export const FAMILIES = ["asymmetric", "editorial", "overlap", "typeled", "diagonal", "modular", "collage"];
 export const HEADLINE_TREATMENTS = ["heavy-condensed", "elegant-serif", "geometric-bold", "friendly-rounded", "classic-serif", "tech-wide"];
 export const MOTIFS = ["dots", "rings", "stripes", "wave", "blob", "sticker", "rule", "glow"];
 
@@ -42,6 +42,7 @@ Composition families:
 - typeled: oversized headline carries the design, little or no photo. Good for bold announcements, sales, festivals, hiring.
 - diagonal: an angled section splits photo/colour from type. Good for sport, energy, launches.
 - modular: tiles in a grid (headline tile, photo tile, offer tile, info tile). Good for dense offers and menus.
+- collage: two or three framed photos overlapping each other beside the type. Good for food, fashion, travel, events with variety.
 
 Headline treatments: heavy-condensed (loud, posters/sport/sales), elegant-serif (luxury, calm, culture), geometric-bold (modern, professional),
 friendly-rounded (kids, community, approachable), classic-serif (warm, craft, food, heritage), tech-wide (tech, sci-fi, launches).

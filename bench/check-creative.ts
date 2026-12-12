@@ -13,6 +13,7 @@ installMeasure();
 const { createDesign, engineSupports, blueprintFor } = await import("../src/design/creative/engine.ts");
 const { normalizeBlueprint, factsGrounded } = await import("../src/design/creative/blueprint/normalize.ts");
 const { BLUEPRINT_SCHEMA_TEXT, FAMILIES, MOODS, MOTIFS, HEADLINE_TREATMENTS } = await import("../src/design/creative/blueprint/schema.ts");
+const { tidyContent } = await import("../src/design/creative/blueprint/tidy.ts");
 const { validateBlueprint } = await import("../src/design/creative/blueprint/validate.ts");
 const server = await import("../server/design/creative-director.js");
 const { runProgram } = await import("../src/ai/program/index.ts");
@@ -54,6 +55,7 @@ check("normalize: quoted headline restored over a paraphrase", n.blueprint.conte
 check("normalize: invented offer / phone / hours dropped", !JSON.stringify(n.blueprint.content).includes("20%") && !JSON.stringify(n.blueprint.content).includes("555-9999") && !JSON.stringify(n.blueprint.content).includes("9am"), JSON.stringify(n.blueprint.content));
 check("normalize: the brief's phone + url come back", JSON.stringify(n.blueprint.content).includes("555-0142") && JSON.stringify(n.blueprint.content).includes("sparkleclean.co"), JSON.stringify(n.blueprint.content));
 check("normalize: unknown enums filtered, case folded", n.blueprint.direction.mood.join() === "friendly" && n.blueprint.direction.energy === "high" && n.blueprint.composition.families.join() === "typeled" && n.blueprint.motifs.join() === "dots" && !n.blueprint.colors.primary);
+check("tidy: an offer that restates the headline becomes the headline", (() => { const t = tidyContent({ headline: "free dental check for pets", offer: "free dental check for pets in February", brand: "Happy Paws" } as never, "vet flyer: free dental check for pets in February", []); return t.headline === "free dental check for pets in February" && !t.offer; })());
 check("normalize: garbage → offline reading + warning", (() => { const g = normalizeBlueprint("sorry, I can't", BRIEF, "flyer"); return g.blueprint.content.headline === offline.content.headline && g.warnings.length > 0; })());
 check("director: parses fenced JSON with comments + trailing commas", server.parseBlueprintJson('Sure!\n```json\n{"content": {"headline": "Hi",}, // x\n}\n```')?.content?.headline === "Hi");
 check("director: shape error on a missing headline", server.blueprintShapeError({ content: {} }) !== null && server.blueprintShapeError({ content: { headline: "x" } }) === null);
@@ -61,6 +63,34 @@ check("route: blueprint mode validates", validateDesignPayload({ mode: "blueprin
   && validateDesignPayload({ mode: "blueprint", provider: "groq", brief: "x", page: { w: 600, h: 800 } }) === null
   && validateDesignPayload({ mode: "blueprint", brief: "", page: { w: 600, h: 800 } }) !== null);
 check("engine: logos and cards stay on Studio", !engineSupports({ w: 1080, h: 1080, presetId: "sq" }, "Design a logo for Omi Academy") && !engineSupports({ w: 630, h: 891 }, "business card for Priya") && !engineSupports({ w: 1200, h: 1200, presetId: "logo" }) && !engineSupports({ w: 336, h: 192, presetId: "bizcard" }) && engineSupports({ w: 1080, h: 1080, presetId: "sq" }));
+
+// ---------------------------------------------------------------- type + imagery (round 2)
+const { splitHeadline, splitOffer } = await import("../src/design/creative/layout/constraints.ts");
+const { renderGenome } = await import("../src/design/creative/layout/grammar.ts");
+const { spaceFor, randomGenome, rng } = await import("../src/design/creative/search/generate.ts");
+const { photosFor } = await import("../src/design/creative/knowledge/assets.ts");
+const { kit } = await import("../src/canvas/templates/kit/index");
+check("split: kicker + punch read naturally", JSON.stringify(splitHeadline("Your new morning ritual")) === '["Your new morning","ritual"]' && JSON.stringify(splitHeadline("No leak too small")) === '["No leak","too small"]' && JSON.stringify(splitHeadline("Summer nights, live jazz")) === '["Summer nights,","live jazz"]');
+check("split: never a sentence-long kicker or a dangling connector", splitHeadline("All croissants $2 today only at Butter & Bloom") === null && splitHeadline("SOLSTICE") === null && splitHeadline("All croissants $2 today only") === null && splitHeadline("Book your table now") === null && splitHeadline("free dental check for pets") === null);
+check("split: hero offer number", JSON.stringify(splitOffer("15% off your first clean")) === '["15%","off your first clean"]' && JSON.stringify(splitOffer("$15 entry")) === '["$15","entry"]' && splitOffer("free first class") === null);
+for (const [id, presetId, text] of [["po-jazz", "poster", 'Jazz night poster: "Blue Hour" with the Marcus Lane Quartet. Friday Oct 10, 9pm, The Velvet Room. $15 entry'], ["so-coffee", "sq", 'Instagram post for Daybreak Coffee: new oat-milk honey latte, "Your new morning ritual".'], ["so-fbcover", "fbcover", 'Facebook cover for Coastal Kayak Tours: "Paddle the hidden coast". Tours daily from April.']] as const) {
+  const p = presetById(presetId)!;
+  const { blueprint } = blueprintFor(text, p);
+  const sp = spaceFor(blueprint, p, photosFor(blueprint.imagery.subject, text).map((x) => x.key));
+  let errs = 0, missing = "";
+  for (const [i, frame] of (["round", "arch", "blob", "circle"] as const).entries()) {
+    const g = { ...randomGenome(blueprint, sp, rng(i + 3), i), family: "collage" as const, variant: i % 3, frame, layer: i % 2 === 0, headStyle: (["script", "stack", "single", "script"] as const)[i], heroOffer: true };
+    g.photo = sp.photos[0] ?? null; g.photo2 = sp.photos[1] ?? null;
+    const k = kit(p.w, p.h, g.palette as never, g.pair as never);
+    renderGenome(k, blueprint, g);
+    const objs = k.build();
+    await loadFonts(facesOf(objs));
+    { const ge = gateDesign(objs, { w: p.w, h: p.h }).filter((x) => x.severity === "error" && !/^(contrast|overflow)/.test((x as { code?: string }).code ?? "")); errs += ge.length; for (const e of ge) missing += ` [${frame} ${(e as { code?: string; message?: string }).code ?? ""} ${(e as { message?: string }).message ?? ""}]`; }
+    const all = objs.filter((o): o is TextObj => o.kind === "text").map((o) => o.text).join(" ").toLowerCase().replace(/\s+/g, " ");
+    for (const w of blueprint.content.headline.toLowerCase().split(/\s+/)) if (!all.includes(w)) missing += ` ${frame}:${w}`;
+  }
+  check(`${id}: collage + script/stack + frames: no collisions, whole headline (contrast/overflow left to search)`, errs === 0 && !missing, `gate errors ${errs}${missing}`);
+}
 
 // ---------------------------------------------------------------- engine
 const CASES = [

@@ -24,6 +24,7 @@ import type { Candidate } from "./evaluation/rank";
 import { photosFor } from "./knowledge/assets";
 import { spaceFor } from "./search/generate";
 import { search } from "./search/optimize";
+import { SCRIPT_FACE } from "./knowledge/typography";
 import type { Genome } from "./layout/grammar";
 
 export const ENGINE_VERSION = "2.0.0";
@@ -100,7 +101,7 @@ export async function createDesign(o: EngineOptions): Promise<EngineResult> {
   const photos = photosFor(bp.imagery.subject, o.brief).map((p) => p.key);
   const sp = spaceFor(bp, page, photos);
   if (o.loadFonts) {
-    const faces = new Map<string, { family: string; weight: number }>();
+    const faces = new Map<string, { family: string; weight: number }>([[`${SCRIPT_FACE.family}@${SCRIPT_FACE.weight}`, { ...SCRIPT_FACE }]]);
     for (const id of sp.pairs) {
       const p = PAIRS[id];
       for (const [family, weight] of [[p.display, p.displayWeight], [p.body, p.bodyWeight], [p.body, p.strongWeight]] as const) faces.set(`${family}@${weight}`, { family, weight });

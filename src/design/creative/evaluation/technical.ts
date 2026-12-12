@@ -22,7 +22,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[\s ]+/g, " ").trim();
 export function technicalCheck(objects: VecObject[], page: { w: number; h: number }, bp: Blueprint, r?: Rendered): Technical {
   const issues = gateDesign(objects, page);
   const texts = objects.filter((o): o is TextObj => o.kind === "text");
-  const all = norm(texts.map((t) => t.text).join(" \n "));
+  const all = norm(texts.map((t) => t.text).join(" "));
   const missing = requiredTexts(bp).filter((s) => !all.includes(norm(s)));
   const unknownFonts = [...new Set(texts.map((t) => t.fontFamily).filter((f) => !fontDef(f)))];
   const overflow = !!r && r.columns.some((c) => !c.fits);

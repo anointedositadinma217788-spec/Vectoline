@@ -15,6 +15,13 @@ export function tidyContent(c: BlueprintContent, brief: string, quotes: string[]
   for (const k of ["eyebrow", "subhead", "body"] as const) if (out[k] && isMeta(out[k]!)) delete out[k];
   if (isMeta(out.headline)) out.headline = quotes[0] ?? out.brand ?? out.subhead ?? out.headline;
 
+  // an offer that restates the whole (unquoted) headline and adds to it is the
+  // fuller fact: it becomes the headline instead of repeating it below
+  if (out.offer && !quoted(out.headline) && key(out.offer) !== key(out.headline) && key(out.offer).includes(key(out.headline)) && out.offer.trim().split(/\s+/).length <= 9) {
+    out.headline = out.offer;
+    delete out.offer;
+  }
+
   // duplicates: a fact already said by a more prominent role goes (headline > subhead > offer > cta > details > contact > items)
   const said: string[] = [];
   const covered = (s: string) => said.some((p) => p === key(s) || (key(s).length >= 4 && p.includes(key(s))));

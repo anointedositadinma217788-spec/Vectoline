@@ -36,6 +36,16 @@ export interface Genome {
   /** image share of the page (split / band families) */
   split: number;
   seed: number;
+  /** headline treatment: one block, a small kicker over a huge punch line, or a script kicker */
+  headStyle?: "single" | "stack" | "script";
+  /** offer as a hero number ("15%" huge, the rest small) when it starts with one */
+  heroOffer?: boolean;
+  /** clip shape for inset photos */
+  frame?: "round" | "arch" | "circle" | "blob" | "pill" | "rect";
+  /** an offset colour block behind framed photos (layered depth) */
+  layer?: boolean;
+  /** a second photo (collage) */
+  photo2?: string | null;
 }
 
 export interface Rendered {
@@ -89,7 +99,8 @@ function ctxOf(k: Kit, bp: Blueprint, g: Genome): Ctx {
 function plan(c: Ctx, ink: Ink, roles: Role[], box: Omit<Column, "align"> & { align?: Align }, extra: Partial<Parameters<typeof blocksFor>[1]> = {}) {
   const blocks = blocksFor(c.bp, {
     pair: c.pair, ink, W: c.W, H: c.H, scale: c.g.scale, caps: c.g.caps, accentWord: c.g.accentWord,
-    offer: c.badgeDone ? "none" : c.g.offer === "badge" ? "pill" : c.g.offer, skip: only(roles), rule: c.g.motif === "rule", ...extra,
+    offer: c.badgeDone ? "none" : c.g.offer === "badge" ? "pill" : c.g.offer, skip: only(roles), rule: c.g.motif === "rule",
+    headStyle: c.g.headStyle, heroOffer: c.g.heroOffer, ...extra,
   });
   if (!blocks.length) return null;
   return solveColumn(c.k, blocks, { align: c.g.align, ...box });
@@ -101,10 +112,31 @@ const used = (s: Solved) => (s.placed.length ? s.placed[s.placed.length - 1].y +
 function col(c: Ctx, ink: Ink, roles: Role[], box: Omit<Column, "align"> & { align?: Align }, extra: Partial<Parameters<typeof blocksFor>[1]> = {}) {
   const blocks = blocksFor(c.bp, {
     pair: c.pair, ink, W: c.W, H: c.H, scale: c.g.scale, caps: c.g.caps, accentWord: c.g.accentWord,
-    offer: c.badgeDone ? "none" : c.g.offer === "badge" ? "pill" : c.g.offer, skip: only(roles), rule: c.g.motif === "rule", ...extra,
+    offer: c.badgeDone ? "none" : c.g.offer === "badge" ? "pill" : c.g.offer, skip: only(roles), rule: c.g.motif === "rule",
+    headStyle: c.g.headStyle, heroOffer: c.g.heroOffer, ...extra,
   });
   if (!blocks.length) return null;
   return column(c.k, blocks, { align: c.g.align, ...box });
+}
+
+/** A photo clipped into the genome's frame shape, with an optional offset
+ *  colour block behind it (layered depth). Returns the frame. */
+function framed(c: Ctx, key: string, x: number, y: number, w: number, h: number, o: { name: string; shape?: NonNullable<Genome["frame"]>; ring?: boolean; rotation?: number } ) {
+  const { k, T, pal } = c;
+  const shape = o.shape ?? c.g.frame ?? "round";
+  if (c.g.layer && !o.rotation) {
+    const off = T * 2.2;
+    const tone = contrast(pal.accent2, pal.bg) > 1.4 ? pal.accent2 : pal.accent;
+    const ox = x + w + off > c.W - T ? -off : off;
+    if (shape === "circle") k.ellipse(x + ox, y + off, w, h, tone, { name: "depth block" });
+    else if (shape === "arch") k.arch(x + ox, y + off, w, h, tone, { name: "depth block" });
+    else if (shape === "blob") k.blob(x + ox + w / 2, y + off + h / 2, Math.min(w, h) / 2, tone, w + h, { name: "depth block" });
+    else k.rect(x + ox, y + off, w, h, tone, { rx: shape === "pill" ? Math.min(w, h) / 2 : shape === "rect" ? 0 : T * 1.4, name: "depth block" });
+  }
+  return k.photo(key, x, y, w, h, {
+    shape, rx: T * 1.4, name: o.name, ...(o.rotation ? { rotation: o.rotation } : {}),
+    ...(o.ring ? { stroke: pal.bg, strokeWidth: Math.max(3, T * 0.7), shadow: softShadow(k, 1) } : {}),
+  });
 }
 
 /** offer as a round badge; false when it would not fit legibly */
@@ -182,7 +214,7 @@ function asymmetric(c: Ctx): Rendered {
   const iw = Math.round(W * split);
   const ix = imgRight ? W - iw : 0;
   if (g.photo) {
-    if (inset) k.photo(g.photo, imgRight ? ix + m * 0.4 : m, m, iw - m * 1.4, H - m * 2, { shape: g.variant === 3 && !wide ? "arch" : "round", rx: T * 1.6, name: "hero photo" });
+    if (inset) framed(c, g.photo, imgRight ? ix + m * 0.4 : m, m * (g.layer ? 0.8 : 1), iw - m * 1.4 - (g.layer ? T * 2.2 : 0), H - m * 2 - (g.layer ? T * 2.2 : 0), { name: "hero photo", shape: g.frame === "circle" || g.frame === "blob" ? (wide ? "round" : "arch") : g.frame });
     else k.photo(g.photo, ix, 0, iw, H, { name: "hero photo" });
   }
   const tx = imgRight ? m : iw + m * (inset ? 0.6 : 1);
@@ -203,7 +235,7 @@ function editorial(c: Ctx): Rendered {
   const bandH = Math.round(H * Math.min(0.52, Math.max(0.36, g.split)));
   const by = bottomImg ? H - bandH : 0;
   if (g.photo) {
-    if (inset) k.photo(g.photo, m, m, W - m * 2, bandH - m, { shape: "round", rx: T * 1.2, name: "hero photo" });
+    if (inset) framed(c, g.photo, m, m, W - m * 2 - (g.layer ? T * 2.2 : 0), bandH - m - (g.layer ? T * 2.2 : 0), { name: "hero photo", shape: g.frame === "circle" || g.frame === "blob" || g.frame === "arch" ? "round" : g.frame });
     else k.photo(g.photo, 0, by, W, bandH, { name: "hero photo" });
   } else k.rect(0, by, W, bandH, pal.accent, { name: "colour band" });
   const r = Math.min(W, bandH) * 0.16;
@@ -271,7 +303,7 @@ function typeled(c: Ctx): Rendered {
   // an optional framed photo as the accent (circle), above the type
   if (g.photo && !wide && g.variant % 2 === 1) {
     const d = Math.min(W, H) * 0.34;
-    k.photo(g.photo, W - m - d, m, d, d, { shape: "circle", name: "photo accent" });
+    framed(c, g.photo, W - m - d - (g.layer ? T * 2.2 : 0), m, d, d, { name: "photo accent", shape: g.frame === "arch" || g.frame === "blob" ? g.frame : "circle" });
     top = m + d + T * 2;
   }
   const columns: Solved[] = [];
@@ -379,7 +411,53 @@ function modular(c: Ctx): Rendered {
   return { columns, badge: false, aspect: c.aspect, scrim: false };
 }
 
-const FAMILIES_IMPL: Record<FamilyId, (c: Ctx) => Rendered> = { asymmetric, editorial, overlap, typeled, diagonal, modular };
+function collage(c: Ctx): Rendered {
+  const { k, W, H, m, pal, g, T } = c;
+  if (!g.photo) return typeled(c);
+  k.bg();
+  const second = g.photo2 && g.photo2 !== g.photo ? g.photo2 : null;
+  const tilt = g.variant === 2 ? 3.5 : 0;
+  const mirror = g.variant === 1;
+  const columns: Solved[] = [];
+  const main: NonNullable<Genome["frame"]> = g.frame === "arch" || g.frame === "rect" ? g.frame : "round";
+  const minor: NonNullable<Genome["frame"]> = g.frame === "blob" || g.frame === "circle" ? g.frame : "round";
+  let hasBadge = false;
+  if (c.aspect === "tall" || c.aspect === "portrait") {
+    const cw = W - m * 2;
+    // photos take what the copy leaves: measure the column first
+    const need = plan(c, inkOn(pal), ALL_ROLES, { x: m, top: 0, width: cw, bottom: H * 0.62, justify: "top" }, { headFrac: 0.55 });
+    const needH = need ? used(need) : H * 0.3;
+    const areaH = Math.max(H * 0.34, Math.min(H * 0.56, H - m * 2 - T * 3.5 - needH * 1.08));
+    const w1 = cw * (second ? 0.64 : 0.9), h1 = areaH * (second ? 0.8 : 0.92);
+    const x1 = mirror ? W - m - w1 : m;
+    framed(c, g.photo, x1, m, w1, h1, { name: "hero photo", shape: main, rotation: tilt ? -tilt : 0 });
+    if (second) {
+      const w2 = minor === "round" ? cw * 0.5 : Math.min(cw * 0.5, areaH * 0.56), h2 = minor === "round" ? areaH * 0.56 : w2;
+      framed(c, second, mirror ? m : W - m - w2, m + areaH - h2, w2, h2, { name: "second photo", shape: minor, ring: true, rotation: tilt });
+    }
+    const r = Math.min(W, H) * 0.11;
+    hasBadge = badge(c, mirror ? W - m - r * 1.2 : m + r * 1.2, m + r * 1.2, r);
+    const s = col(c, inkOn(pal), ALL_ROLES, { x: m, top: m + areaH + T * 3.5, width: cw, bottom: H - m, justify: "spread" }, { headFrac: 0.55 });
+    if (s) columns.push(s);
+  } else {
+    // square / wide: photos on one half, type on the other
+    const half = W * (c.aspect === "wide" ? 0.5 : 0.52);
+    const px = mirror ? m : W - half;
+    const w1 = (half - m) * (second ? 0.8 : 0.94), h1 = (H - m * 2) * (second ? 0.74 : 1);
+    framed(c, g.photo, px + (mirror ? 0 : half - m - w1), m, w1, h1, { name: "hero photo", shape: main, rotation: tilt ? -tilt : 0 });
+    if (second) {
+      const w2 = (half - m) * 0.58, h2 = minor === "round" ? (H - m * 2) * 0.46 : (half - m) * 0.58;
+      framed(c, second, px + (mirror ? half - m - w2 : 0), H - m - h2, w2, h2, { name: "second photo", shape: minor, ring: true, rotation: tilt });
+    }
+    const tx = mirror ? half + m * 0.6 : m;
+    const s = col(c, inkOn(pal), ALL_ROLES, { x: tx, top: m, width: W - half - m * 1.6, bottom: H - m, justify: "center" }, { narrow: true });
+    if (s) columns.push(s);
+  }
+  motif(c, mirror ? "bl" : "br");
+  return { columns, badge: hasBadge, aspect: c.aspect, scrim: false };
+}
+
+const FAMILIES_IMPL: Record<FamilyId, (c: Ctx) => Rendered> = { asymmetric, editorial, overlap, typeled, diagonal, modular, collage };
 
 /** Draw one candidate with the (recording) kit. */
 export function renderGenome(k: Kit, bp: Blueprint, g: Genome): Rendered {

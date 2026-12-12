@@ -44,13 +44,14 @@ export function solveColumn(k: Kit, input: Block[], col: Column): Solved {
   for (const b of blocks) {
     if (b.kind !== "text") continue;
     for (let i = 0; i < 20 && b.size > b.min && longestWord(k, b) > col.width; i++) b.size = Math.max(b.min, Math.floor(b.size * 0.94));
+    for (let i = 0; i < 30 && b.oneLine && b.size > b.min && measureBlock(k, b, col.width, col.align).lines > 1; i++) b.size = Math.max(b.min, Math.floor(b.size * 0.94));
   }
 
   // a short headline grows to own its column (fill the measure, ≤ 2× the request)
   if (head && head.balance) {
     const start = measureBlock(k, head, col.width, col.align);
     const tall = avail > col.width * 0.9 && head.text.split(/\s+/).length >= 3;
-    const lines0 = Math.max(1, Math.min(3, tall ? Math.max(start.lines, 3) : start.lines));
+    const lines0 = head.oneLine ? 1 : Math.max(1, Math.min(3, tall ? Math.max(start.lines, 3) : start.lines));
     for (let i = 0; i < 12 && head.size < headStart * 2; i++) {
       const next = { ...head, size: Math.round(head.size * 1.08) };
       const m = measureBlock(k, next, col.width, col.align);
@@ -110,7 +111,7 @@ export function solveColumn(k: Kit, input: Block[], col: Column): Solved {
     return y;
   };
   const span = (from: number, to: number) => heights.slice(from, to).reduce((a, h, j) => a + h + (j === 0 ? 0 : blocks[from + j].gap), 0);
-  if (col.justify === "spread" && firstFoot > 0) {
+  if (col.justify === "spread" && firstFoot > 0 && fits) { // an overfull spread would collide head and foot
     stack(0, firstFoot, col.top);
     stack(firstFoot, blocks.length, col.bottom - span(firstFoot, blocks.length));
   } else {

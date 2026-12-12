@@ -64,6 +64,9 @@ export function spaceFor(bp: Blueprint, page: { w: number; h: number }, photoKey
   return { styles, families: families.length ? families : ["typeled"], pairs: pairs.length ? pairs : ["clean"], palettes, photos: hasPhoto ? photoKeys.slice(0, 3) : [], motifs };
 }
 
+const SCRIPT_MOODS = new Set<string>(["warm", "playful", "elegant", "friendly", "natural", "luxury", "romantic", "cozy"]);
+const FRAMES = ["round", "round", "arch", "circle", "blob", "pill", "rect"] as const;
+
 export function randomGenome(bp: Blueprint, sp: Space, r: Rng, seed: number): Genome {
   const style = ranked(r, sp.styles);
   const preferred = bp.composition.families.filter((f) => sp.families.includes(f));
@@ -78,7 +81,15 @@ export function randomGenome(bp: Blueprint, sp: Space, r: Rng, seed: number): Ge
   const motif = r.chance(0.7) && sp.motifs.length ? r.pick(sp.motifs) : null;
   const offer = !bp.content.offer ? "pill" : motif === "sticker" || r.chance(0.3) ? "badge" : r.chance(0.7) ? "pill" : "text";
   const caps = CAPS_DISPLAY.has(PAIRS[pair].display) || (bp.direction.energy === "high" && r.chance(0.5));
+  // expressive type + layered imagery (round 2)
+  const warm = bp.direction.mood.some((m) => SCRIPT_MOODS.has(m));
+  const headStyle = r.chance(warm ? 0.35 : 0.08) ? "script" : r.chance(0.28) ? "stack" : "single";
+  const heroOffer = !!bp.content.offer && /^([$€£]\s?\d|\d[\d.,]*\s?%)/.test(bp.content.offer.trim()) && r.chance(0.5);
+  const frame = r.pick(FRAMES);
+  const layer = !!photo && r.chance(0.4);
+  const photo2 = photo && sp.photos.length > 1 && (family === "collage" || r.chance(0.2)) ? sp.photos.find((p) => p !== photo) ?? null : null;
   return {
+    headStyle, heroOffer, frame, layer, photo2,
     family, variant: r.int(FAMILY_META[family].variants), palette, pair, style: style.id,
     scale: Math.round(r.range(style.scale[0], style.scale[1]) * 100) / 100, align, photo, motif: motif === "sticker" ? null : motif,
     offer, caps, accentWord: r.chance(0.5), split: Math.round(r.range(0.38, 0.55) * 100) / 100, seed,
@@ -100,4 +111,4 @@ export function generate(bp: Blueprint, sp: Space, n: number, seed: number): Gen
 }
 
 /** structure identity: two genomes with the same key are near-duplicates */
-export const genomeKey = (g: Genome) => `${g.family}/${g.variant}/${g.palette}/${g.pair}/${g.photo ?? "-"}/${g.align}/${g.offer}`;
+export const genomeKey = (g: Genome) => `${g.family}/${g.variant}/${g.palette}/${g.pair}/${g.photo ?? "-"}/${g.align}/${g.offer}/${g.headStyle ?? "single"}/${g.frame ?? "round"}`;

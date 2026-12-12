@@ -21,7 +21,7 @@ export const DOMINANTS = ["type", "image", "balanced"] as const;
 export type Dominant = (typeof DOMINANTS)[number];
 
 /** the six composition families (PDF §04) */
-export const FAMILIES = ["asymmetric", "editorial", "overlap", "typeled", "diagonal", "modular"] as const;
+export const FAMILIES = ["asymmetric", "editorial", "overlap", "typeled", "diagonal", "modular", "collage"] as const;
 export type FamilyId = (typeof FAMILIES)[number];
 
 export const HEADLINE_TREATMENTS = ["heavy-condensed", "elegant-serif", "geometric-bold", "friendly-rounded", "classic-serif", "tech-wide"] as const;

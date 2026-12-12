@@ -10,7 +10,7 @@ import type { Role } from "../blueprint/schema";
 export type Align = "left" | "center";
 
 export interface Block {
-  role: Role | "rule";
+  role: Role | "rule" | "kicker";
   kind: "text" | "pill" | "list" | "rule";
   text: string;
   items?: string[];
@@ -34,6 +34,8 @@ export interface Block {
   group: "head" | "foot";
   /** may be dropped when space runs out (never facts) */
   optional?: boolean;
+  /** must set on a single line (a stacked headline's punch) */
+  oneLine?: boolean;
   /** largest share of the column height this block may take */
   maxFrac?: number;
 }

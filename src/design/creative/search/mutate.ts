@@ -7,7 +7,7 @@ import { CAPS_DISPLAY } from "../knowledge/typography";
 import type { Genome } from "../layout/grammar";
 import type { Rng, Space } from "./generate";
 
-const MOVES = ["scale", "align", "variant", "palette", "pair", "photo", "motif", "offer", "accent", "split"] as const;
+const MOVES = ["scale", "align", "variant", "palette", "pair", "photo", "motif", "offer", "accent", "split", "headStyle", "frame", "layer", "heroOffer"] as const;
 
 export function mutate(g: Genome, sp: Space, r: Rng, seed: number): Genome {
   const m: Genome = { ...g, seed };
@@ -23,6 +23,10 @@ export function mutate(g: Genome, sp: Space, r: Rng, seed: number): Genome {
       case "motif": m.motif = sp.motifs.length && r.chance(0.75) ? (r.pick(sp.motifs) === "sticker" ? null : r.pick(sp.motifs)) : null; break;
       case "offer": m.offer = r.pick(["pill", "badge", "text"] as const); break;
       case "accent": m.accentWord = !m.accentWord; break;
+      case "headStyle": m.headStyle = r.pick(["single", "stack", "script"] as const); break;
+      case "frame": m.frame = r.pick(["round", "arch", "circle", "blob", "pill", "rect"] as const); break;
+      case "layer": m.layer = !!m.photo && !m.layer; break;
+      case "heroOffer": m.heroOffer = !m.heroOffer; break;
       case "split": m.split = Math.round(Math.max(0.36, Math.min(0.56, m.split + r.range(-0.06, 0.06))) * 100) / 100; break;
     }
   }

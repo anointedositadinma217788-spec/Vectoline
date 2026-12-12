@@ -24,6 +24,9 @@ export const PAIRS_FOR_MOOD: Partial<Record<Mood, PairId[]>> = {
   techy: ["tech", "grotesk"], retro: ["vintage", "classic"],
 };
 
+/** the hand-lettered face for script kickers (one short phrase, never body copy) */
+export const SCRIPT_FACE = { family: "Dancing Script", weight: 700 } as const;
+
 /** display faces that only look right set in capitals */
 export const CAPS_DISPLAY = new Set(["Anton", "Bebas Neue", "Archivo Black", "Cinzel", "Unbounded"]);
 

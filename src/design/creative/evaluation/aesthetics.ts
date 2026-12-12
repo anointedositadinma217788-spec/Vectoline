@@ -97,7 +97,7 @@ export function aesthetics(x: AestheticInput): Breakdown {
   const relevance = clamp(styleFit * 0.25 + pairFit * 0.25 + photoFit * 0.2 + familyFit * 0.15 + dominantFit * 0.15);
 
   // ---- hierarchy: headline biggest and first to read; facts in blueprint order
-  const order = ["brand", "eyebrow", "headline", "subhead", "body", "items", "offer", "details", "cta", "contact"];
+  const order = ["brand", "eyebrow", "kicker", "headline", "subhead", "body", "items", "offer", "details", "cta", "contact"];
   const placed = r.columns.flatMap((c) => c.placed.map((p) => ({ role: p.block.role, y: p.y + c.col.top * 0 })));
   let inversions = 0;
   for (let i = 1; i < placed.length; i++) if (order.indexOf(placed[i].role) < order.indexOf(placed[i - 1].role)) inversions++;
