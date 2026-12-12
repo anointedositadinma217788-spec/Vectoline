@@ -306,7 +306,7 @@ size, not staleness. **Fresh session = sharp model.** Practice:
 - Gradient editor UI, gradient strokes, radial gradients (render-only v1).
 - NestClip: closed frames (shapes, fully-closed compound paths with even-odd
   holes, text runs), depth ≤ 8, fit modes (fit/fill/stretch), visible-bbox
-  align/dim — see `SPEC-nestclip.md` for the model, guardrails, and limits.
+  align/dim — see `specs/SPEC-nestclip.md` for the model, guardrails, and limits.
 - `attempts` diagnostics wired but not rendered.
 - Gemini capacity and account quota limits remain provider-side and vary by
   project, model, and tier. Auto mode can hand a failed Gemini turn to Groq;
@@ -317,7 +317,7 @@ size, not staleness. **Fresh session = sharp model.** Practice:
 - `VECTOLINE.md` — this file (architecture for AI onboarding).
 - `DESIGN.md` — product design language (Apple-gallery aesthetic tokens).
 - `FIX-LAYER.md` — historical: the removed fix-layer era (context only).
-- `SPEC-light-brain-update.md` — living spec of the brain rebuild.
-- `SPEC-nestclip.md` — non-destructive clipping spec (model, guardrails, limits).
+- `specs/SPEC-light-brain-update.md` — living spec of the brain rebuild.
+- `specs/SPEC-nestclip.md` — non-destructive clipping spec (model, guardrails, limits).
 - `SESSION-CHANGES.md` — session-by-session change log.
 - `mobile-checklist.md` — manual device test list for phones, tablets and touch.

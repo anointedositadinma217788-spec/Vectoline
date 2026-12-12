@@ -53,6 +53,7 @@ function segments(brief: string): string[] {
   return brief
     .replace(/["“][^"“”]*["”]/g, (m) => m.replace(/[.:—–·,]/g, (c) => `\u0000${c.charCodeAt(0)}\u0000`))
     .split(/\s*(?:\.\s+|\s[—–·|]\s|;\s*|\n)\s*|(?<=["”])\s+(?=[A-Z])/)
+    // oxlint-disable-next-line no-control-regex -- \u0000 wraps punctuation protected inside quotes (set two lines up)
     .map((s) => s.replace(/\u0000(\d+)\u0000/g, (_, c) => String.fromCharCode(Number(c))).trim().replace(/\.$/, ""))
     .filter(Boolean);
 }

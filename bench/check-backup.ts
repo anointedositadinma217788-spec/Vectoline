@@ -91,7 +91,6 @@ const rect = (id: string, x = 0): VecObject =>
   const m = JSON.parse(await readFile(new URL("../public/manifest.webmanifest", import.meta.url), "utf8"));
   check("manifest is standalone with 192 + 512 icons", m.display === "standalone" && m.icons.some((i: { sizes: string }) => i.sizes === "512x512") && m.icons.some((i: { sizes: string }) => i.sizes === "192x192"));
   const sw = await readFile(new URL("../public/sw.js", import.meta.url), "utf8");
-  const main0 = await readFile(new URL("../src/main.tsx", import.meta.url), "utf8");
   check("service worker never caches /api", /pathname\.startsWith\("\/api\/"\)\) return;/.test(sw));
   check("service worker only deletes its own caches (keeps the AI model cache)", sw.includes('k.startsWith("vl-") && !k.startsWith(VERSION)'));
   check("service worker times out stalled navigations", sw.includes("NAV_TIMEOUT_MS"));

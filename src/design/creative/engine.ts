@@ -1,5 +1,5 @@
 // ============================================================================
-// engine.ts — Jimoo Creative Engine v2 (docs/Jimoo_Creative_Engine_v2_Architecture.pdf).
+// engine.ts — Jimoo Creative Engine v2 (docs/specs/Jimoo_Creative_Engine_v2_Architecture.pdf).
 //
 //   "The AI understands and directs; Vectorline constructs, evaluates and refines."
 //

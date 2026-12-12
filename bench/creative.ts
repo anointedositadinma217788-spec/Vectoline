@@ -1,5 +1,5 @@
 // ============================================================================
-// bench/creative.ts — Creative Engine v2 bench (docs/Jimoo_Creative_Engine_v2_Architecture.pdf §11).
+// bench/creative.ts — Creative Engine v2 bench (docs/specs/Jimoo_Creative_Engine_v2_Architecture.pdf §11).
 //
 //   brief → [director model → Blueprint | offline reading] → engine search
 //   (real font metrics) → winner's program re-run in the QuickJS sandbox →

@@ -91,9 +91,9 @@
 ## Phase 4: Docs + final verification
 
 ### Task 8: Spec + architecture docs
-**Status:** DONE — `docs/SPEC-nestclip.md` written (model, guardrails, UX flow, limits); `VECTOLINE.md` repo map + doc index + limits updated.
+**Status:** DONE — `docs/specs/SPEC-nestclip.md` written (model, guardrails, UX flow, limits); `VECTOLINE.md` repo map + doc index + limits updated.
 **Dependencies:** Tasks 1–7.
-**Files likely touched:** `docs/SPEC-nestclip.md`, `docs/VECTOLINE.md`.
+**Files likely touched:** `docs/specs/SPEC-nestclip.md`, `docs/VECTOLINE.md`.
 **Estimated scope:** Small.
 
 ### Task 9: Final verification

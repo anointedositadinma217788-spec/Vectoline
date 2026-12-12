@@ -291,7 +291,7 @@ export async function runStudio(opts: StudioOptions): Promise<StudioResult> {
   const errorFor = (e: ProgramError) => ({ kind: e.kind.slice(0, 40), message: (e.message || "error").slice(0, 2000), ...(Number.isInteger(e.line) ? { line: e.line } : {}) });
   const money = () => Math.round(costUsd * 1e5) / 1e5;
 
-  // ---- Creative Engine v2 (docs/Jimoo_Creative_Engine_v2_Architecture.pdf):
+  // ---- Creative Engine v2 (docs/specs/Jimoo_Creative_Engine_v2_Architecture.pdf):
   // the model directs (a Blueprint), the engine constructs, scores and compiles.
   // null = the engine couldn't design this page: the Studio loop takes over.
   const creativeV2 = async (): Promise<StudioSuccess | null> => {

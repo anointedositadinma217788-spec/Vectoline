@@ -1,6 +1,6 @@
 // ============================================================================
 // creative-director.js — Creative Engine v2's ONE model call
-// (docs/Jimoo_Creative_Engine_v2_Architecture.pdf §02–03, §09).
+// (docs/specs/Jimoo_Creative_Engine_v2_Architecture.pdf §02–03, §09).
 //
 //   directBlueprint(provider, { brief, page, signal })
 //     -> { blueprint | null, raw, usage: { in, out }, costUsd, model, attempts }

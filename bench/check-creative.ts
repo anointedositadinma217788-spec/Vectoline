@@ -1,4 +1,4 @@
-// Creative Engine v2 (docs/Jimoo_Creative_Engine_v2_Architecture.pdf) — the
+// Creative Engine v2 (docs/specs/Jimoo_Creative_Engine_v2_Architecture.pdf) — the
 // free, offline contract: blueprint normalization + fact checks, schema parity
 // with the server director, deterministic search, every winner passing the
 // gate, the compiled program reproducing the design in the QuickJS sandbox,

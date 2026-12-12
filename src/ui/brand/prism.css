@@ -1,6 +1,6 @@
 /* ============================================================================
    prism.css — Vectorline "Prismatic Studio" v1.0 foundations.
-   Source of truth: Vector_Line_Design_System_Package/vectorline-tokens.css.
+   Source of truth: docs/design-system/vectorline-tokens.css.
    Pillars: Canvas (white space), Ink (graphite type), Spectrum (a thin edge,
    never a surface), Glass (floating tools only), Expression (display type).
    Loaded FIRST (App.tsx) so skin.css and every sheet after it can use the

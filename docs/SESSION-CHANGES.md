@@ -1,7 +1,7 @@
 # Session Changes — AI Brain Rebuild
 
 All AI-pipeline work from this session. Engine (canvas/store/renderer) untouched
-except where noted. Living spec: `SPEC-light-brain-update.md`.
+except where noted. Living spec: `specs/SPEC-light-brain-update.md`.
 
 ## 1. Pipeline simplification (deleted ~2,500 lines)
 Removed the multi-provider ladder and all fix layers. Deleted:

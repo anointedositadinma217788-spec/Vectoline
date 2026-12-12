@@ -1,6 +1,6 @@
 /* ============================================================================
    prismlab.css — Vectorline / PRISM LAB 2.0 editor (design handoff v2.0,
-   11 Dec 2026: Vector_Line_Prism_Lab_Implementation_Specification.pdf).
+   11 Dec 2026: docs/specs/Vector_Line_Prism_Lab_Implementation_Specification.pdf).
    Loaded LAST (App.tsx, after skin.css). Restyle only: no class or data hook
    that logic queries changes (bench/check-ui-contract.ts).
    Five foundations: Canvas. Ink. Spectrum. Glass. Expression.

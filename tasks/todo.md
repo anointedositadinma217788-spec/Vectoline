@@ -235,5 +235,5 @@
 
 **Verification:** `npm test`, `npm run build`, `npm run lint`; live provider check only when explicitly configured and paced to respect quotas.
 **Dependencies:** Tasks 13–15.
-**Files likely touched:** `README.md`, `docs/VECTOLINE.md`, `docs/SPEC-light-brain-update.md`, `docs/SESSION-CHANGES.md`.
+**Files likely touched:** `README.md`, `docs/VECTOLINE.md`, `docs/specs/SPEC-light-brain-update.md`, `docs/SESSION-CHANGES.md`.
 **Estimated scope:** Small.
