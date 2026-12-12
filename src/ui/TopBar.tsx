@@ -47,6 +47,8 @@ export default function TopBar() {
   const [showExport, setShowExport] = useState(false);
   // Canvas size…: carry the design to the new size (default) or keep it in place
   const [scaleDesign, setScaleDesign] = useState(true);
+  // size menu: which preset group is showing (opens on the current page's)
+  const [sizeTab, setSizeTab] = useState<(typeof PRESET_GROUPS)[number]>("Print");
   const fileRef = useRef<HTMLInputElement>(null);
   const theme = useTheme();
   // phone shell: a compact bar (menu, name, undo/redo, export); Home, SVG,
@@ -100,7 +102,10 @@ export default function TopBar() {
     close();
   };
 
-  const openSize = () => setMenu("size");
+  const openSize = () => {
+    setSizeTab(presetById(useDoc.getState().page.presetId)?.group ?? "Print");
+    setMenu("size");
+  };
   const pageDim = presetDim(withPrint(page));
 
   return (
@@ -244,29 +249,37 @@ export default function TopBar() {
               <>
                 <button className="vl-menu-item back" role="menuitem" onClick={() => setMenu("file")}>◂ BACK</button>
                 <div className="vl-menu-sep" />
-                <label className="ps-check vl-size-scale">
-                  <input type="checkbox" checked={scaleDesign} onChange={(e) => setScaleDesign(e.target.checked)} />
-                  <span>Scale my design to fit the new size</span>
-                </label>
-                {PRESET_GROUPS.map((g) => (
-                  <div key={g}>
-                    <div className="vl-menu-group">{GROUP_LABEL[g].toUpperCase()}</div>
+                <div className="vl-size-panes">
+                  <div className="vl-size-presets">
+                    <label className="ps-check vl-size-scale">
+                      <input type="checkbox" checked={scaleDesign} onChange={(e) => setScaleDesign(e.target.checked)} />
+                      <span>Scale my design to fit the new size</span>
+                    </label>
+                    <div className="vl-size-tabs" role="tablist" aria-label="Size groups">
+                      {PRESET_GROUPS.map((g) => (
+                        <button key={g} type="button" role="tab" aria-selected={sizeTab === g} className={`vl-size-tab${sizeTab === g ? " on" : ""}`} onClick={() => setSizeTab(g)}>
+                          {GROUP_LABEL[g]}
+                        </button>
+                      ))}
+                    </div>
                     <div className="vl-size-grid">
-                      {PRESETS.filter((p) => p.group === g).map((p) => (
+                      {PRESETS.filter((p) => p.group === sizeTab).map((p) => (
                         <button
                           key={p.id}
                           className={`vl-size-btn${page.presetId === p.id ? " active" : ""}`}
                           onClick={() => applyPreset(p.id)}
                           title={`${presetDim(p)} · canvas ${p.w}×${p.h} px`}
                         >
-                          {p.name}
+                          <span className="vl-size-name">{p.name}</span>
+                          <span className="vl-size-dim">{presetDim(p)}</span>
                         </button>
                       ))}
                     </div>
                   </div>
-                ))}
-                <div className="vl-menu-sep" />
-                <PageSizePanel key={`${page.w}x${page.h}`} initial={withPrint(page)} compare={withPrint(page)} applyLabel="Resize" onApply={(p) => resizeTo(p)} />
+                  <div className="vl-size-custom-pane">
+                    <PageSizePanel key={`${page.w}x${page.h}`} initial={withPrint(page)} compare={withPrint(page)} applyLabel="Resize" onApply={(p) => resizeTo(p)} />
+                  </div>
+                </div>
               </>
             )}
           </div>
