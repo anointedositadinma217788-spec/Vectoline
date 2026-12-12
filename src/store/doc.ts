@@ -1,3 +1,4 @@
+import type { PrintSize } from "../canvas/printSize";
 import { create } from "zustand";
 import type { VecObject, TextObj } from "../canvas/types";
 import { uid, isClosedPath } from "../canvas/types";
@@ -40,6 +41,8 @@ export interface Camera { x: number; y: number; zoom: number }
 
 export interface Page {
   w: number; h: number; name: string; presetId: string;
+  /** physical size for print (canvas/printSize.ts); unset = px / 96 in */
+  print?: PrintSize;
   /** ruler guides (world units, like object x/y); part of the page, so they
    *  ride its undo history and every save path (rulers.ts sanitizes them) */
   guides?: Guide[];
@@ -721,8 +724,10 @@ export const useDoc = create<DocState>((set, get) => ({
   setPage: (p) =>
     set((s) => {
       const next = { ...s.page, ...p };
-      if (next.w === s.page.w && next.h === s.page.h && next.name === s.page.name && next.presetId === s.page.presetId)
+      if (next.w === s.page.w && next.h === s.page.h && next.name === s.page.name && next.presetId === s.page.presetId
+        && JSON.stringify(next.print) === JSON.stringify(s.page.print))
         return s;
+      if (!next.print) delete next.print;
       return {
         page: next,
         // A grid tuned for one format can leave a tiny or lopsided safe area

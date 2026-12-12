@@ -1,15 +1,17 @@
 // Liquid-glass size picker for the home composer: "Design type" (choose the
 // page the brief is built on) and "+" (start a blank project). Presets sit in
-// three labelled columns — Print / Social / Web — each with a true-ratio
-// page thumbnail, the name and the pixel size. A listbox: arrows move,
+// four labelled columns — Print / Flex & banners / Social / Web — each with a
+// true-ratio page thumbnail, the name and its size (in / ft for print, px
+// for screens). A listbox: arrows move,
 // Enter/Space picks, Escape closes and returns focus to the trigger.
 import { useEffect, useRef, type ReactNode } from "react";
 import { Check, Sparkles } from "lucide-react";
-import { PRESETS, type PagePreset } from "../../canvas/templates/presets";
+import { GROUP_LABEL, PRESET_GROUPS as GROUPS, PRESETS, type PagePreset } from "../../canvas/templates/presets";
+import { presetDim } from "../../canvas/printSize";
 
-const GROUPS = ["Print", "Social", "Web"] as const;
 const GROUP_NOTE: Record<(typeof GROUPS)[number], string> = {
   Print: "Paper & cards",
+  Large: "Sold by the foot",
   Social: "Posts, stories, covers",
   Web: "Screens & brand",
 };
@@ -108,7 +110,7 @@ export default function PresetPicker({
           {GROUPS.map((g) => (
             <div key={g} className="vh-pp-col" role="group" aria-label={g}>
               <div className="vh-pp-group">
-                {g}
+                {GROUP_LABEL[g]}
                 <span>{GROUP_NOTE[g]}</span>
               </div>
               {PRESETS.filter((p: PagePreset) => p.group === g).map((p) =>
@@ -118,10 +120,10 @@ export default function PresetPicker({
                     <Ratio w={p.w} h={p.h} />
                     <span className="vh-pp-txt">
                       <span className="vh-pp-name">{p.name}</span>
-                      <span className="vh-pp-dim">{p.w} × {p.h}</span>
+                      <span className="vh-pp-dim">{presetDim(p)}</span>
                     </span>
                   </>,
-                  `${p.name} · ${p.w}×${p.h}px`
+                  `${p.name} · ${presetDim(p)} · canvas ${p.w}×${p.h}px`
                 )
               )}
             </div>

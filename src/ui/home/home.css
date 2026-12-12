@@ -138,7 +138,8 @@
 /* ---- size picker (PresetPicker.tsx): liquid glass, three labelled columns */
 .vh-pp {
   position: absolute; left: 0; top: calc(100% + 10px); z-index: 40;
-  width: min(640px, calc(100vw - 48px)); padding: 16px; text-align: left;
+  width: min(860px, calc(100vw - 48px)); padding: 16px; text-align: left;
+  max-height: min(80vh, 760px); overflow-y: auto;
   border-radius: 22px;
   animation: vh-pp-in 200ms var(--vl-ease);
 }
@@ -152,7 +153,8 @@
 .vh-pp-title { font: 400 22px/1.1 var(--vl-display); letter-spacing: -0.04em; color: var(--ink); }
 .vh-pp-sub { font: 12.5px var(--vl-interface); color: var(--faint); }
 .vh-pp-list { display: flex; flex-direction: column; gap: 10px; }
-.vh-pp-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.vh-pp-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 900px) { .vh-pp-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .vh-pp-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .vh-pp-group {
   display: flex; flex-direction: column; gap: 1px; padding: 4px 8px 8px;

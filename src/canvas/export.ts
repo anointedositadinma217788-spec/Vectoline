@@ -8,6 +8,8 @@ import { inlineRemoteImages } from "./inlineImages";
 import { embedFonts } from "./embedFonts";
 import { pageBgSvg, pageBorderSvg, pageFill, type PagePaint } from "./pagePaint";
 import { applyMat, matSvg, repeatMatrices } from "./repeat";
+import { fmtNum, pdfPageSize, withJpegDpi, withPngDpi, type PrintSize } from "./printSize";
+import { physicalPage, withPrint } from "./templates/presets";
 
 export const esc = (s: unknown) =>
   typeof s !== "string"
@@ -178,7 +180,18 @@ function nodeBody(orig: VecObject, i: number): string {
 
 /** The page box, plus its paint when the caller has it (canvas/pagePaint.ts;
  *  a bare { w, h } is the classic white page with no border). */
-export interface PageBounds extends PagePaint { w: number; h: number }
+export interface PageBounds extends PagePaint {
+  w: number; h: number;
+  /** print pages (printSize.ts): what the page measures on paper */
+  presetId?: string; print?: PrintSize;
+}
+
+/** "5x5ft", "8.27x11.69in" for print pages, null for screen pages. */
+function printSlug(page: PageBounds): string | null {
+  const ph = physicalPage(page);
+  if (!ph.print) return null;
+  return ph.print.unit === "ft" ? `${fmtNum(ph.print.w)}x${fmtNum(ph.print.h)}ft` : `${fmtNum(ph.w)}x${fmtNum(ph.h)}in`;
+}
 
 /** Background control for page exports. `transparent: true` omits the
  *  white page rect so PNG exports keep their alpha channel. JPEG/PDF
@@ -317,6 +330,9 @@ export interface RasterOptions {
   format: RasterFormat;
   /** Pixel scale factor: exported pixels = page CSS px × scale. Default 2. */
   scale?: RasterScale;
+  /** print pages: dots per inch at the printed size (overrides scale) and
+   *  written into the file so print software opens it at that size */
+  dpi?: number;
   /** PNG only: omit the white page background. Forced off for JPEG. */
   transparent?: boolean;
   /** JPEG only: 0.5–1. Default 0.92. */
@@ -374,7 +390,7 @@ export async function objectsToRasterBlob(
   page: PageBounds,
   opts: RasterOptions
 ): Promise<{ blob: Blob; w: number; h: number; reduced: boolean }> {
-  const asked = clampScale(opts.scale);
+  const asked = opts.dpi ? scaleForDpiOf(page, opts.dpi) : clampScale(opts.scale);
   // phones cap canvas area (iOS: 16.7M px): shrink the scale, never fail
   const scale = fitRasterScale(page.w, page.h, asked, rasterAreaLimit());
   const transparent = opts.format === "png" && opts.transparent === true;
@@ -420,7 +436,8 @@ export async function objectsToRasterBlob(
       canvas.width = 0;
       canvas.height = 0;
     }
-    return { blob, w, h, reduced: scale < asked };
+    if (opts.dpi) blob = await stampDpi(blob, opts.format, (opts.dpi * scale) / asked);
+    return { blob, w, h, reduced: scale < asked * 0.999 };
   } catch (e) {
     if (e instanceof Error && e.message === "decode") {
       throw new Error("could not render the page — a remote image may be blocking export");
@@ -436,6 +453,30 @@ export async function objectsToRasterBlob(
 
 export { downloadBlob };
 
+/** output px per canvas px that prints the page at `dpi` */
+export const scaleForDpiOf = (page: PageBounds, dpi: number): number => (physicalPage(page).w * dpi) / page.w;
+
+/** The dpi actually delivered on this device (a phone may cap the pixels). */
+export function effectiveDpi(page: PageBounds, dpi: number): number {
+  const asked = scaleForDpiOf(page, dpi);
+  return (dpi * fitRasterScale(page.w, page.h, asked, rasterAreaLimit())) / asked;
+}
+
+async function stampDpi(blob: Blob, format: RasterFormat, dpi: number): Promise<Blob> {
+  try {
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    const out = format === "jpeg" ? withJpegDpi(bytes, dpi) : withPngDpi(bytes, dpi);
+    return new Blob([out as BlobPart], { type: blob.type });
+  } catch {
+    return blob; // metadata is a courtesy: never fail the export for it
+  }
+}
+
+/** untitled-5x5ft-100dpi.png */
+export function printFileName(ext: string, page: PageBounds, dpi: number): string {
+  return `untitled-${printSlug(page) ?? `${Math.round(page.w)}x${Math.round(page.h)}`}-${Math.round(dpi)}dpi.${ext}`;
+}
+
 /** One-call raster download: renders then saves with the agreed filename. */
 export async function downloadRaster(
   objects: VecObject[],
@@ -446,7 +487,8 @@ export async function downloadRaster(
   const { blob, w, h, reduced } = await objectsToRasterBlob(objects, page, opts);
   const ext = opts.format === "jpeg" ? "jpg" : "png";
   // a capped export says so in its name (it is not the @3x file asked for)
-  const name = reduced ? `untitled-${w}x${h}.${ext}` : exportFileName(ext, page, scale);
+  const name = opts.dpi ? printFileName(ext, page, effectiveDpi(page, opts.dpi))
+    : reduced ? `untitled-${w}x${h}.${ext}` : exportFileName(ext, page, scale);
   await deliverFile(blob, name, { signal: opts.signal, onNeedsTap: "pending" });
   return name;
 }
@@ -454,6 +496,8 @@ export async function downloadRaster(
 export interface PdfOptions {
   /** Raster scale of the embedded image. Default 2 (sharp, modest size). */
   scale?: RasterScale;
+  /** print pages: raster resolution at the printed size (overrides scale) */
+  dpi?: number;
   /** True vector PDF via svg2pdf.js: sharp at any zoom, much smaller files.
    *  Text is outlined first (exact glyphs, arcs/paths included). Opt-in
    *  because svg2pdf drops SVG filters, so drop shadows only survive in the
@@ -463,8 +507,14 @@ export interface PdfOptions {
   signal?: AbortSignal;
 }
 
-/** px → pt: CSS px are 96dpi, PDF points are 72dpi. */
-const PX_TO_PT = 72 / 96;
+/** The PDF page: the printed size in points (screen pages: px at 96 dpi →
+ *  72 pt/in, as before). PDF stops at 200 in a side: larger prints come out
+ *  at 1:N and the file name says so. */
+export function pdfPage(page: PageBounds): { pw: number; ph: number; name: string } {
+  const p = pdfPageSize(withPrint(page));
+  const base = printSlug(page) ?? `${Math.round(page.w)}x${Math.round(page.h)}`;
+  return { pw: Math.max(1, p.pw), ph: Math.max(1, p.ph), name: p.reduceBy > 1 ? `${base}-scale-1to${p.reduceBy}` : base };
+}
 
 /** WebP images (background-removed cut-outs) re-encoded as PNG: jsPDF's
  *  WebP path isn't relied on to keep transparency, PNG's is (SMask). */
@@ -495,8 +545,7 @@ async function downloadVectorPDF(objects: VecObject[], page: PageBounds, signal?
   if (!el || el.tagName.toLowerCase() !== "svg") throw new Error("could not build the page SVG");
   const { jsPDF } = await import("jspdf");
   await import("svg2pdf.js"); // registers jsPDF.prototype.svg
-  const pw = Math.max(1, page.w * PX_TO_PT);
-  const ph = Math.max(1, page.h * PX_TO_PT);
+  const { pw, ph, name: sized } = pdfPage(page);
   const pdf = new jsPDF({
     orientation: page.w > page.h ? "landscape" : "portrait",
     unit: "pt",
@@ -504,7 +553,7 @@ async function downloadVectorPDF(objects: VecObject[], page: PageBounds, signal?
     compress: true,
   });
   await pdf.svg(el, { x: 0, y: 0, width: pw, height: ph });
-  const name = `untitled-${Math.round(page.w)}x${Math.round(page.h)}-vector.pdf`;
+  const name = `untitled-${sized}-vector.pdf`;
   await deliverFile(pdf.output("blob"), name, { signal, onNeedsTap: "pending" });
   return name;
 }
@@ -533,6 +582,7 @@ export async function downloadPDF(
   const { blob, w: rw, h: rh, reduced } = await objectsToRasterBlob(objects, page, {
     format: "png",
     scale,
+    dpi: opts?.dpi,
     transparent: false,
   });
   const dataUrl = await new Promise<string>((resolve, reject) => {
@@ -542,10 +592,7 @@ export async function downloadPDF(
     r.readAsDataURL(blob);
   });
   const { jsPDF } = await import("jspdf");
-  // px → pt: CSS px are 96dpi, PDF points are 72dpi
-  const k = 72 / 96;
-  const pw = Math.max(1, page.w * k);
-  const ph = Math.max(1, page.h * k);
+  const { pw, ph, name: sized } = pdfPage(page);
   const pdf = new jsPDF({
     orientation: page.w > page.h ? "landscape" : "portrait",
     unit: "pt",
@@ -554,7 +601,8 @@ export async function downloadPDF(
   });
   pdf.addImage(dataUrl, "PNG", 0, 0, pw, ph);
   // a reduced raster says so in its name (it is not the @3x file asked for)
-  const name = reduced ? `untitled-${rw}x${rh}.pdf` : exportFileName("pdf", page, scale);
+  const name = opts?.dpi ? `untitled-${sized}-${Math.round(effectiveDpi(page, opts.dpi))}dpi.pdf`
+    : reduced ? `untitled-${rw}x${rh}.pdf` : exportFileName("pdf", page, scale);
   await deliverFile(pdf.output("blob"), name, { signal: opts?.signal, onNeedsTap: "pending" });
   return name;
 }

@@ -6,9 +6,15 @@ import {
   downloadPDF,
   downloadRaster,
   downloadSVG,
+  effectiveDpi,
   exportFileName,
+  pdfPage,
+  printFileName,
+  scaleForDpiOf,
   type RasterScale,
 } from "../canvas/export";
+import { DPI_CHOICES, presetDim, recommendedDpi } from "../canvas/printSize";
+import { physicalPage, withPrint } from "../canvas/templates/presets";
 import { rangeFill } from "./rangeFill";
 
 type Format = "png" | "jpeg" | "pdf" | "svg";
@@ -17,6 +23,11 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
   const page = useDoc((s) => s.page);
   const [format, setFormat] = useState<Format>("png");
   const [scale, setScale] = useState<RasterScale>(2);
+  // print pages export by dpi at their real size (a 5×5 ft flex at 100 dpi)
+  const phys = physicalPage(page);
+  const isPrint = !!phys.print;
+  const [dpi, setDpi] = useState<number>(() => recommendedDpi(phys.w, phys.h));
+  const sizeText = presetDim(withPrint(page));
   const [transparent, setTransparent] = useState(false);
   const [quality, setQuality] = useState(92);
   const [pdfVector, setPdfVector] = useState(false);
@@ -56,7 +67,10 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
 
   const ext = format === "jpeg" ? "jpg" : format;
   const preview =
-    format === "svg"
+    isPrint && format !== "svg" && !(format === "pdf" && pdfVector)
+      ? format === "pdf" ? `untitled-${pdfPage(page).name}-${Math.round(effectiveDpi(page, dpi))}dpi.pdf` : printFileName(ext, page, effectiveDpi(page, dpi))
+      : format === "pdf" && pdfVector && isPrint ? `untitled-${pdfPage(page).name}-vector.pdf`
+      : format === "svg"
       ? `untitled-${Math.round(page.w)}x${Math.round(page.h)}.svg`
       : format === "pdf" && pdfVector
         ? `untitled-${Math.round(page.w)}x${Math.round(page.h)}-vector.pdf`
@@ -64,8 +78,9 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
           ? `untitled-${Math.round(page.w * fitRasterScale(page.w, page.h, scale, rasterAreaLimit()))}x${Math.round(page.h * fitRasterScale(page.w, page.h, scale, rasterAreaLimit()))}.${ext}`
           : exportFileName(ext, page, scale);
   // what this device can actually encode (phones: ~16M px)
-  const effScale = fitRasterScale(page.w, page.h, scale, rasterAreaLimit());
-  const reduced = effScale < scale;
+  const askedScale = isPrint ? scaleForDpiOf(page, dpi) : scale;
+  const effScale = fitRasterScale(page.w, page.h, askedScale, rasterAreaLimit());
+  const reduced = effScale < askedScale * 0.999;
   const pxW = Math.round(page.w * effScale);
   const pxH = Math.round(page.h * effScale);
 
@@ -81,11 +96,12 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
       if (format === "svg") {
         await downloadSVG(st.objects, st.page, { transparent, outlineText: svgOutline, signal: ac.signal });
       } else if (format === "pdf") {
-        await downloadPDF(st.objects, st.page, { scale, vector: pdfVector, signal: ac.signal });
+        await downloadPDF(st.objects, st.page, { scale, ...(isPrint ? { dpi } : {}), vector: pdfVector, signal: ac.signal });
       } else {
         await downloadRaster(st.objects, st.page, {
           format,
           scale,
+          ...(isPrint ? { dpi } : {}),
           transparent: format === "png" && transparent,
           quality: format === "jpeg" ? clampQuality(quality / 100) : undefined,
           signal: ac.signal,
@@ -123,7 +139,7 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
       <div className="vl-export-scrim" onClick={close} />
       <div className="vl-export" role="dialog" aria-modal="true" aria-label="Export design">
         <div className="vl-export-title">
-          Export <span className="vl-menu-note">{page.w}×{page.h}</span>
+          Export <span className="vl-menu-note">{isPrint ? `prints at ${sizeText}` : `${page.w}×${page.h}`}</span>
         </div>
 
         <div className="vl-menu-group">Format</div>
@@ -142,7 +158,22 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
 
         {!(format === "svg" || (format === "pdf" && pdfVector)) ? (
           <>
-            <div className="vl-menu-group">Resolution</div>
+            <div className="vl-menu-group">{isPrint ? "Print resolution" : "Resolution"}</div>
+            {isPrint ? (
+            <div className="vl-export-formats">
+              {DPI_CHOICES.map((d) => (
+                <button
+                  key={d}
+                  className={`vl-size-btn${dpi === d ? " active" : ""}`}
+                  onClick={() => setDpi(d)}
+                  aria-pressed={dpi === d}
+                  title={`${Math.round(phys.w * d)}×${Math.round(phys.h * d)} px${d === recommendedDpi(phys.w, phys.h) ? " · recommended for this size" : ""}`}
+                >
+                  {d} dpi{d === recommendedDpi(phys.w, phys.h) ? " ★" : ""}
+                </button>
+              ))}
+            </div>
+            ) : (
             <div className="vl-export-formats">
               {([1, 2, 3] as RasterScale[]).map((s) => (
                 <button
@@ -156,14 +187,15 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
                 </button>
               ))}
             </div>
+            )}
             <div className="vl-menu-note" style={{ padding: "2px 10px" }}>
-              {pxW}×{pxH} px
+              {pxW}×{pxH} px{isPrint && ` · ${sizeText} at ${Math.round(effectiveDpi(page, dpi))} dpi`}
               {reduced && <span style={{ display: "block" }}>reduced to fit this device's image limit</span>}
             </div>
           </>
         ) : (
           <div className="vl-menu-note" style={{ padding: "2px 10px" }}>
-            Vector output — sharp at any size
+            Vector output — sharp at any size{isPrint && format === "pdf" && ` · page size ${sizeText}`}
           </div>
         )}
 

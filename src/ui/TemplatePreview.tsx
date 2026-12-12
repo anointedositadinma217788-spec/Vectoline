@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { presetById } from "../canvas/templates/presets";
+import { presetById, presetPage } from "../canvas/templates/presets";
 import { useTemplates } from "../canvas/templates/load";
 import { buildTemplate, trackTemplatePhotos } from "../canvas/templates/prepare";
 import { objectsToSVG } from "../canvas/export";
@@ -54,7 +54,7 @@ export default function TemplatePreview({ id, onClose }: { id: string; onClose: 
     setBusy(false);
     // loadDoc (not applyTemplate): a fresh project must not carry the previous
     // project's canvas in its undo history (Ctrl+Z would bring it back)
-    useDoc.getState().loadDoc({ w: p.w, h: p.h, name: p.name, presetId: p.id }, objects);
+    useDoc.getState().loadDoc(presetPage(p), objects);
     trackTemplatePhotos(objects);
     // null = library full: stay on Home, where the error shows
     if (useLibrary.getState().saveCurrent(t.name) === null && useLibrary.getState().view === "home") return;

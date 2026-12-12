@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { MotionConfig, m as motion } from "framer-motion";
 import { Menu as MenuIcon, Moon, Sun, X } from "lucide-react";
 import { setting } from "../../settings/store";
-import { presetById } from "../../canvas/templates/presets";
+import { presetById, presetPage } from "../../canvas/templates/presets";
 import { useDoc } from "../../store/doc";
 import { useLibrary } from "../../store/library";
 import { toggleTheme, useTheme } from "../theme";
@@ -42,7 +42,7 @@ function useStillHero(): boolean {
 /** Start a fresh blank project (loadDoc, not newDoc: no inherited size/undo). */
 export function startBlank(presetId = "a4") {
   const p = presetById(presetId) ?? presetById("a4")!;
-  useDoc.getState().loadDoc({ w: p.w, h: p.h, name: p.name, presetId: p.id }, []);
+  useDoc.getState().loadDoc(presetPage(p), []);
   useLibrary.getState().saveCurrent("Untitled project");
 }
 

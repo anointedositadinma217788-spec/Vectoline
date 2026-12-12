@@ -3,18 +3,12 @@ import { m as motion } from "framer-motion";
 import { ChevronDown, Plus } from "lucide-react";
 import { useDoc } from "../../store/doc";
 import { useLibrary } from "../../store/library";
-import { presetById } from "../../canvas/templates/presets";
-import { guessPreset, titleFromPrompt } from "./thumbs";
+import { presetById, presetPage } from "../../canvas/templates/presets";
+import PageSizePanel, { type ChosenPage } from "../PageSizePanel";
+import { guessPreset, sizeFromBrief, titleFromPrompt } from "./thumbs";
 import { rise } from "./motion";
 import PresetPicker from "./PresetPicker";
 import { LiquidPools, useLiquid } from "../brand/liquid";
-
-function flash(msg: string) {
-  useDoc.setState({ jimooError: msg });
-  setTimeout(() => {
-    if (useDoc.getState().jimooError === msg) useDoc.setState({ jimooError: "" });
-  }, 3000);
-}
 
 /** Open/close a popover: outside press + Escape close it, focus returns. */
 function usePopover() {
@@ -38,26 +32,16 @@ function usePopover() {
 function StartMenu() {
   const saveCurrent = useLibrary((s) => s.saveCurrent);
   const pop = usePopover();
-  const [cw, setCw] = useState("794");
-  const [ch, setCh] = useState("1123");
 
   // loadDoc (not newDoc + setPage): a fresh project must not inherit the
   // previous project's page size or undo history
-  const start = (page: { w: number; h: number; name: string; presetId: string }) => {
+  const start = (page: ChosenPage) => {
     useDoc.getState().loadDoc(page, []);
     saveCurrent("Untitled project");
   };
   const fromPreset = (id: string) => {
     const p = presetById(id);
-    if (p) start({ w: p.w, h: p.h, name: p.name, presetId: p.id });
-  };
-  const custom = () => {
-    const w = Math.round(Number(cw)), h = Math.round(Number(ch));
-    if (!Number.isFinite(w) || !Number.isFinite(h) || w < 72 || h < 72 || w > 4800 || h > 4800) {
-      flash("canvas size must be 72–4800 px");
-      return;
-    }
-    start({ w, h, name: `${w}×${h}`, presetId: "custom" });
+    if (p) start(presetPage(p));
   };
 
   return (
@@ -80,22 +64,7 @@ function StartMenu() {
           selected={null}
           onPick={fromPreset}
           onClose={() => pop.close()}
-          footer={
-            <form
-              className="vh-pp-custom"
-              onSubmit={(e) => {
-                e.preventDefault();
-                custom();
-              }}
-            >
-              <span className="vh-pp-custom-lbl">Custom size</span>
-              <input value={cw} onChange={(e) => setCw(e.target.value)} aria-label="Width px" inputMode="numeric" />
-              <span aria-hidden="true">×</span>
-              <input value={ch} onChange={(e) => setCh(e.target.value)} aria-label="Height px" inputMode="numeric" />
-              <span className="vh-pp-custom-unit">px</span>
-              <button type="submit" className="vl-button vl-button-primary vl-button-sm">Create</button>
-            </form>
-          }
+          footer={<PageSizePanel initial={{ w: 5760, h: 5760, print: { w: 5, h: 5, unit: "ft" } }} applyLabel="Create" onApply={(page) => start(page)} />}
         />
       )}
     </div>
@@ -103,9 +72,9 @@ function StartMenu() {
 }
 
 /** "Design type": the page the brief is built on (auto = guessed from it). */
-function TypeMenu({ kind, setKind }: { kind: string; setKind: (k: string) => void }) {
+function TypeMenu({ kind, setKind, custom, setCustom }: { kind: string; setKind: (k: string) => void; custom: ChosenPage | null; setCustom: (p: ChosenPage) => void }) {
   const pop = usePopover();
-  const p = kind === "auto" ? null : presetById(kind);
+  const p = kind === "auto" ? null : kind === "custom" ? custom : presetById(kind);
   return (
     <div className="vh-start" ref={pop.wrap}>
       <button
@@ -115,7 +84,7 @@ function TypeMenu({ kind, setKind }: { kind: string; setKind: (k: string) => voi
         onClick={() => pop.setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={pop.open}
-        title={p ? `${p.name} · ${p.w}×${p.h}px` : "Choose a design type"}
+        title={p ? `${p.name} · canvas ${p.w}×${p.h}px` : "Choose a design type"}
       >
         <span>{p ? p.name : "Design type"}</span>
         <ChevronDown size={15} aria-hidden="true" />
@@ -130,6 +99,13 @@ function TypeMenu({ kind, setKind }: { kind: string; setKind: (k: string) => voi
             pop.close();
           }}
           onClose={() => pop.close()}
+          footer={
+            <PageSizePanel
+              initial={custom ?? { w: 5760, h: 5760, print: { w: 5, h: 5, unit: "ft" } }}
+              applyLabel="Use this size"
+              onApply={(page) => { setCustom(page); setKind("custom"); pop.close(); }}
+            />
+          }
         />
       )}
     </div>
@@ -145,6 +121,7 @@ function TypeMenu({ kind, setKind }: { kind: string; setKind: (k: string) => voi
 export default function PromptBox({ seed = null }: { seed?: { text: string; n: number } | null }) {
   const [draft, setDraft] = useState("");
   const [kind, setKind] = useState("auto");
+  const [custom, setCustom] = useState<ChosenPage | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const formRef = useLiquid<HTMLFormElement>(draft);
   // grow with the text, including seeded text and the reset after sending
@@ -168,8 +145,9 @@ export default function PromptBox({ seed = null }: { seed?: { text: string; n: n
       inputRef.current?.focus();
       return;
     }
-    const p = (kind !== "auto" && presetById(kind)) || presetById(guessPreset(text)) || presetById("a4")!;
-    useDoc.getState().loadDoc({ w: p.w, h: p.h, name: p.name, presetId: p.id }, []);
+    const page = kind === "custom" && custom ? custom
+      : (kind === "auto" && sizeFromBrief(text)) || presetPage((kind !== "auto" && presetById(kind)) || presetById(guessPreset(text)) || presetById("a4")!);
+    useDoc.getState().loadDoc(page, []);
     const lib = useLibrary.getState();
     lib.setPendingPrompt(text);
     // also switches to the editor; null + still home = library full
@@ -204,7 +182,7 @@ export default function PromptBox({ seed = null }: { seed?: { text: string; n: n
         />
         <div className="vh-prompt-row">
           <StartMenu />
-          <TypeMenu kind={kind} setKind={setKind} />
+          <TypeMenu kind={kind} setKind={setKind} custom={custom} setCustom={setCustom} />
           <button type="submit" className="vl-button vl-button-primary vl-prism-edge vh-create" disabled={!draft.trim()} title="Create (Enter)">
             Create
           </button>

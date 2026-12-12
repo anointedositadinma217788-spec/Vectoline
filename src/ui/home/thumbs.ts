@@ -1,6 +1,7 @@
 // Home helpers: template thumbnails (built once, shared by the gallery and the
 // hero wall) and the prompt → page-size guess for "Describe a design".
 import { presetById } from "../../canvas/templates/presets";
+import { describePrint, pageForPrint, printSizeError, pxSizeError, type PrintSize } from "../../canvas/printSize";
 import type { Template } from "../../canvas/templates";
 import { objectsToSVG, type PageBounds } from "../../canvas/export";
 import type { VecObject } from "../../canvas/types";
@@ -161,6 +162,10 @@ const FORMAT_RULES: [RegExp, string][] = [
   [/\b(instagram|insta|ig)\b|\bsquare\b|\bcarousel\b|\bsocial post\b/, "sq"],
   [/\bposter\b/, "poster"],
   [/\bflyers?\b|\bleaflet\b/, "flyer"],
+  // print banners (sold by the foot) before the screen "banner"
+  [/\broll[- ]?up\b|\bpull[- ]?up banner\b|\bretractable banner\b|\bx[- ]banner\b/, "rollup"],
+  [/\bbackdrop\b|\bstep[- ]and[- ]repeat\b|\bpress wall\b/, "backdrop"],
+  [/\bflex\b|\bvinyl banner\b|\bshop banner\b|\bprinted banner\b/, "flex3x4"],
   [/\b(banner|slide|presentation|deck|desktop wallpaper|16:9)\b/, "hd"],
   [/\ba3\b/, "a3"],
   [/\ba5\b/, "a5"],
@@ -187,4 +192,23 @@ export function titleFromPrompt(prompt: string): string {
   const cut = first.slice(0, 42);
   const sp = cut.lastIndexOf(" ");
   return `${(sp > 20 ? cut.slice(0, sp) : cut).trim()}…`;
+}
+
+const UNIT_WORD: Record<string, "ft" | "in" | "cm" | "px"> = {
+  ft: "ft", feet: "ft", foot: "ft", "'": "ft", in: "in", inch: "in", inches: "in", '"': "in", cm: "cm", px: "px",
+};
+const SIZE_RE = /(\d+(?:\.\d+)?)\s*(ft|feet|foot|inch(?:es)?|in|cm|px|'|")?\.?\s*(?:x|×|by)\s*(\d+(?:\.\d+)?)\s*(ft|feet|foot|inch(?:es)?|in|cm|px|'|")(?![a-z])/i;
+
+/** An explicit size in a brief — "a 5x5 ft flex", "6 by 4 feet banner",
+ *  "18 x 24 inch poster", "1080x1080px" — as a page, or null. */
+export function sizeFromBrief(prompt: string): { w: number; h: number; name: string; presetId: string; print?: PrintSize } | null {
+  const m = prompt.match(SIZE_RE);
+  if (!m) return null;
+  const unit = UNIT_WORD[(m[4] ?? m[2]).toLowerCase()];
+  const w = Number(m[1]), h = Number(m[3]);
+  if (!unit || !(w > 0) || !(h > 0)) return null;
+  if (unit === "px") return pxSizeError(Math.round(w), Math.round(h)) ? null : { w: Math.round(w), h: Math.round(h), name: `${Math.round(w)}×${Math.round(h)}`, presetId: "custom" };
+  if (printSizeError(w, h, unit)) return null;
+  const p = pageForPrint(w, h, unit);
+  return { ...p, name: describePrint(p.print), presetId: "custom" };
 }

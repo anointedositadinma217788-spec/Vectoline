@@ -4,7 +4,7 @@ import { layoutText, measureTextBlock, nearestWeight, FONTS, applySpanStyle, syn
 // FIX LAYER v2 (full-access): visibility REPAIR only — never blocks/drops/caps.
 // Delete/arrange stay unrestricted; hollow rings + text contrast are fixed.
 import { keepTransparentFill, repairFreshText, liftBuriedTexts } from "./visibility-fix";
-import { presetById } from "../canvas/templates/presets";
+import { presetById, presetPage } from "../canvas/templates/presets";
 import { applyCombine, combineObjects, type BooleanMode } from "../canvas/boolean";
 import { clipFollowDeltas, clipRefOf, isClipFrame, nestManyError } from "../canvas/clip";
 import type { CanvasAction, ClipFrameSpec, StackItem } from "./client";
@@ -507,7 +507,7 @@ export function applyAgentActions(
         if (!p) break;
         // setPage pushes its own history — no extra checkpoint
         const before = pastLen();
-        st.setPage({ w: p.w, h: p.h, name: p.name, presetId: p.id });
+        st.setPage({ print: undefined, ...presetPage(p) });
         if (pastLen() > before) applied++;
         break;
       }

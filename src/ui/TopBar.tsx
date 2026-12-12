@@ -4,7 +4,10 @@ import { flashStatus, useDoc } from "../store/doc";
 import { objectsToSVG } from "../canvas/export";
 import ExportDialog from "./ExportDialog";
 import { autosaveLocked, backupWithStatus, downloadQuarantinedAutosave, goHomeSafe, hasAutosaveBackup, openVLFile, saveProject, saveVLFile } from "../store/persist";
-import { PRESETS, presetById } from "../canvas/templates/presets";
+import { GROUP_LABEL, PRESET_GROUPS, PRESETS, presetById, presetPage, withPrint } from "../canvas/templates/presets";
+import { presetDim } from "../canvas/printSize";
+import { fitObjectsToPage } from "../canvas/fitToPage";
+import PageSizePanel, { type ChosenPage } from "./PageSizePanel";
 import { useTemplates } from "../canvas/templates/load";
 import { buildTemplate, trackTemplatePhotos } from "../canvas/templates/prepare";
 import { useLibrary } from "../store/library";
@@ -42,8 +45,8 @@ export default function TopBar() {
   // the template list loads when its menu first opens (own chunk)
   const templates = useTemplates(menu === "templates");
   const [showExport, setShowExport] = useState(false);
-  const [cw, setCw] = useState("794");
-  const [ch, setCh] = useState("1123");
+  // Canvas size…: carry the design to the new size (default) or keep it in place
+  const [scaleDesign, setScaleDesign] = useState(true);
   const fileRef = useRef<HTMLInputElement>(null);
   const theme = useTheme();
   // phone shell: a compact bar (menu, name, undo/redo, export); Home, SVG,
@@ -60,22 +63,23 @@ export default function TopBar() {
     else flashStatus("clipboard blocked by browser", 3000);
   };
 
-  const applyPreset = (id: string) => {
-    const p = presetById(id);
-    if (!p) return;
-    useDoc.getState().setPage({ w: p.w, h: p.h, name: p.name, presetId: p.id });
+  /** one undo step: the page, and (when asked) the design scaled + centred onto it */
+  const resizeTo = (next: ChosenPage) => {
+    const st = useDoc.getState();
+    const page = { ...st.page, ...next, print: next.print };
+    if (!page.print) delete page.print;
+    if (scaleDesign && st.objects.length > 0 && (next.w !== st.page.w || next.h !== st.page.h)) {
+      st.commitProject(page, fitObjectsToPage(st.objects, st.page, next), true);
+      useDoc.setState({ selection: [] });
+    } else {
+      st.setPage(page);
+    }
     close();
   };
 
-  const applyCustom = () => {
-    const w = Math.round(Number(cw));
-    const h = Math.round(Number(ch));
-    if (!Number.isFinite(w) || !Number.isFinite(h) || w < 72 || h < 72 || w > 4800 || h > 4800) {
-      flashStatus("canvas size must be 72–4800 px", 3000);
-      return;
-    }
-    useDoc.getState().setPage({ w, h, name: `${w}×${h}`, presetId: "custom" });
-    close();
+  const applyPreset = (id: string) => {
+    const p = presetById(id);
+    if (p) resizeTo(presetPage(p));
   };
 
   const applyTemplate = async (id: string) => {
@@ -87,7 +91,7 @@ export default function TopBar() {
     // fonts first: the template measures its text with the real faces
     const objects = (await buildTemplate(t))?.objects ?? t.build(p.w, p.h);
     if (!useLibrary.getState().stashCanvas()) return;
-    useDoc.getState().applyTemplate({ w: p.w, h: p.h, name: p.name, presetId: p.id }, objects);
+    useDoc.getState().applyTemplate(presetPage(p), objects);
     trackTemplatePhotos(objects);
   };
 
@@ -96,14 +100,8 @@ export default function TopBar() {
     close();
   };
 
-  const openSize = () => {
-    const st = useDoc.getState();
-    setCw(String(st.page.w));
-    setCh(String(st.page.h));
-    setMenu("size");
-  };
-
-  const groups = ["Print", "Social", "Web"] as const;
+  const openSize = () => setMenu("size");
+  const pageDim = presetDim(withPrint(page));
 
   return (
     <header className={`vl-top${phone ? " compact" : ""}`}>
@@ -129,7 +127,7 @@ export default function TopBar() {
           <ChevronDown className="vl-wordmark-caret" size={14} aria-hidden="true" />
         </button>
       )}
-      <span className="vl-project" title={`${page.name} · ${page.w}×${page.h} · ${count} object${count === 1 ? "" : "s"}`}>
+      <span className="vl-project" title={`${page.name} · ${pageDim} · ${count} object${count === 1 ? "" : "s"}`}>
         <span className="vl-project-name">{title}</span>
         <span className="vl-project-sep" aria-hidden="true">/</span>
         <span className={`vl-project-state${dirty && !justSaved ? " saving" : ""}`} role="status">{justSaved ? "Saved" : dirty ? "Saving…" : "All changes saved"}</span>
@@ -148,7 +146,7 @@ export default function TopBar() {
           title="Canvas size"
         >
           {page.presetId !== "custom" && <span className="vl-size-chip-name">{page.name}</span>}
-          <span className="vl-size-chip-dim">{page.w} × {page.h} px</span>
+          <span className="vl-size-chip-dim" title={`canvas ${page.w} × ${page.h} px`}>{pageDim}</span>
           <ChevronDown size={14} aria-hidden="true" />
         </button>
       )}
@@ -156,7 +154,7 @@ export default function TopBar() {
       {menu && (
         <>
           <div className="vl-menu-scrim" onClick={close} />
-          <div className={`vl-menu${atChip && menu === "size" ? " at-chip" : ""}`} role="menu" aria-label={atChip && menu === "size" ? "Canvas size" : "File menu"}>
+          <div className={`vl-menu${atChip && menu === "size" ? " at-chip" : ""}${menu === "size" ? " vl-size-menu" : ""}`} role="menu" aria-label={atChip && menu === "size" ? "Canvas size" : "File menu"}>
             {menu === "file" && (
               <>
                 <button className="vl-menu-item" role="menuitem" onClick={newBlank}>
@@ -204,7 +202,7 @@ export default function TopBar() {
                   New from template <span>▸</span>
                 </button>
                 <button className="vl-menu-item" role="menuitem" onClick={openSize}>
-                  Canvas size… <span className="vl-menu-note">{page.w}×{page.h}</span>
+                  Canvas size… <span className="vl-menu-note">{pageDim}</span>
                 </button>
                 <div className="vl-menu-sep" />
                 <button
@@ -246,16 +244,20 @@ export default function TopBar() {
               <>
                 <button className="vl-menu-item back" role="menuitem" onClick={() => setMenu("file")}>◂ BACK</button>
                 <div className="vl-menu-sep" />
-                {groups.map((g) => (
+                <label className="ps-check vl-size-scale">
+                  <input type="checkbox" checked={scaleDesign} onChange={(e) => setScaleDesign(e.target.checked)} />
+                  <span>Scale my design to fit the new size</span>
+                </label>
+                {PRESET_GROUPS.map((g) => (
                   <div key={g}>
-                    <div className="vl-menu-group">{g.toUpperCase()}</div>
+                    <div className="vl-menu-group">{GROUP_LABEL[g].toUpperCase()}</div>
                     <div className="vl-size-grid">
                       {PRESETS.filter((p) => p.group === g).map((p) => (
                         <button
                           key={p.id}
                           className={`vl-size-btn${page.presetId === p.id ? " active" : ""}`}
                           onClick={() => applyPreset(p.id)}
-                          title={`${p.w}×${p.h}`}
+                          title={`${presetDim(p)} · canvas ${p.w}×${p.h} px`}
                         >
                           {p.name}
                         </button>
@@ -264,15 +266,7 @@ export default function TopBar() {
                   </div>
                 ))}
                 <div className="vl-menu-sep" />
-                <div className="vl-size-custom">
-                  <input value={cw} onChange={(e) => setCw(e.target.value)} aria-label="Width px" />
-                  <span>×</span>
-                  <input value={ch} onChange={(e) => setCh(e.target.value)} aria-label="Height px" />
-                  <button className="vl-btn primary" onClick={applyCustom}>Set</button>
-                </div>
-                <div className="vl-menu-note" style={{ padding: "6px 10px" }}>
-                  72–4800 px · 96dpi · resize never moves objects
-                </div>
+                <PageSizePanel key={`${page.w}x${page.h}`} initial={withPrint(page)} compare={withPrint(page)} applyLabel="Resize" onApply={(p) => resizeTo(p)} />
               </>
             )}
           </div>

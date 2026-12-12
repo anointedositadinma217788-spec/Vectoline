@@ -35,8 +35,8 @@ import ProviderSwitch from "./jimoo/ProviderSwitch";
 import StudioToggle from "./jimoo/StudioToggle";
 import { getStoredProvider, storeProvider, modelName, brandText, type ProviderChoice } from "../ai/provider-settings";
 import { setting } from "../settings/store";
-import { matchPreset } from "./home/thumbs";
-import { presetById } from "../canvas/templates/presets";
+import { matchPreset, sizeFromBrief } from "./home/thumbs";
+import { presetById, presetPage } from "../canvas/templates/presets";
 import type { Page } from "../store/doc";
 import {
   runStudio,
@@ -490,10 +490,18 @@ function JimooPanel({ count, err }: { count: number; err: string }) {
           const brain = studioBrain(getStoredProvider(), lastProviders()?.active ?? (isLiveProvider(provider) ? provider : null)) ?? "claude";
           // a brief that names a format ("instagram post") sets the page —
           // only on a truly empty canvas, inside the turn's one undo step
-          const preset = !editing && doc.objects.length === 0 ? presetById(matchPreset(text) ?? "") : undefined;
-          const target: Page | null = preset && (preset.w !== doc.page.w || preset.h !== doc.page.h || preset.id !== doc.page.presetId)
-            ? { ...doc.page, w: preset.w, h: preset.h, name: preset.name, presetId: preset.id }
-            : null;
+          // an explicit size ("5x5 ft flex") wins; a print size the person chose
+          // (custom + print) is never swapped for a preset the words suggest
+          const empty = !editing && doc.objects.length === 0;
+          const sized = empty ? sizeFromBrief(text) : null;
+          const chosenPrint = doc.page.presetId === "custom" && !!doc.page.print;
+          const preset = empty && !sized && !chosenPrint ? presetById(matchPreset(text) ?? "") : undefined;
+          const target: Page | null = sized && (sized.w !== doc.page.w || sized.h !== doc.page.h || JSON.stringify(sized.print) !== JSON.stringify(doc.page.print))
+            ? { ...doc.page, ...sized, print: sized.print }
+            : preset && (preset.w !== doc.page.w || preset.h !== doc.page.h || preset.id !== doc.page.presetId)
+              ? { ...doc.page, ...presetPage(preset), print: preset.print }
+              : null;
+          if (target && !target.print) delete target.print;
           const pg = target ?? doc.page;
           const studioPage = { w: pg.w, h: pg.h, presetId: pg.presetId, name: pg.name, ...(pg.fill ? { fill: pg.fill } : {}) };
           const commit = beginStudioCommit(editing ? { replaceTag: editing.tag } : { page: target });
