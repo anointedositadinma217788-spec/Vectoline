@@ -2,6 +2,7 @@
 // blur+shadow filter defs, export, load normalization, and the shared
 // apply helpers' undo behaviour.
 // Run: node --import ./bench/loader.mjs bench/check-blur.ts
+import { readFileSync } from "node:fs";
 import { useDoc } from "../src/store/doc.ts";
 import { sanitizeBlur, type VecObject } from "../src/canvas/types.ts";
 import {
@@ -27,7 +28,7 @@ const SHADOW = { color: "#000000", dx: 0, dy: 6, blur: 10, opacity: 0.45 };
 // ---- sanitizeBlur
 check("valid radius passes (0.1 steps)", sanitizeBlur(12) === 12 && sanitizeBlur(12.26) === 12.3);
 check("0/absent/garbage mean sharp (undefined)", sanitizeBlur(0) === undefined && sanitizeBlur(undefined) === undefined && sanitizeBlur("12") === undefined && sanitizeBlur(NaN) === undefined);
-check("over-cap clamps to 64, negative drops", sanitizeBlur(9999) === 64 && sanitizeBlur(-4) === undefined);
+check("over-cap clamps to 100, negative drops", sanitizeBlur(9999) === 100 && sanitizeBlur(-4) === undefined);
 
 // ---- filter defs: blur-only, shadow-only (historic), composed
 {
@@ -58,7 +59,7 @@ check("over-cap clamps to 64, negative drops", sanitizeBlur(9999) === 64 && sani
     rect("ok", { blur: 18 }), rect("zero", { blur: 0 }), rect("junk", { blur: "soft" } as object), rect("huge", { blur: 5000 }),
   ] as VecObject[]);
   const byId = new Map(st().objects.map((o) => [o.id, o]));
-  check("loadDoc sanitizes blur per object", byId.get("ok")?.blur === 18 && byId.get("zero")?.blur === undefined && byId.get("junk")?.blur === undefined && byId.get("huge")?.blur === 64);
+  check("loadDoc sanitizes blur per object", byId.get("ok")?.blur === 18 && byId.get("zero")?.blur === undefined && byId.get("junk")?.blur === undefined && byId.get("huge")?.blur === 100);
 }
 
 // ---- apply helpers: one undo step per change, no dead steps, key omitted on clear
@@ -82,11 +83,23 @@ check("over-cap clamps to 64, negative drops", sanitizeBlur(9999) === 64 && sani
 // ---- click-path defaults: garbage toolOpts can never no-op a click
 {
   check("blurRadiusForClick: garbage falls back to the default 12", blurRadiusForClick({ blurRadius: undefined }) === 12 && blurRadiusForClick({ blurRadius: NaN }) === 12 && blurRadiusForClick({ blurRadius: "9" }) === 12 && blurRadiusForClick({ blurRadius: -5 }) === 12 && blurRadiusForClick({}) === 12);
-  check("blurRadiusForClick: explicit 0 stays 0 (remove), valid/clamped pass through", blurRadiusForClick({ blurRadius: 0 }) === 0 && blurRadiusForClick({ blurRadius: 20 }) === 20 && blurRadiusForClick({ blurRadius: 9999 }) === 64);
+  check("blurRadiusForClick: explicit 0 stays 0 (remove), valid/clamped pass through", blurRadiusForClick({ blurRadius: 0 }) === 0 && blurRadiusForClick({ blurRadius: 20 }) === 20 && blurRadiusForClick({ blurRadius: 9999 }) === 100);
   const sh0 = shadowForClick({});
   check("shadowForClick: empty opts give the documented defaults", sh0.dx === EFFECT_DEFAULT_SHADOW.dx && sh0.dy === EFFECT_DEFAULT_SHADOW.dy && sh0.blur === EFFECT_DEFAULT_SHADOW.blur && sh0.opacity === 0.45 && sh0.color === EFFECT_DEFAULT_SHADOW.color);
   const sh1 = shadowForClick({ shadowDx: 8, shadowDy: NaN, shadowBlur: "x", shadowOpacity: 200 });
   check("shadowForClick: per-field fallback keeps the good fields, clamps the rest", sh1.dx === 8 && sh1.dy === EFFECT_DEFAULT_SHADOW.dy && sh1.blur === EFFECT_DEFAULT_SHADOW.blur && sh1.opacity === 1);
+}
+
+// ---- wiring guard: the on-canvas control must shield its drags from the
+// canvas gesture layer (the ZoomPill/HistoryPill pattern). Without data-ui +
+// stopPropagation, pointerdown bubbles to .vl-canvas: releaseFieldFocus
+// blurs the slider mid-drag and the touch layer steals the gesture — the
+// "stiff slider" bug (2026-12-15).
+{
+  const src = readFileSync(new URL("../src/ui/EffectsControl.tsx", import.meta.url), "utf8");
+  check("EffectsControl roots carry data-ui (touch layer skips them)", (src.match(/data-ui=""/g) ?? []).length >= 2);
+  check("EffectsControl roots stop pointerdown (canvas must not gesture under them)", (src.match(/onPointerDown=\{\(e\) => e\.stopPropagation\(\)\}/g) ?? []).length >= 2);
+  check("blur slider uses the shared MAX_BLUR (100) top stop", src.includes("max={MAX_BLUR}") && src.includes("rangeFill(shown, 0, MAX_BLUR)"));
 }
 
 // ---- toolbar catalogue: Effects group with Blur + Shadow sub-tools

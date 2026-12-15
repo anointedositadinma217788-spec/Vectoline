@@ -11,6 +11,7 @@ import {
   applyBlur, applyShadow, blurRadiusForClick, clearBlur, clearShadow, shadowForClick,
 } from "../canvas/effects";
 import { BlurIcon, ShadowIcon } from "./toolIcons";
+import { MAX_BLUR } from "../canvas/types";
 import { rangeFill } from "./rangeFill";
 
 const BLUR_PRESETS = [
@@ -56,11 +57,11 @@ export default function EffectsControl() {
       }
     };
     return (
-      <div className="vl-effects-ctl" role="toolbar" aria-label="Blur strength">
+      <div className="vl-effects-ctl" data-ui="" role="toolbar" aria-label="Blur strength" onPointerDown={(e) => e.stopPropagation()}>
         <span className="vl-fx-title"><BlurIcon size={15} aria-hidden="true" /> Blur</span>
         <input
-          type="range" className="vl-fx-range" min={0} max={64} step={1} value={shown}
-          style={rangeFill(shown, 0, 64)}
+          type="range" className="vl-fx-range" min={0} max={MAX_BLUR} step={1} value={shown}
+          style={rangeFill(shown, 0, MAX_BLUR)}
           aria-label="Blur radius"
           onPointerDown={rearm} onFocus={rearm}
           onChange={(e) => setRadius(Number(e.target.value))}
@@ -117,7 +118,7 @@ export default function EffectsControl() {
     { label: "Opacity", value: Math.round((baseSh.opacity ?? 0.45) * 100), min: 0, max: 100, set: (v: number) => setSh({ opacity: v / 100 }) },
   ];
   return (
-    <div className="vl-effects-ctl vl-effects-ctl-shadow" role="toolbar" aria-label="Shadow strength">
+    <div className="vl-effects-ctl vl-effects-ctl-shadow" data-ui="" role="toolbar" aria-label="Shadow strength" onPointerDown={(e) => e.stopPropagation()}>
       <span className="vl-fx-title"><ShadowIcon size={15} aria-hidden="true" /> Shadow</span>
       <div className="vl-fx-rows">
         {rows.map((r) => (

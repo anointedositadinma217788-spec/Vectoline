@@ -64,8 +64,8 @@ export function sanitizeShadow(v: unknown): Shadow | null {
 }
 
 /** Object blur radius cap (world px, rendered stdDeviation = radius / 2 —
- *  the same convention as shadow.blur). */
-export const MAX_BLUR = 64;
+ *  the same convention as shadow.blur). 100 = the slider's top stop. */
+export const MAX_BLUR = 100;
 /** Default radius a fresh Blur-tool click applies. */
 export const DEFAULT_BLUR = 12;
 
@@ -74,7 +74,7 @@ export function isBlur(v: unknown): v is number {
   return typeof v === "number" && Number.isFinite(v) && v > 0 && v <= MAX_BLUR;
 }
 
-/** Normalize a wire blur radius (0–64, 0.1 steps). undefined = no blur
+/** Normalize a wire blur radius (0–100, 0.1 steps). undefined = no blur
  *  (0/absent/garbage all mean "sharp", never an error). */
 export function sanitizeBlur(v: unknown): number | undefined {
   if (typeof v !== "number" || !Number.isFinite(v)) return undefined;

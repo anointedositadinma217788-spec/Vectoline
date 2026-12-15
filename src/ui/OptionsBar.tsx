@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useDoc, type AlignMode } from "../store/doc";
 import FontPicker from "./FontPicker";
-import { editablePathNodes, pathNodeWorld } from "../canvas/types";
+import { editablePathNodes, MAX_BLUR, pathNodeWorld } from "../canvas/types";
 import { defaultLayoutBlueprint, normalizeLayoutBlueprint } from "../layout/blueprint";
 import type { SmartSources } from "../canvas/smart";
 import { copyText } from "./copyText";
@@ -558,7 +558,7 @@ export default function OptionsBar() {
           </span>
           <span className="vl-opts-sep" />
           <Num
-            label="Radius" value={shown} min={0} max={64} step={1}
+            label="Radius" value={shown} min={0} max={MAX_BLUR} step={1}
             placeholder={Number.isNaN(shown) ? "—" : undefined}
             undoable
             onChange={(v) =>

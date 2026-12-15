@@ -213,6 +213,26 @@ at the new production deployment.
 
 **Dependencies:** Tasks 12–14. **Files:** deployment copy only (+ this todo). **Scope:** Small.
 
+## Task 16: Un-stick the effect sliders + raise blur ceiling to 100 (2026-12-15 report)
+
+**Description:** Root cause (debugging triage): `EffectsControl` roots lacked the
+ZoomPill/HistoryPill guards (`data-ui` + `onPointerDown` stopPropagation), so slider
+drags bubbled into `.vl-canvas` — `releaseFieldFocus` blurred the slider mid-drag and
+the touch layer stole the gesture (stiff, stops mid-drag; Blur and Shadow alike).
+Added both guards to both roots. Raised `MAX_BLUR` 64 → 100 (single source in
+`types.ts`; slider + options-bar use it).
+
+**Acceptance criteria:**
+- [ ] Blur slider drags smoothly 0 → 100 on mouse and touch; Shadow sliders drag full-range.
+- [ ] `sanitizeBlur(9999) === 100`; slider `max`/`rangeFill` use `MAX_BLUR`.
+- [ ] Regression guard in `check-blur`: both control roots carry `data-ui` + stopPropagation.
+
+**Verification:** `bench/check-blur.ts` (new wiring section), build, `check-ui-contract`,
+`check-cursors`; redeploy via Task 15 flow.
+
+**Dependencies:** Task 13. **Files:** `src/ui/EffectsControl.tsx`, `src/canvas/types.ts`,
+`src/ui/OptionsBar.tsx`, `bench/check-blur.ts`. **Scope:** Small (4 files).
+
 ## Checkpoint: Phase 1.5
 - [ ] Click Blur → tiny control appears → drag slider → object softens live → one undo restores.
 - [ ] Images tool: one rail slot, Import + Stock sub-tools, phone strip agrees.
