@@ -52,7 +52,7 @@ type Pos =
   | { mode: "drop"; left: number; width: number; maxH: number; top?: number; bottom?: number };
 
 /** One row. Memoized and callback-free (the list delegates clicks), so
- *  moving the keyboard highlight re-renders two rows, not 378. Hover is
+ *  moving the keyboard highlight re-renders two rows, not the whole library. Hover is
  *  plain CSS: it never moves the highlight or scrolls the list. */
 const FontRow = memo(function FontRow({ f, index, active, current }: { f: FontDef; index: number; active: boolean; current: boolean }) {
   return (

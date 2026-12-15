@@ -5,7 +5,10 @@
 // api.fontsource.org/v1/fonts (package ids, static weights, subsets).
 import { writeFileSync } from "node:fs";
 
-const QUOTA = { "sans-serif": 150, serif: 75, display: 75, handwriting: 55, monospace: 15 };
+// Quotas sum past the eligible pool on purpose: the pool (latin, static
+// normal weights on Fontsource, Latin-script families) is the real cap, and
+// per-category popularity order means any shortfall trims the tail first.
+const QUOTA = { "sans-serif": 700, serif: 320, display: 600, handwriting: 400, monospace: 70 };
 const CODE = { "sans-serif": "s", serif: "f", display: "d", handwriting: "h", monospace: "m" };
 // bundled with the app (src/canvas/text.ts BUNDLED_FONTS) — never duplicated
 const BUNDLED = new Set(["Space Grotesk", "Inter", "Playfair Display", "Bebas Neue", "Oswald", "Merriweather", "Lobster", "JetBrains Mono"]);
@@ -28,9 +31,15 @@ for (const g of [...gf].sort((a, b) => a.popularity - b.popularity)) {
   if (f.type !== "google" || !f.subsets.includes("latin") || !f.styles.includes("normal") || !f.weights.length) continue;
   // the outline/export loaders derive file names from the family name
   if (f.id !== pkgOf(g.family)) continue;
-  // Latin-script text faces only: no CJK/Indic/Arabic-first families, Noto
-  // script packs, color/emoji/icon fonts or brand faces
-  if (g.primaryScript || g.isNoto || g.colorCapabilities?.length) continue;
+  // Latin-first families, plus Hebrew/Thai-first families that ship full
+  // Latin (Heebo, Kanit, Prompt… — reputable Latin designs misfiled by
+  // primary script). No CJK/Indic/Arabic-first families, no Noto script
+  // packs (except the base Noto Latin families), no color/emoji/icon fonts.
+  const EXTRA_SCRIPTS = new Set(["Latn", "Hebr", "Thai"]);
+  const NOTO_BASE = new Set(["Noto Sans", "Noto Sans Display", "Noto Sans Mono", "Noto Serif", "Noto Serif Display"]);
+  if (g.primaryScript && !EXTRA_SCRIPTS.has(g.primaryScript)) continue;
+  if (g.isNoto && !NOTO_BASE.has(g.family)) continue;
+  if (g.colorCapabilities?.length) continue;
   if (/emoji|icons?$|symbols|^google /i.test(g.family)) continue;
   const list = picked[f.category];
   if (!list || list.length >= QUOTA[f.category]) continue;

@@ -40,7 +40,7 @@ const CATEGORY: Record<string, [FontCategory, string]> = {
   m: ["mono", "monospace"],
 };
 
-/** Every font the editor offers: the bundled set first, then ~370 popular
+/** Every font the editor offers: the bundled set first, then ~1,370 popular
  *  Google Fonts (fontCatalog.ts) that load when first used. */
 export const FONTS: FontDef[] = [
   ...BUNDLED_FONTS,
