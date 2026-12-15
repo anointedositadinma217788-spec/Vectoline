@@ -1243,6 +1243,42 @@ select.ds-text { cursor: pointer; }
 .vl-zoom-pill button.lvl { min-width: 58px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .vl-zoom-pill.coarse button { min-width: 40px; height: 40px; }
 
+/* ---- effects tool control (Blur/Shadow strength, on-canvas) ---- */
+.vl-effects-ctl {
+  position: absolute; z-index: 31; left: 50%; bottom: 64px; transform: translateX(-50%);
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
+  max-width: calc(100% - 24px); padding: 8px 12px;
+  border: 1px solid var(--line); border-radius: var(--vl-radius-pill);
+  background: var(--panel); box-shadow: var(--vl-shadow);
+  color: var(--ink); font: 500 12px var(--vl-interface);
+}
+:root[data-coarse] .vl-effects-ctl { bottom: 78px; }
+.vl-fx-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; white-space: nowrap; }
+.vl-fx-range { width: 150px; }
+.vl-fx-val { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; color: var(--dim); }
+.vl-fx-hint { color: var(--faint); font-size: 11px; white-space: nowrap; }
+.vl-fx-presets { display: inline-flex; gap: 4px; }
+.vl-fx-presets button {
+  border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px;
+  background: transparent; color: var(--dim); font: inherit; cursor: pointer;
+}
+.vl-fx-presets button.on { background: var(--hover); color: var(--ink); }
+.vl-fx-presets button:focus-visible, .vl-fx-close:focus-visible { outline: 2px solid var(--vl-focus); outline-offset: 1px; }
+.vl-fx-close {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px;
+  border: none; border-radius: var(--vl-radius-pill); background: transparent;
+  color: var(--dim); font: inherit; cursor: pointer; padding: 4px 8px;
+}
+.vl-fx-close:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
+.vl-fx-close:disabled { color: var(--faint); cursor: default; }
+.vl-effects-ctl-shadow { align-items: flex-start; border-radius: 18px; }
+.vl-effects-ctl-shadow > .vl-fx-title { padding-top: 4px; }
+.vl-effects-ctl-shadow > .vl-fx-hint, .vl-effects-ctl-shadow > .vl-fx-close { margin-top: 4px; }
+.vl-fx-rows { display: flex; flex-direction: column; gap: 5px; }
+.vl-fx-row { display: flex; align-items: center; gap: 8px; }
+.vl-fx-row label { width: 52px; color: var(--dim); }
+.vl-fx-row .vl-fx-range { width: 110px; }
+
 /* ---- inspector (solid): underline tabs, violet indicator ---- */
 .vl-dock { background: var(--panel); border-left: 1px solid var(--line); }
 .vl-tabs { padding: 10px 12px 0; gap: 6px; border-bottom: 1px solid var(--line); }

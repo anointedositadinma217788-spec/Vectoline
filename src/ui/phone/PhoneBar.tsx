@@ -5,7 +5,7 @@
 // unchanged: RightDock (Design / Jimoo / Photos / Brand), ColorBar.
 import { useEffect, useRef, useState } from "react";
 import { Images, Ruler, Save, MoreHorizontal, Palette, Settings, Shapes, SlidersHorizontal, Sparkles, Sun, Moon, House, Code2 } from "lucide-react";
-import { flashStatus, useDoc, type ToolId } from "../../store/doc";
+import { flashStatus, useDoc } from "../../store/doc";
 import { useLibrary } from "../../store/library";
 import { useSettings } from "../../settings/store";
 import { objectsToSVG } from "../../canvas/export";
@@ -14,8 +14,8 @@ import RightDock from "../RightDock";
 import ColorBar from "../ColorBar";
 import OptionsBar from "../OptionsBar";
 import { TouchStrip, useTouchActionItems } from "../TouchActions";
-import { TOOL_GROUPS } from "../toolGroups";
-import { ICON_SIZE, ICON_STROKE, TOOL_ICONS } from "../icons";
+import { TOOL_GROUPS, type RailTool } from "../toolGroups";
+import { ICON_SIZE, ICON_STROKE, PhotosIcon, TOOL_ICONS } from "../icons";
 import { toggleTheme, useTheme } from "../theme";
 import { copyText } from "../copyText";
 import { backupWithStatus, goHomeSafe } from "../../store/persist";
@@ -77,9 +77,14 @@ export default function PhoneBar() {
     if (prevTab.current !== dockTab && dockTab === "photos") setSheet("dock");
     prevTab.current = dockTab;
   }, [dockTab]);
-  // picking a tool from the strip closes it (one less tap before drawing)
-  const pickTool = (id: ToolId) => {
-    setTool(id);
+  // picking a tool from the strip closes it (one less tap before drawing);
+  // panel actions (Stock photos) open their dock sheet instead of setting a tool
+  const pickTool = (t: RailTool) => {
+    if ("panel" in t) {
+      openDock("photos");
+      return;
+    }
+    setTool(t.id);
     setToolsOpen(false);
   };
   const navTap = (k: "tools" | "design" | "color" | "jimoo" | "more") => {
@@ -107,14 +112,14 @@ export default function PhoneBar() {
         {toolsOpen && (
           <div className="vl-phone-tools" role="toolbar" aria-label="Tools">
             {ALL_TOOLS.map((t) => {
-              const Icon = TOOL_ICONS[t.id];
+              const Icon = t.id === "photos" ? PhotosIcon : TOOL_ICONS[t.id];
               return (
                 <button
                   key={t.id}
                   type="button"
                   className={`vl-phone-tool${tool === t.id ? " active" : ""}`}
                   aria-pressed={tool === t.id}
-                  onClick={() => pickTool(t.id)}
+                  onClick={() => pickTool(t)}
                 >
                   <Icon size={ICON_SIZE + 2} strokeWidth={ICON_STROKE} aria-hidden="true" />
                   <span>{t.label}</span>

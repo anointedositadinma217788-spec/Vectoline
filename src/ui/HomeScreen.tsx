@@ -4,7 +4,9 @@ import type { Template } from "../canvas/templates";
 import { presetById } from "../canvas/templates/presets";
 import { useTemplates } from "../canvas/templates/load";
 import { useLibrary } from "../store/library";
-import { downloadLibraryBackup, importAnyFile } from "../store/persist";
+import { downloadLibraryBackup } from "../store/persist";
+import { openDesignFile } from "../fileengine/open";
+import { OPEN_ACCEPT } from "../fileengine/detect";
 import { localStorageUsage } from "../store/library";
 import TemplatePreview from "./TemplatePreview";
 import ConfirmDialog from "./ConfirmDialog";
@@ -95,8 +97,9 @@ export default function HomeScreen() {
     setImporting(true);
     setImportErr("");
     setImportNote("");
-    // a .vl opens as a new project; a library backup restores every project
-    const r = await importAnyFile(f);
+    // a .vl opens as a new project, a backup restores every project, a PDF
+    // opens the page picker, SVG/images become a new project
+    const r = await openDesignFile(f, "home");
     setImporting(false);
     if (r.error) setImportErr(r.error);
     if (r.note) setImportNote(r.note);
@@ -128,7 +131,7 @@ export default function HomeScreen() {
       <motion.section id="vh-recent" className="vl-home-section" aria-label="Recent documents" variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }}>
         <div className="vl-home-head">
           <h2 className="vl-home-h">Recently edited</h2>
-          <button className="vl-btn" onClick={() => fileRef.current?.click()} disabled={importing} title="Open a .vl file or a projects backup saved on this device">
+          <button className="vl-btn" onClick={() => fileRef.current?.click()} disabled={importing} title="Open a PDF, Illustrator (PDF-compatible), SVG, image, .vl file or projects backup">
             {importing ? "Opening…" : "Open file…"}
           </button>
           {entries.length > 0 && (
@@ -139,7 +142,7 @@ export default function HomeScreen() {
           <input
             ref={fileRef}
             type="file"
-            accept=".vl,.json,application/json"
+            accept={OPEN_ACCEPT}
             hidden
             onChange={(ev) => {
               const f = ev.target.files?.[0];

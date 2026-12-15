@@ -3,7 +3,9 @@ import Logo from "./brand/Logo";
 import { flashStatus, useDoc } from "../store/doc";
 import { objectsToSVG } from "../canvas/export";
 import ExportDialog from "./ExportDialog";
-import { autosaveLocked, backupWithStatus, downloadQuarantinedAutosave, goHomeSafe, hasAutosaveBackup, openVLFile, saveProject, saveVLFile } from "../store/persist";
+import { autosaveLocked, backupWithStatus, downloadQuarantinedAutosave, goHomeSafe, hasAutosaveBackup, saveProject, saveVLFile } from "../store/persist";
+import { openDesignFile } from "../fileengine/open";
+import { OPEN_ACCEPT } from "../fileengine/detect";
 import { GROUP_LABEL, PRESET_GROUPS, PRESETS, presetById, presetPage, withPrint } from "../canvas/templates/presets";
 import { presetDim } from "../canvas/printSize";
 import { fitObjectsToPage } from "../canvas/fitToPage";
@@ -172,19 +174,22 @@ export default function TopBar() {
                   Save .vl file <span className="vl-menu-note">Ctrl+Shift+S</span>
                 </button>
                 <button className="vl-menu-item" role="menuitem" onClick={() => fileRef.current?.click()}>
-                  Open .vl file… <span className="vl-menu-note">load file</span>
+                  Open file… <span className="vl-menu-note">PDF, AI, SVG, image, .vl</span>
                 </button>
                 <input
                   ref={fileRef}
                   type="file"
-                  accept=".vl,.json,application/json"
+                  accept={OPEN_ACCEPT}
                   hidden
                   onChange={async (e) => {
                     const f = e.target.files?.[0];
                     e.target.value = "";
                     if (!f) return;
-                    // openVLFile stashes the open canvas before loading
-                    if (await openVLFile(f)) close();
+                    // every importer stashes the open canvas before replacing it
+                    const r = await openDesignFile(f, "editor");
+                    if (r.error) flashStatus(r.error, 4000);
+                    else if (r.note) flashStatus(r.note, 3000);
+                    close();
                   }}
                 />
                 {(autosaveLocked() || hasAutosaveBackup()) && (

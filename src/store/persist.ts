@@ -83,6 +83,8 @@ function isValidDoc(d: unknown): d is SavedDoc {
       if (!(o.strokeDash as unknown[]).every((n) => numOk(n, 0, 100))) return false;
     }
     if (typeof o.letterSpacing !== "undefined" && !numOk(o.letterSpacing, -0.2, 1)) return false;
+    // line height is clamped on load (normalizeText), only garbage types fail
+    if (typeof o.lineHeight !== "undefined" && typeof o.lineHeight !== "number") return false;
     if (typeof o.fill === "string" && o.fill.length > 8_000_000) return false;
     if (typeof o.stroke === "string" && o.stroke.length > 100) return false;
     if (o.kind === "image" && typeof o.src !== "string") return false;

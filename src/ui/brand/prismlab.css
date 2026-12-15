@@ -858,3 +858,34 @@ input[type="range"]:disabled { opacity: .45; cursor: not-allowed; }
   .ps-pop.prism-glass, .pc-pop.prism-glass { animation: none; }
   .ph-card, .ph-card:hover { transition: none; transform: none; }
 }
+
+/* PDF / Illustrator import dialog (ui/PdfImportDialog.tsx): the export
+   panel, wider, with a page picker and an honest report */
+.vl-export.vl-pdfimp { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 14px; outline: none; }
+.vl-pdfimp .vl-export-title .vl-menu-note { max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vl-pdfimp p, .vl-pdfimp-note { margin: 4px 6px 8px; font-size: 12.5px; line-height: 1.45; color: var(--dim); }
+.vl-pdfimp-status { padding: 10px 6px; font-size: 13px; color: var(--ink); }
+.vl-pdfimp-bar { height: 4px; margin: 10px 0 6px; border-radius: 4px; background: color-mix(in srgb, var(--line) 70%, transparent); overflow: hidden; }
+.vl-pdfimp-bar i { display: block; height: 100%; background: var(--cyan); border-radius: inherit; transition: width 240ms var(--ease, ease); }
+.vl-pdfimp-link { background: none; border: 0; padding: 0; font: inherit; color: var(--cyan); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.vl-pdfimp-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; padding: 2px 6px 8px; max-height: 300px; overflow-y: auto; }
+.vl-pdfimp-page { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--dim); cursor: pointer; font: inherit; }
+.vl-pdfimp-page:hover { border-color: color-mix(in srgb, var(--cyan) 60%, var(--line)); }
+.vl-pdfimp-page.on { border-color: var(--cyan); color: var(--ink); background: color-mix(in srgb, var(--cyan) 10%, transparent); }
+.vl-pdfimp-page:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.vl-pdfimp-thumb { display: block; width: 100%; max-height: 120px; background: #fff; border-radius: 4px; box-shadow: 0 1px 3px rgb(0 0 0 / 18%); overflow: hidden; }
+.vl-pdfimp-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.vl-pdfimp-cap { font-size: 10.5px; line-height: 1.2; text-align: center; }
+.vl-pdfimp-modes { grid-template-columns: 1fr 1fr; }
+.vl-pdfimp-hint { display: block; padding: 2px 6px 10px; line-height: 1.45; }
+.vl-pdfimp-pw { display: flex; flex-direction: column; gap: 8px; padding: 0 6px; }
+.vl-pdfimp-input { font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+.vl-pdfimp-input:focus { outline: none; border-color: var(--cyan); }
+.vl-pdfimp-reports { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding: 0 6px 8px; }
+.vl-pdfimp-report { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; }
+.vl-pdfimp-report-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 4px; }
+.vl-pdfimp-report ul { margin: 4px 0; padding-left: 18px; }
+.vl-pdfimp-report .vl-menu-group { padding-left: 0; }
+.vl-pdfimp-fonts { margin: 6px 0; }
+.vl-pdfimp-warn { color: var(--dim); }
+@media (prefers-reduced-motion: reduce) { .vl-pdfimp-bar i { transition: none; } }

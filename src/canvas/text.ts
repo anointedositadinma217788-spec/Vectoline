@@ -1,4 +1,5 @@
 import type { TextObj, TextSpan } from "./types";
+import { cleanLineHeight } from "./types";
 import { FONT_CATALOG } from "./fontCatalog";
 
 export const LINE_H = 1.2;
@@ -180,7 +181,7 @@ export function lineStarts(raw: string, lines: string[]): number[] {
 }
 
 export function measureTextBlock(
-  o: Pick<TextObj, "lines" | "fontSize" | "fontWeight" | "fontFamily"> & { letterSpacing?: number; text?: string; spans?: TextSpan[] }
+  o: Pick<TextObj, "lines" | "fontSize" | "fontWeight" | "fontFamily"> & { letterSpacing?: number; text?: string; spans?: TextSpan[]; lineHeight?: number }
 ): { w: number; h: number } {
   const raw = Array.isArray(o?.lines) ? o.lines : [];
   const lines = raw.filter((l) => typeof l === "string");
@@ -190,7 +191,7 @@ export function measureTextBlock(
   const starts = spans?.length ? lineStarts(o.text as string, safe) : [];
   const widths = safe.map((l, i) => richLineWidth(l, starts[i] ?? 0, spans, base));
   const w = Math.max(1, ...widths.filter((n) => Number.isFinite(n)));
-  const h = Math.ceil(textLineMetrics({ text: o.text, lines: safe, fontSize: o.fontSize, spans }).h);
+  const h = Math.ceil(textLineMetrics({ text: o.text, lines: safe, fontSize: o.fontSize, spans, lineHeight: o.lineHeight }).h);
   return { w: Math.ceil(w), h: Number.isFinite(h) ? h : 1 };
 }
 
@@ -281,9 +282,10 @@ export function alignedBoxX(
  * classic fontSize * 0.85 + i * fontSize * LINE_H. Offsets are from o.y.
  */
 export function textLineMetrics(
-  o: { text?: unknown; lines: string[]; fontSize: number; spans?: TextSpan[] }
+  o: { text?: unknown; lines: string[]; fontSize: number; spans?: TextSpan[]; lineHeight?: unknown }
 ): { sizes: number[]; baselines: number[]; h: number } {
   const fs = Number.isFinite(o.fontSize) && o.fontSize > 0 ? o.fontSize : 1;
+  const lh = lineHeightOf(o);
   const lines = Array.isArray(o.lines) && o.lines.length ? o.lines : [""];
   const sized = typeof o.text === "string" && !!o.spans?.some((sp) => sp && sp.fontSize !== undefined);
   const starts = sized ? lineStarts(o.text as string, lines) : [];
@@ -294,11 +296,18 @@ export function textLineMetrics(
   );
   const baselines: number[] = [];
   let top = 0;
-  for (const sz of sizes) {
+  sizes.forEach((sz, i) => {
     baselines.push(top + sz * 0.85);
-    top += sz * LINE_H;
-  }
+    // the last line keeps the classic 1.2 box so a tight or loose leading
+    // never clips descenders or pads the box below the final line
+    top += sz * (i < sizes.length - 1 ? lh : LINE_H);
+  });
   return { sizes, baselines, h: top };
+}
+
+/** Line spacing multiplier of a text object (unset / garbage = LINE_H). */
+export function lineHeightOf(o: { lineHeight?: unknown }): number {
+  return cleanLineHeight(o?.lineHeight) ?? LINE_H;
 }
 
 /** Type on a path renders one line: paragraph breaks become spaces (same
@@ -360,7 +369,7 @@ export function textPathD(
 /** Recompute lines + w/h after a text/size/weight/font/wrap edit. Returns a patch. */
 export function syncTextBox(
   o: Pick<TextObj, "text" | "lines" | "wrapW" | "fontSize" | "fontWeight" | "fontFamily"> & {
-    letterSpacing?: number; spans?: TextSpan[]; align?: unknown;
+    letterSpacing?: number; spans?: TextSpan[]; align?: unknown; lineHeight?: number;
     curve?: number; onPath?: { d: string; offset: number }; w?: number; h?: number;
   }
 ): { lines: string[]; w: number; h: number } {
@@ -378,7 +387,7 @@ export function syncTextBox(
   const lines = layoutText(o.text, o.fontSize, o.fontWeight, o.fontFamily, o.wrapW, ls, o.spans);
   const { w, h } = measureTextBlock({
     lines, fontSize: o.fontSize, fontWeight: o.fontWeight, fontFamily: o.fontFamily, letterSpacing: ls,
-    text: o.text, spans: o.spans,
+    text: o.text, spans: o.spans, lineHeight: o.lineHeight,
   });
   // centred / right text in a wrap box keeps the wrap width as its box, so
   // the lines don't jump sideways when an edit shortens the longest one

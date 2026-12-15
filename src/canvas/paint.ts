@@ -2,7 +2,7 @@
 // share these, no near-duplicates). v1: linear gradients on fill only.
 
 import type { Gradient } from "./types";
-import { isGradient, isShadow, SHADOW_OPACITY, type Shadow } from "./types";
+import { isGradient, isShadow, sanitizeBlur, SHADOW_OPACITY, type Shadow } from "./types";
 
 /** Stable def id per object (object ids are unique; addObject regens on hit). */
 export function gradientId(rawId: string): string {
@@ -77,4 +77,50 @@ export function collectShadowDefs(objects: { id: string; shadow?: unknown }[]): 
 /** Filter url for a shadowed object, or undefined. */
 export function shadowFilterUrl(o: { id: string; shadow?: unknown }): string | undefined {
   return isShadow(o.shadow) ? `url(#${shadowFilterId(o.id)})` : undefined;
+}
+
+// ---- object blur (feGaussianBlur) + blur/shadow composition -----------------
+// An object carries ONE `filter` attribute, so blur and shadow must share a
+// single def when both are present: blur first, then the drop shadow chained
+// off the blurred result. Shadow-only objects keep the historic def/id above
+// byte-identical; any blur switches the object to the composed def.
+
+/** Stable blur-filter id per object (mirrors shadowFilterId). */
+export function blurFilterId(rawId: string): string {
+  return `vb-${String(rawId).replace(/[^A-Za-z0-9_-]/g, "_")}`;
+}
+
+const stdDev = (radius: number) => Math.round((radius / 2) * 100) / 100;
+
+/** The composed filter def for a blurred object (blur, then shadow if any). */
+export function blurFilterDefXml(o: { id: string; blur?: unknown; shadow?: unknown }): string | null {
+  const blur = sanitizeBlur(o.blur);
+  if (blur === undefined) return null;
+  const sh = isShadow(o.shadow) ? o.shadow : null;
+  const shadowPrim = sh
+    ? `<feDropShadow in="b" dx="${sh.dx}" dy="${sh.dy}" stdDeviation="${stdDev(sh.blur)}" flood-color="${sh.color.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" flood-opacity="${typeof sh.opacity === "number" && Number.isFinite(sh.opacity) ? Math.min(1, Math.max(0, sh.opacity)) : SHADOW_OPACITY}"/>`
+    : "";
+  return `<filter id="${blurFilterId(o.id)}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${stdDev(blur)}" result="b"/>${shadowPrim}</filter>`;
+}
+
+/** Unique defs for every blurred/filtered object (viewport <defs> + export). */
+export function collectObjectFilterDefs(
+  objects: { id: string; blur?: unknown; shadow?: unknown }[],
+): string {
+  const seen = new Set<string>();
+  let out = "";
+  for (const o of objects) {
+    if (!o || typeof o.id !== "string") continue;
+    const composed = blurFilterDefXml(o);
+    const xml = composed ?? (isShadow(o.shadow) ? shadowDefXml(shadowFilterId(o.id), o.shadow) : null);
+    if (!xml || seen.has(o.id)) continue;
+    seen.add(o.id);
+    out += xml;
+  }
+  return out;
+}
+
+/** The one filter url for an object (composed blur def wins over shadow-only). */
+export function objectFilterUrl(o: { id: string; blur?: unknown; shadow?: unknown }): string | undefined {
+  return sanitizeBlur(o.blur) !== undefined ? `url(#${blurFilterId(o.id)})` : shadowFilterUrl(o);
 }

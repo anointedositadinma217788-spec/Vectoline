@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { openDesignFile, looksLikePdf } from "../fileengine/open";
 import { useDoc, HISTORY_LIMIT, flashStatus, landsIn, type Page, type ToolId } from "../store/doc";
 import { uid, isPlainPolylineD, freehandToPath, spiralPoints, bezierToPath, parsePathPoints, transformObject, editablePathNodes, renormPath, shapeToPath, isClosedPath, sanitizeCreation, polygonPoints, starPoints, insertNodeMidpoint, insertNodeAtT, setNodesType, deleteNodesKeepShape, duplicateNodes, joinNodes, alignNodes, reversePathNodes, dragSegment, pathNodeWorld, worldToPathLocal, snapWorldPoint, nodeTypeOf, type BezNode, type Box, type PathObj, type VecObject } from "../canvas/types";
-import { alignedBoxX, syncTextBox, LINE_H, fontCss, nearestWeight, fontWeights, applySpanStyle, remapSpansAfterEdit, styleAt, type SpanPatch } from "../canvas/text";
+import { alignedBoxX, syncTextBox, LINE_H, lineHeightOf, fontCss, nearestWeight, fontWeights, applySpanStyle, remapSpansAfterEdit, styleAt, type SpanPatch } from "../canvas/text";
 import { caretLayout, caretRect, indexAtPoint, lineEdge, selectionRects, verticalMove, wordAt } from "../canvas/textCaret";
 import FontPicker from "./FontPicker";
 import { useBgRemoval } from "../bgremove/store";
@@ -46,6 +47,7 @@ import { withHysteresis, type HeldSnap } from "../canvas/smart";
 import { aspectNotch, angleNotch } from "../canvas/resizeBox";
 import { installGlide } from "../canvas/glide";
 import { DefsLayer, ObjectsLayer } from "../canvas/ObjectsLayer";
+import { applyBlur, applyShadow, blurRadiusForClick, shadowForClick } from "../canvas/effects";
 import { useCommitCounter } from "./PerfMeter";
 import { guideAtBox, nearestGuide } from "../canvas/rulers";
 import GuidesLayer from "../canvas/GuidesLayer";
@@ -53,6 +55,7 @@ import Rulers, { rulerSize, toggleRulers, useRulersVisible } from "./Rulers";
 import { CANVAS_CMD_EVENT, type CanvasCmd } from "./canvasCommands";
 import TouchActions from "./TouchActions";
 import ZoomPill from "./ZoomPill";
+import EffectsControl from "./EffectsControl";
 import HistoryPill from "./HistoryPill";
 import PrismColorInput from "./PrismColor";
 import PrismSelect from "./PrismSelect";
@@ -3111,6 +3114,13 @@ export default function CanvasViewport() {
       if (ok) trackPhotoUse(p.id);
       return;
     }
+    // a PDF / Illustrator file opens the import dialog (new projects)
+    const doc = Array.from(dt.files ?? []).find(looksLikePdf);
+    if (doc) {
+      e.preventDefault();
+      void openDesignFile(doc, "editor").then((r) => r.error && flashErr(r.error));
+      return;
+    }
     const file = Array.from(dt.files ?? []).find(
       (f) => f.type.startsWith("image/") || /\.svg$/i.test(f.name)
     );
@@ -3255,6 +3265,32 @@ export default function CanvasViewport() {
         else d.setAiFocus([target]);
         if (d.dockTab !== "jimoo") d.setDockTab("jimoo");
         if (!d.dockOpen) d.setDockOpen(true);
+      });
+      return;
+    }
+    // Effects tools (rail ▸ Effects): click applies the effect at the
+    // options-bar strength and selects what it hit (Shift adds to the
+    // selection and applies to the whole resulting set). Radius 0 removes
+    // blur again, like the panel's Off switch.
+    if (st.tool === "blur" || st.tool === "shadow") {
+      const o = st.objects.find((x) => x.id === id);
+      if (!o || o.hidden || o.guide) return;
+      if (o.locked) {
+        flashErr("unlock the object to add an effect");
+        return;
+      }
+      runOrDefer(() => {
+        const d = useDoc.getState();
+        const ids = addKey ? [...new Set([...d.selection, id])] : [id];
+        d.setSelection(ids);
+        if (st.tool === "blur") {
+          const radius = blurRadiusForClick(d.toolOpts);
+          if (applyBlur(ids, radius)) {
+            flashStatus(radius > 0 ? "Blurred — drag the slider to tweak" : "Blur removed", 2200);
+          }
+        } else if (applyShadow(ids, shadowForClick(d.toolOpts))) {
+          flashStatus("Shadow added — drag the sliders to tweak", 2200);
+        }
       });
       return;
     }
@@ -3427,7 +3463,7 @@ export default function CanvasViewport() {
       runOrDefer(() => void eyePick(ex, ey, es, ea, null));
       return;
     }
-    if (st.tool === "break") {
+    if (st.tool === "break" || st.tool === "blur" || st.tool === "shadow") {
       // acts on objects only: background clicks do nothing
       return;
     }
@@ -4879,7 +4915,7 @@ export default function CanvasViewport() {
                   fontWeight: editingText.fontWeight,
                   fontFamily: fontCss(editingText.fontFamily),
                   color: typeof editingText.fill === "string" ? editingText.fill : "#111214",
-                  lineHeight: LINE_H,
+                  lineHeight: lineHeightOf(editingText),
                   letterSpacing: editingText.letterSpacing ? `${editingText.letterSpacing * editingText.fontSize}px` : undefined,
                 }}
               />
@@ -5213,6 +5249,7 @@ export default function CanvasViewport() {
       <TouchActions editingText={!!(editing && liveEdit)} />
       <ZoomPill />
       <HistoryPill />
+      <EffectsControl />
       <Rulers selBox={selBox} />
       <ReadoutPill />
       {editingText && editing && editSel && editSel.end > editSel.start && (() => {

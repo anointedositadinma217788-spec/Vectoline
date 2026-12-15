@@ -20,7 +20,7 @@ import {
 import { DEFAULT_FONT, isFontKey, nearestWeight, syncTextBox } from "../canvas/text";
 import { groupIdOf } from "../groups/groups";
 import { snapshot, prepareInsert, type Clip } from "../canvas/clipboard";
-import { sanitizeShadow, sanitizeOverlay, sanitizeRepeat, cleanCurve, cleanTextAlign, sanitizeOnPath } from "../canvas/types";
+import { sanitizeBlur, sanitizeShadow, sanitizeOverlay, sanitizeRepeat, cleanCurve, cleanTextAlign, sanitizeOnPath, cleanLineHeight } from "../canvas/types";
 import { expandRepeat } from "../canvas/repeat";
 import { applyCombine, combineObjects } from "../canvas/boolean";
 import { defaultLayoutBlueprint, normalizeLayoutBlueprint, type LayoutBlueprint } from "../layout/blueprint";
@@ -32,7 +32,7 @@ import { cleanPagePaint, hex6, MAX_PAGE_BORDER, PAGE_FILL } from "../canvas/page
 export type ToolId =
   | "move" | "zoom" | "pen" | "bezier" | "line" | "rect" | "ellipse"
   | "polygon" | "star" | "spiral" | "text" | "image" | "layout" | "smart"
-  | "break" | "node" | "eraser" | "eye" | "focus";
+  | "break" | "node" | "eraser" | "eye" | "focus" | "blur" | "shadow";
 
 /** Most objects Gimoo can be pinned to at once (Focus tool). */
 export const MAX_AI_FOCUS = 8;
@@ -62,6 +62,12 @@ export interface ToolOpts {
   spiralTurns: number;
   textSize: number;
   eraserSize: number;
+  /** Effects tools: the radius / shadow a click applies (and the options-bar defaults) */
+  blurRadius: number;
+  shadowDx: number;
+  shadowDy: number;
+  shadowBlur: number;
+  shadowOpacity: number; // 0–100
 }
 
 export type AlignMode = "left" | "centerX" | "right" | "top" | "centerY" | "bottom";
@@ -554,6 +560,7 @@ const normalizeText = (o: TextObj): TextObj => {
     // type on a path: bad arcs straighten, bad attached paths drop
     curve: cleanCurve(o.curve) || undefined,
     onPath: sanitizeOnPath(o.onPath) ?? undefined,
+    lineHeight: cleanLineHeight(o.lineHeight),
   };
 };
 
@@ -604,14 +611,15 @@ const normalizeObjects = (objects: VecObject[]): VecObject[] => {
         ? clean
         : { ...clean, groupId: undefined };
     const shadow = sanitizeShadow((grouped as { shadow?: unknown }).shadow) ?? undefined;
+    const blur = sanitizeBlur((grouped as { blur?: unknown }).blur);
     const repeat = sanitizeRepeat((grouped as { repeat?: unknown }).repeat) ?? undefined;
     // text gets the same clip/group cleaning (it skipped both before)
-    if (o.kind === "text") return { ...normalizeText(grouped as TextObj), ...base, kind: "text", shadow, repeat } as VecObject;
+    if (o.kind === "text") return { ...normalizeText(grouped as TextObj), ...base, kind: "text", shadow, blur, repeat } as VecObject;
     if (o.kind === "image") {
       const overlay = sanitizeOverlay((grouped as { overlay?: unknown }).overlay) ?? undefined;
-      return { ...grouped, ...base, shadow, repeat, overlay } as VecObject;
+      return { ...grouped, ...base, shadow, blur, repeat, overlay } as VecObject;
     }
-    return { ...grouped, ...base, shadow, repeat } as VecObject;
+    return { ...grouped, ...base, shadow, blur, repeat } as VecObject;
   }));
 };
 
@@ -844,7 +852,7 @@ export const useDoc = create<DocState>((set, get) => ({
     ) return s;
     return { layoutBlueprint: next, dirty: true };
   }),
-  toolOpts: { rectRx: 0, polySides: 6, starPoints: 5, spiralTurns: 3, textSize: 32, eraserSize: 14 },
+  toolOpts: { rectRx: 0, polySides: 6, starPoints: 5, spiralTurns: 3, textSize: 32, eraserSize: 14, blurRadius: 12, shadowDx: 0, shadowDy: 6, shadowBlur: 10, shadowOpacity: 45 },
   setToolOpt: (k, v) => set((s) => ({ toolOpts: { ...s.toolOpts, [k]: v } })),
   alignSelection: (mode) =>
     set((s) => {

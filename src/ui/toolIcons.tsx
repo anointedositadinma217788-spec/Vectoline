@@ -234,7 +234,25 @@ export const PhotosIcon: ToolIcon = (p) => (
   </Svg>
 );
 
-export const TOOL_ICONS: Record<ToolId, ToolIcon> = {
+/** Blur: a droplet with softer copies spreading out of it (the soft edge) */
+export const BlurIcon: ToolIcon = (p) => (
+  <Svg {...p}>
+    <path d="M12 3.4c3 3.9 6.2 7.5 6.2 10.7a6.2 6.2 0 1 1-12.4 0C5.8 10.9 9 7.3 12 3.4z" strokeOpacity={0.4} />
+    <path d="M12 6.6c2.1 2.7 4.1 5.1 4.1 7.5a4.1 4.1 0 1 1-8.2 0c0-2.4 2-4.8 4.1-7.5z" strokeOpacity={0.65} />
+    <path d="M12 9.9c1.2 1.5 2.1 2.7 2.1 4a2.1 2.1 0 1 1-4.2 0c0-1.3.9-2.5 2.1-4z" {...BODY} />
+  </Svg>
+);
+
+/** Shadow: a card and the soft copy it casts down-right */
+export const ShadowIcon: ToolIcon = (p) => (
+  <Svg {...p}>
+    <rect x="9.5" y="9.5" width="10" height="10" rx="2.4" strokeOpacity={0.45} />
+    <rect x="4" y="4" width="10.5" height="10.5" rx="2.4" {...BODY} />
+    <path d="M7.2 7.2h4.4" {...GLINT} />
+  </Svg>
+);
+
+export const TOOL_ICONS: Record<ToolId | "photos", ToolIcon> = {
   move: MoveIcon,
   zoom: ZoomIcon,
   rect: RectIcon,
@@ -254,4 +272,7 @@ export const TOOL_ICONS: Record<ToolId, ToolIcon> = {
   layout: GridIcon,
   smart: MagnetIcon,
   focus: FocusIcon,
+  blur: BlurIcon,
+  shadow: ShadowIcon,
+  photos: PhotosIcon,
 };

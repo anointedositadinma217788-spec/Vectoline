@@ -29,6 +29,9 @@ const FOCUS = "#d853b1";
 const IRIS = "#1fe6f8";
 const GUIDE = "#ff4f8b";
 const SMART = "#f0388f";
+const BLUR = "#9333ea";
+const SHADOWC = "#475569";
+const STOCK = "#0f766e";
 const SLATE = "#64748b";
 const INK = "#111111";
 
@@ -65,6 +68,8 @@ export const GLYPH = {
   handle: '<path d="M4 20 14 10"/><circle cx="17" cy="7" r="4" fill="#fff"/>',
   bend: '<path d="M3 19C7 3 17 3 21 19"/><circle cx="12" cy="7" r="2.6" fill="#fff"/>',
   ring: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="#fff"/>',
+  blurDrop: '<path d="M12 3.5c2.6 3.4 5.5 6.4 5.5 9.3a5.5 5.5 0 1 1-11 0C6.5 9.9 9.4 6.9 12 3.5z"/><path d="M12 7.6c1.6 2 3 3.8 3 5.3a3 3 0 1 1-6 0c0-1.5 1.4-3.3 3-5.3z" opacity=".55"/>',
+  shadowLayers: '<rect x="9.5" y="9.5" width="10.5" height="10.5" rx="2.5" opacity=".5"/><rect x="4" y="4" width="10.5" height="10.5" rx="2.5"/>',
 };
 
 const enc = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
@@ -164,6 +169,12 @@ export const CURSOR = {
   eyedropper: cur(halo(GLYPH.pipette, 1, 5, 26, INK, 1.7), 2, 29, "crosshair"),
   eraser: cur(halo(GLYPH.eraser, 3, 3, 26, BAD, 1.8), 6, 18, "crosshair"),
   breakApart: cur(halo(GLYPH.scissors, 3, 3, 26, BAD, 1.8), 16, 16, "crosshair"),
+  // ---- Effects ---------------------------------------------------------------
+  blur: pointer(BLUR, GLYPH.blurDrop),
+  shadowTool: pointer(SHADOWC, GLYPH.shadowLayers),
+  /** Stock photos is a panel action, never the active canvas tool; it still
+   *  gets its own cursor value so every rail entry stays distinct. */
+  photos: pointer(STOCK, GLYPH.image),
   // ---- NestClip ------------------------------------------------------------
   /** choosing a frame: over empty canvas */
   clipPick: drawCross(CLIP, GLYPH.clipInto),
@@ -226,6 +237,9 @@ export function toolCursor(tool: string, opts: { alt?: boolean } = {}): string {
     case "break": return CURSOR.breakApart;
     case "image": return CURSOR.image;
     case "focus": return CURSOR.focus;
+    case "blur": return CURSOR.blur;
+    case "shadow": return CURSOR.shadowTool;
+    case "photos": return CURSOR.photos;
     default: return CURSOR.select;
   }
 }

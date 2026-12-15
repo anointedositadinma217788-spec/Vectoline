@@ -4,10 +4,10 @@
 // size or font. Coordinates are world space before the object's rotation
 // (the caller wraps them in the same rotate() as ObjectNode).
 import type { TextObj } from "./types";
-import { LINE_H, lineOffsets, lineStarts, richLineWidth, textLineMetrics } from "./text";
+import { LINE_H, lineHeightOf, lineOffsets, lineStarts, richLineWidth, textLineMetrics } from "./text";
 
 type CaretText = Pick<TextObj, "x" | "y" | "text" | "lines" | "fontSize" | "fontWeight" | "fontFamily" | "spans" | "letterSpacing"> &
-  Partial<Pick<TextObj, "w" | "align">>;
+  Partial<Pick<TextObj, "w" | "align" | "lineHeight">>;
 
 export interface TextLayout {
   lines: string[];
@@ -20,12 +20,13 @@ export interface TextLayout {
 export function caretLayout(o: CaretText): TextLayout {
   const lines = o.lines?.length ? o.lines : [o.text ?? ""];
   const starts = lineStarts(o.text ?? "", lines);
-  const { sizes } = textLineMetrics({ text: o.text, lines, fontSize: o.fontSize, spans: o.spans });
+  const { sizes } = textLineMetrics({ text: o.text, lines, fontSize: o.fontSize, spans: o.spans, lineHeight: o.lineHeight });
+  const lh = lineHeightOf(o);
   const tops: number[] = [];
   let top = 0;
   for (const sz of sizes) {
     tops.push(top);
-    top += sz * LINE_H;
+    top += sz * lh;
   }
   return { lines, starts, tops, sizes, offsets: lineOffsets(o, lines, starts) };
 }

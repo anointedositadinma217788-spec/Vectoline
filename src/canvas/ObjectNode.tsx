@@ -1,7 +1,7 @@
 import { memo } from "react";
 import type { VecObject } from "./types";
 import { imageMayHaveAlpha, isAllowedImageSrc, isRemoteStockSrc, polygonPoints, starPoints, strokeStyle } from "./types";
-import { resolveFill, shadowFilterUrl } from "./paint";
+import { objectFilterUrl, resolveFill } from "./paint";
 import { fontCss, lineOffsets, lineStarts, pathLine, styledRuns, textLineMetrics, textPathD } from "./text";
 import { SEL } from "./selColor";
 import { matSvg, repeatBounds, repeatMatrices } from "./repeat";
@@ -60,7 +60,7 @@ function ObjectNodeInner({ o, selected, zoom, dimmed, clipUrl, onDown }: Props) 
   // gradient fills resolve to url(#…) — defs are emitted once per document
   // (viewport <defs> / export header) under the same per-object id.
   const fill = resolveFill(o.fill, o.id);
-  const filter = shadowFilterUrl(o);
+  const filter = objectFilterUrl(o);
   const common = {
     opacity: op,
     ...(filter ? { filter } : {}),
@@ -123,7 +123,7 @@ function ObjectNodeInner({ o, selected, zoom, dimmed, clipUrl, onDown }: Props) 
       const starts = lineStarts(o.text ?? "", lines);
       const spans = o.spans ?? [];
       // per-line baselines: a line grows with its biggest span letter
-      const bl = textLineMetrics({ text: o.text, lines, fontSize: o.fontSize, spans }).baselines;
+      const bl = textLineMetrics({ text: o.text, lines, fontSize: o.fontSize, spans, lineHeight: o.lineHeight }).baselines;
       const tp = textPathD(o);
       if (tp) {
         // type on a path: one line riding the baseline path (arc or attached)

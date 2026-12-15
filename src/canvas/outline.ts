@@ -226,7 +226,7 @@ export function outlineGlyphs(o: TextObj, fonts: FontTable): { glyphs: GlyphOutl
 
   const lines = o.lines?.length ? o.lines : [o.text ?? ""];
   const starts = lineStarts(o.text ?? "", lines);
-  const bl = textLineMetrics({ text: o.text, lines, fontSize: o.fontSize, spans: o.spans }).baselines;
+  const bl = textLineMetrics({ text: o.text, lines, fontSize: o.fontSize, spans: o.spans, lineHeight: o.lineHeight }).baselines;
   // align: the same per-line offsets the renderers use (0 when unset/left)
   const offs = lineOffsets(o, lines, starts);
   lines.forEach((line, li) => {

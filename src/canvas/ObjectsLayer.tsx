@@ -10,7 +10,7 @@ import { useDoc } from "../store/doc";
 import type { VecObject } from "./types";
 import ObjectNode from "./ObjectNode";
 import { clipId, clipRefOf, collectClipDefs, isClipFrame, visibleBBoxOf } from "./clip";
-import { collectGradientDefs, collectShadowDefs } from "./paint";
+import { collectGradientDefs, collectObjectFilterDefs } from "./paint";
 import { isGradient } from "./types";
 import { byIdOf, nodeZoom } from "./objectIndex";
 export { byIdOf, nodeZoom };
@@ -74,7 +74,7 @@ export const ObjectsLayer = memo(ObjectsLayerInner);
 // ---------- definitions ----------
 
 const DefEntry = memo(function DefEntry({ o }: { o: VecObject }) {
-  const html = (isGradient(o.fill) ? collectGradientDefs([o]) : "") + collectShadowDefs([o]);
+  const html = (isGradient(o.fill) ? collectGradientDefs([o]) : "") + collectObjectFilterDefs([o]);
   return html ? <g dangerouslySetInnerHTML={{ __html: html }} /> : null;
 });
 
@@ -84,7 +84,7 @@ function DefsLayerInner() {
   const clipDefs = collectClipDefs(objects, objects);
   return (
     <>
-      {objects.map((o) => (isGradient(o.fill) || o.shadow ? <DefEntry key={o.id} o={o} /> : null))}
+      {objects.map((o) => (isGradient(o.fill) || o.shadow || o.blur ? <DefEntry key={o.id} o={o} /> : null))}
       {/* NestClip: userSpaceOnUse clipPaths in RAW WORLD coords — they resolve
           against the referencing element's user space, which is world space */}
       <g dangerouslySetInnerHTML={{ __html: clipDefs }} />

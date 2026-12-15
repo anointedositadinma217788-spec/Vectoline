@@ -10,6 +10,7 @@ import { useColorNames } from "./ColorField";
 import { nearestName } from "../color/names";
 import { sendCanvasCmd } from "./canvasCommands";
 import { useViewport } from "./viewport";
+import { applyBlur, applyShadow, blurRadiusForClick, clearBlur, clearShadow, shadowForClick } from "../canvas/effects";
 import {
   AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical,
   AlignHorizontalDistributeCenter, AlignStartHorizontal, AlignStartVertical, AlignVerticalDistributeCenter,
@@ -218,6 +219,12 @@ export default function OptionsBar() {
   const widthObjs = useDoc(
     useShallow((s) =>
       s.objects.filter((o) => s.selection.includes(o.id) && !o.locked && !o.hidden && o.kind !== "image")
+    )
+  );
+  // Effects tools (Blur/Shadow): the editable selection their fields act on
+  const effectObjs = useDoc(
+    useShallow((s) =>
+      s.objects.filter((o) => s.selection.includes(o.id) && !o.locked && !o.hidden && !o.guide)
     )
   );
 
@@ -536,6 +543,76 @@ export default function OptionsBar() {
         </>
       );
       break;
+    case "blur": {
+      // uniform selection value, mixed shows "—" (the Width pattern above);
+      // with no selection the field sets the radius the next click applies
+      const radii = effectObjs.map((o) => o.blur ?? 0);
+      const uniform = radii.length === 0 || radii.every((v) => v === radii[0]);
+      const shown = effectObjs.length ? (uniform ? radii[0] : NaN) : blurRadiusForClick(opts);
+      controls = (
+        <>
+          <span className="vl-opts-hint">
+            {effectObjs.length
+              ? "Radius applies to the selection · 0 removes the blur"
+              : "Click an object to blur it · this radius applies to the next click"}
+          </span>
+          <span className="vl-opts-sep" />
+          <Num
+            label="Radius" value={shown} min={0} max={64} step={1}
+            placeholder={Number.isNaN(shown) ? "—" : undefined}
+            undoable
+            onChange={(v) =>
+              effectObjs.length
+                ? applyBlur(effectObjs.map((o) => o.id), v, false)
+                : setToolOpt("blurRadius", v)
+            }
+          />
+          <span className="vl-opts-sep" />
+          <Act
+            label="Off" title="Remove blur from the selection (radius 0 does the same)"
+            disabled={!effectObjs.some((o) => o.blur)}
+            onClick={() => clearBlur(effectObjs.map((o) => o.id))}
+          />
+        </>
+      );
+      break;
+    }
+    case "shadow": {
+      // base = the first selected shadow, else the click defaults from toolOpts
+      const baseSh = effectObjs.find((o) => o.shadow)?.shadow ?? shadowForClick(opts);
+      const setSh = (patch: Partial<typeof baseSh>) => {
+        const next = { ...baseSh, ...patch };
+        if (effectObjs.length) {
+          applyShadow(effectObjs.map((o) => o.id), next, false);
+          return;
+        }
+        if (patch.dx !== undefined) setToolOpt("shadowDx", patch.dx);
+        if (patch.dy !== undefined) setToolOpt("shadowDy", patch.dy);
+        if (patch.blur !== undefined) setToolOpt("shadowBlur", patch.blur);
+        if (patch.opacity !== undefined) setToolOpt("shadowOpacity", Math.round(patch.opacity * 100));
+      };
+      controls = (
+        <>
+          <span className="vl-opts-hint">
+            {effectObjs.length
+              ? "Applies to the selection · colour lives in Design ▸ Paint ▸ Shadow"
+              : "Click an object to shadow it · these values apply to the next click"}
+          </span>
+          <span className="vl-opts-sep" />
+          <Num label="X" value={baseSh.dx} min={-32} max={32} step={1} undoable onChange={(v) => setSh({ dx: v })} />
+          <Num label="Y" value={baseSh.dy} min={-32} max={32} step={1} undoable onChange={(v) => setSh({ dy: v })} />
+          <Num label="Blur" value={baseSh.blur} min={0} max={32} step={1} undoable onChange={(v) => setSh({ blur: v })} />
+          <Num label="Opacity" value={Math.round((baseSh.opacity ?? 0.45) * 100)} min={0} max={100} step={1} undoable onChange={(v) => setSh({ opacity: v / 100 })} />
+          <span className="vl-opts-sep" />
+          <Act
+            label="Off" title="Remove the shadow from the selection"
+            disabled={!effectObjs.some((o) => o.shadow)}
+            onClick={() => clearShadow(effectObjs.map((o) => o.id))}
+          />
+        </>
+      );
+      break;
+    }
     default: {
       // move tool with a selection: handle mode is an explicit, visible
       // choice — never a hidden click-toggle

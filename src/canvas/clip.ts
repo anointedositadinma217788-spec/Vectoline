@@ -173,7 +173,7 @@ export function clipShapeSvg(o: VecObject | undefined | null): string {
         ? arr
         : [typeof o.text === "string" ? o.text : ""];
       const xml = attr;
-      const bl = textLineMetrics({ text: textStr, lines, fontSize: fs, spans }).baselines;
+      const bl = textLineMetrics({ text: textStr, lines, fontSize: fs, spans, lineHeight: o.lineHeight }).baselines;
       const starts = lineStarts(textStr, lines);
       // align: same per-line offsets as the renderer (0 when unset/left)
       const offs = lineOffsets({ ...o, text: textStr, spans, fontSize: fs, fontWeight: n(o.fontWeight), letterSpacing: n(o.letterSpacing ?? 0) }, lines, starts);

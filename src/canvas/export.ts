@@ -1,7 +1,7 @@
 import { deliverFile, downloadBlob, fitRasterScale, rasterAreaLimit } from "./deliver";
 import type { VecObject } from "./types";
-import { polygonPoints, starPoints, isClosedPath, strokeStyle, isAllowedImageSrc, isRemoteStockSrc, imageMayHaveAlpha, sanitizeOverlay } from "./types";
-import { collectGradientDefs, resolveFill, collectShadowDefs, shadowFilterUrl } from "./paint";
+import { polygonPoints, starPoints, isClosedPath, strokeStyle, isAllowedImageSrc, isRemoteStockSrc, imageMayHaveAlpha, sanitizeBlur, sanitizeOverlay } from "./types";
+import { collectGradientDefs, resolveFill, collectObjectFilterDefs, objectFilterUrl } from "./paint";
 import { fontCss, lineOffsets, lineStarts, pathLine, styledRuns, textLineMetrics, textPathD } from "./text";
 import { clipId, collectClipDefs, isClipFrame } from "./clip";
 import { inlineRemoteImages } from "./inlineImages";
@@ -71,7 +71,7 @@ function nodeBody(orig: VecObject, i: number): string {
       const lines = rawLines.length ? rawLines : [textStr];
       const fs = fin(o.fontSize, 16);
       const fw = fin(o.fontWeight, 400);
-      const bl = textLineMetrics({ text: textStr, lines, fontSize: fs, spans: Array.isArray(o.spans) ? o.spans : undefined }).baselines;
+      const bl = textLineMetrics({ text: textStr, lines, fontSize: fs, spans: Array.isArray(o.spans) ? o.spans : undefined, lineHeight: o.lineHeight }).baselines;
       const baseY = o.y + bl[0];
       // outline: stroke painted under the fill, identical to the canvas render
       const outlineOn =
@@ -211,7 +211,7 @@ export interface ExportSvgOptions {
  */
 function node(o: VecObject, i: number, frames: Set<string>): string {
   let inner = nodeBody(o, i);
-  const filt = shadowFilterUrl(o);
+  const filt = objectFilterUrl(o);
   if (filt) inner = inner.replace(/^<g /, `<g filter="${filt}" `);
   // live repeat: the copies are the same markup under a matrix (ids stripped
   // so the file keeps unique ids); one clip below covers the whole repeat
@@ -248,6 +248,7 @@ export function boundsOf(objects: VecObject[]): { x: number; y: number; w: numbe
   };
   let maxStroke = 0;
   let maxShadow = 0;
+  let maxBlur = 0;
   for (const o of objects) {
     const c = corners(o);
     const pts = [...c];
@@ -268,9 +269,12 @@ export function boundsOf(objects: VecObject[]): { x: number; y: number; w: numbe
       const dy = typeof sh.dy === "number" && Number.isFinite(sh.dy) ? Math.abs(sh.dy) : 0;
       maxShadow = Math.max(maxShadow, b + Math.max(dx, dy));
     }
+    // a blurred halo bleeds roughly the radius past the box (stdDev = r/2)
+    const bl = sanitizeBlur((o as { blur?: unknown }).blur);
+    if (bl) maxBlur = Math.max(maxBlur, bl);
   }
   if (!isFinite(x0)) return { x: -500, y: -500, w: 1000, h: 1000 };
-  const pad = 40 + maxStroke / 2 + maxShadow;
+  const pad = 40 + maxStroke / 2 + maxShadow + maxBlur;
   return { x: x0 - pad, y: y0 - pad, w: x1 - x0 + pad * 2, h: y1 - y0 + pad * 2 };
 }
 
@@ -284,7 +288,7 @@ export function objectsToSVG(objects: VecObject[], page?: PageBounds, opts?: Exp
   const frames = new Set(objects.filter((f) => isClipFrame(f)).map((f) => f.id));
   const body = live.map((o, i) => node(o, i, frames)).join("\n");
   const gradDefs = collectGradientDefs(live);
-  const shadowDefs = collectShadowDefs(live);
+  const shadowDefs = collectObjectFilterDefs(live);
   // v3 fix: clipPath userSpaceOnUse coords resolve in the REFERENCING
   // element's user space — which is world space (the page-centering group
   // transform applies on top). Raw world coords; mapping by the group's own

@@ -1,11 +1,11 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { useDoc, type ToolId } from "../store/doc";
+import { useDoc } from "../store/doc";
 import { TOOL_GROUPS, type RailGroup, type RailTool } from "./toolGroups";
 import { ICON_SIZE, ICON_STROKE, PhotosIcon, TOOL_ICONS } from "./icons";
 import { viewport } from "./viewport";
 
-function ToolIcon({ id }: { id: ToolId }) {
-  const Icon = TOOL_ICONS[id];
+function ToolIcon({ id }: { id: RailTool["id"] }) {
+  const Icon = id === "photos" ? PhotosIcon : TOOL_ICONS[id];
   return <Icon size={ICON_SIZE} strokeWidth={ICON_STROKE} aria-hidden="true" focusable="false" />;
 }
 
@@ -29,8 +29,14 @@ function Slot({ group }: { group: RailGroup }) {
   const hasFlyout = group.tools.length > 1;
 
   const pick = (t: RailTool) => {
-    setTool(t.id);
-    rememberTool(group.id, t.id);
+    // panel actions (Stock photos) open their dock tab instead of becoming
+    // the active canvas tool — the current tool stays what it was
+    if ("panel" in t) {
+      useDoc.getState().openPhotos();
+    } else {
+      setTool(t.id);
+      rememberTool(group.id, t.id);
+    }
     setOpen(false);
     if (hasFlyout) setPicked(true);
   };
@@ -119,27 +125,6 @@ function Slot({ group }: { group: RailGroup }) {
   );
 }
 
-/** Not a canvas tool: opens the Photos tab (Unsplash search) in the dock. */
-function PhotosSlot() {
-  const active = useDoc((s) => s.dockTab === "photos");
-  return (
-    <div className={`vl-slot${active ? " active" : ""}`}>
-      <button
-        className={`vl-tool${active ? " active" : ""}`}
-        title="Free stock photos (Unsplash)"
-        aria-label="Photos — search free stock photos"
-        aria-pressed={active}
-        onClick={() => useDoc.getState().openPhotos()}
-      >
-        <span className="glyph">
-          <PhotosIcon size={ICON_SIZE} strokeWidth={ICON_STROKE} aria-hidden="true" focusable="false" />
-        </span>
-        <span className="lbl">Photos</span>
-      </button>
-    </div>
-  );
-}
-
 export default function LeftRail() {
   // canvas gestures lock the rail: no hover-expand, no flyouts mid-drag
   const gestureActive = useDoc((s) => s.gestureActive);
@@ -148,7 +133,6 @@ export default function LeftRail() {
       {TOOL_GROUPS.map((g) => (
         <Slot key={g.id} group={g} />
       ))}
-      <PhotosSlot />
     </nav>
   );
 }

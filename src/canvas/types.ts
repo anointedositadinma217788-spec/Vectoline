@@ -63,6 +63,25 @@ export function sanitizeShadow(v: unknown): Shadow | null {
   };
 }
 
+/** Object blur radius cap (world px, rendered stdDeviation = radius / 2 —
+ *  the same convention as shadow.blur). */
+export const MAX_BLUR = 64;
+/** Default radius a fresh Blur-tool click applies. */
+export const DEFAULT_BLUR = 12;
+
+/** True for a well-formed blur radius (finite number in range). */
+export function isBlur(v: unknown): v is number {
+  return typeof v === "number" && Number.isFinite(v) && v > 0 && v <= MAX_BLUR;
+}
+
+/** Normalize a wire blur radius (0–64, 0.1 steps). undefined = no blur
+ *  (0/absent/garbage all mean "sharp", never an error). */
+export function sanitizeBlur(v: unknown): number | undefined {
+  if (typeof v !== "number" || !Number.isFinite(v)) return undefined;
+  const r = Math.round(Math.min(MAX_BLUR, Math.max(0, v)) * 10) / 10;
+  return r > 0 ? r : undefined;
+}
+
 /** Live repeat (Illustrator Object › Repeat): render-only copies of the
  *  object, like `shadow`. Copy 0 is the object itself; the copies follow
  *  every edit and only become real objects on Expand (src/canvas/repeat.ts). */
@@ -172,6 +191,10 @@ export interface ObjBase {
   groupId?: string;
   /** Non-destructive drop shadow (feDropShadow; render + export, v1). */
   shadow?: Shadow;
+  /** Non-destructive whole-object blur radius in world px (feGaussianBlur,
+   *  stdDeviation = blur / 2; render + export). 0/absent = sharp. This is a
+   *  look, not redaction: the sharp object is still in the document. */
+  blur?: number;
   /** Live repeat: radial / grid / mirror copies (render + export only). */
   repeat?: Repeat;
   /** Stroke ends / corners. Unset = the kind's historic look (strokeStyle()). */
@@ -248,7 +271,23 @@ export interface TextObj extends ObjBase {
    *  `offset` is where the text starts, in % of the path length. Wins over
    *  `curve`. Release turns `d` back into a path object. */
   onPath?: { d: string; offset: number };
+  /** Line spacing as a multiple of each line's font size (baseline to
+   *  baseline). Unset = 1.2, the historic look. Imported PDF/SVG paragraphs
+   *  keep their source leading through this. */
+  lineHeight?: number;
 }
+
+/** Line-height bounds (multiples of the font size). */
+export const MIN_LINE_HEIGHT = 0.6;
+export const MAX_LINE_HEIGHT = 4;
+
+/** A stored line height, or undefined for unset / garbage / the 1.2 default
+ *  (so an untouched object never carries the field). Clamped, never rejected. */
+export const cleanLineHeight = (v: unknown): number | undefined => {
+  if (typeof v !== "number" || !Number.isFinite(v)) return undefined;
+  const r = Math.round(Math.max(MIN_LINE_HEIGHT, Math.min(MAX_LINE_HEIGHT, v)) * 1000) / 1000;
+  return Math.abs(r - 1.2) < 0.0005 ? undefined : r;
+};
 
 export type TextAlign = "left" | "center" | "right";
 
@@ -593,6 +632,7 @@ export function shapeToPath(o: VecObject): PathObj | null {
     ...(o.strokeDash ? { strokeDash: [...o.strokeDash] } : {}),
     locked: o.locked, hidden: o.hidden, guide: o.guide,
     ...(o.shadow ? { shadow: { ...o.shadow } } : {}),
+    ...(o.blur ? { blur: o.blur } : {}),
     ...(o.repeat ? { repeat: { ...o.repeat } } : {}),
     // keep group + clip membership: converting/mirroring must not silently
     // pull a shape out of its group or NestClip frame
@@ -748,6 +788,7 @@ function transformGeometry(o: VecObject, a: Box, b: Box, mirror: Mirror): VecObj
         ...(o.strokeDash ? { strokeDash: [...o.strokeDash] } : {}),
         locked: o.locked, hidden: o.hidden, guide: o.guide,
         ...(o.shadow ? { shadow: { ...o.shadow } } : {}),
+        ...(o.blur ? { blur: o.blur } : {}),
         ...(o.repeat ? { repeat: { ...o.repeat } } : {}),
         // keep group + clip membership: converting/mirroring must not silently
         // pull a shape out of its group or NestClip frame
@@ -771,6 +812,7 @@ function transformGeometry(o: VecObject, a: Box, b: Box, mirror: Mirror): VecObj
         ...(o.strokeDash ? { strokeDash: [...o.strokeDash] } : {}),
         locked: o.locked, hidden: o.hidden, guide: o.guide,
         ...(o.shadow ? { shadow: { ...o.shadow } } : {}),
+        ...(o.blur ? { blur: o.blur } : {}),
         ...(o.repeat ? { repeat: { ...o.repeat } } : {}),
         // keep group + clip membership: converting/mirroring must not silently
         // pull a shape out of its group or NestClip frame
